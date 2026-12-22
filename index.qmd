@@ -55,7 +55,7 @@ listing:
 <h2 style="margin-top:0">Teaching</h2>
 <blockquote class="pull">You played a large part in convincing me that I am capable of learning difficult subjects.</blockquote>
 <span class="pull-cite">Student evaluation, MAP 2302 Ordinary Differential Equations, Summer 2026</span>
-<p style="color:var(--muted)">I have taught calculus, differential equations, precalculus, and actuarial mathematics since 2018. This fall I lead Calculus III recitations at Iowa State.</p>
+<p style="color:var(--muted)">I have taught calculus, differential equations, precalculus, and actuarial mathematics since 2018. At Iowa State I lead recitations for Calculus III.</p>
 <a class="text-link" href="teaching.qmd" target="_blank">Courses &amp; student feedback</a>
 :::
 :::

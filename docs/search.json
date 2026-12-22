@@ -504,13 +504,6 @@
     "text": "Langevin algorithms are popular Markov chain Monte Carlo (MCMC) methods for large-scale sampling problems that often arise in data science. We propose Monte Carlo algorithms based on \\(P\\)-th order Langevin dynamics for any \\(P\\geq 3\\). Our design of \\(P\\)-th order Langevin Monte Carlo (LMC) algorithms is by combining splitting and accurate integration methods. We obtain Wasserstein convergence guarantees for sampling from distributions with log-concave and smooth densities. Specifically, the mixing time of the \\(P\\)-th order LMC algorithm scales as \\(O\\left(d^{\\frac{1}{\\mathcal{R}}}/\\epsilon^{\\frac{1}{2\\mathcal{R}}} \\right)\\) for \\(\\mathcal{R}=4\\cdot\\mathbf{1}_{\\{ P=3\\}}+ (2P-1)\\cdot\\mathbf{1}_{\\{ P\\geq 4\\}}\\), which have better dependence on the dimension and the accuracy level as \\(P\\) grows. Numerical experiments illustrate the efficiency of our proposed algorithms.\n\n\n  \n\n arXiv PDF\n\n\n\n\n Back to topCitationBibTeX citation:@online{l._dang2025,\n  author = {L. Dang, Thanh and Gurbuzbalaban, Mert and Rafiqul Islam,\n    Mohammad and Yao, Nihan and Zhu, Lingjiong},\n  title = {Higher-Order {Langevin} {Algorithms}},\n  date = {2025-07-23},\n  url = {https://rispace.github.io/research/holmc/},\n  langid = {en}\n}\nFor attribution, please cite this work as:\nL. Dang, Thanh, Mert Gurbuzbalaban, Mohammad Rafiqul Islam, Nihan Yao,\nand Lingjiong Zhu. 2025. “Higher-Order Langevin\nAlgorithms.” July 23, 2025. https://rispace.github.io/research/holmc/."
   },
   {
-    "objectID": "research/rulmc/index.html",
-    "href": "research/rulmc/index.html",
-    "title": "Reflected Underdamped Langevin Monte Carlo",
-    "section": "",
-    "text": "Ongoing research. The details will be available soon.\n\n\n\n\n Back to top"
-  },
-  {
     "objectID": "research/extrasgld/index.html",
     "href": "research/extrasgld/index.html",
     "title": "Generalized EXTRA stochastic gradient Langevin dynamics",
@@ -719,13 +712,6 @@
     "title": "Lendingclub’s loan default prediction",
     "section": "Future Directions",
     "text": "Future Directions"
-  },
-  {
-    "objectID": "portfolio/dsp/nlp-sales/index.html",
-    "href": "portfolio/dsp/nlp-sales/index.html",
-    "title": "Predicting Product Success Using Customer Reviews and Sales Data",
-    "section": "",
-    "text": "Notebook GitHub (Private until finished)\n\n\n\n\n\n\n\n Back to topCitationBibTeX citation:@online{islam2024,\n  author = {Islam, Rafiq},\n  title = {Predicting {Product} {Success} {Using} {Customer} {Reviews}\n    and {Sales} {Data}},\n  date = {2024-10-11},\n  url = {https://rispace.github.io/portfolio/dsp/nlp-sales/},\n  langid = {en}\n}\nFor attribution, please cite this work as:\nIslam, Rafiq. 2024. “Predicting Product Success Using Customer\nReviews and Sales Data.” October 11, 2024. https://rispace.github.io/portfolio/dsp/nlp-sales/."
   },
   {
     "objectID": "portfolio/dsp/autoloan/index.html",

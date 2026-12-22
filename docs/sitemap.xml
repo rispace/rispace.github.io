@@ -2,14 +2,10 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url>
     <loc>https://rispace.github.io/index.html</loc>
-    <lastmod>2026-12-22T07:19:37.074Z</lastmod>
+    <lastmod>2026-12-22T07:51:19.795Z</lastmod>
   </url>
   <url>
     <loc>https://rispace.github.io/codepages/titanic/index.html</loc>
-    <lastmod>2026-08-21T12:40:00.000Z</lastmod>
-  </url>
-  <url>
-    <loc>https://rispace.github.io/codepages/amazonNLP/index.html</loc>
     <lastmod>2026-08-21T12:40:00.000Z</lastmod>
   </url>
   <url>
@@ -18,7 +14,7 @@
   </url>
   <url>
     <loc>https://rispace.github.io/about.html</loc>
-    <lastmod>2026-10-12T00:22:59.431Z</lastmod>
+    <lastmod>2026-12-22T08:03:49.220Z</lastmod>
   </url>
   <url>
     <loc>https://rispace.github.io/publication/pub1/index.html</loc>
@@ -94,11 +90,11 @@
   </url>
   <url>
     <loc>https://rispace.github.io/blog.html</loc>
-    <lastmod>2026-11-13T16:15:41.000Z</lastmod>
+    <lastmod>2026-11-13T16:15:41.379Z</lastmod>
   </url>
   <url>
     <loc>https://rispace.github.io/research.html</loc>
-    <lastmod>2026-12-22T06:59:06.568Z</lastmod>
+    <lastmod>2026-12-22T08:02:34.329Z</lastmod>
   </url>
   <url>
     <loc>https://rispace.github.io/talks/2026-03-28-ams.html</loc>
@@ -134,7 +130,7 @@
   </url>
   <url>
     <loc>https://rispace.github.io/cv.html</loc>
-    <lastmod>2026-12-22T07:30:53.849Z</lastmod>
+    <lastmod>2026-12-22T07:30:30.150Z</lastmod>
   </url>
   <url>
     <loc>https://rispace.github.io/mathematics.html</loc>
@@ -169,10 +165,6 @@
     <lastmod>2026-10-12T03:51:22.000Z</lastmod>
   </url>
   <url>
-    <loc>https://rispace.github.io/research/rulmc/index.html</loc>
-    <lastmod>2026-10-12T03:51:22.000Z</lastmod>
-  </url>
-  <url>
     <loc>https://rispace.github.io/research/extrasgld/index.html</loc>
     <lastmod>2026-10-12T03:51:22.000Z</lastmod>
   </url>
@@ -198,7 +190,7 @@
   </url>
   <url>
     <loc>https://rispace.github.io/teaching.html</loc>
-    <lastmod>2026-10-12T00:32:24.566Z</lastmod>
+    <lastmod>2026-10-12T00:32:24.000Z</lastmod>
   </url>
   <url>
     <loc>https://rispace.github.io/portfolio/spd/holmc/index.html</loc>
@@ -210,10 +202,6 @@
   </url>
   <url>
     <loc>https://rispace.github.io/portfolio/dsp/lendingclub/index.html</loc>
-    <lastmod>2026-10-12T00:57:12.000Z</lastmod>
-  </url>
-  <url>
-    <loc>https://rispace.github.io/portfolio/dsp/nlp-sales/index.html</loc>
     <lastmod>2026-10-12T00:57:12.000Z</lastmod>
   </url>
   <url>
@@ -230,7 +218,7 @@
   </url>
   <url>
     <loc>https://rispace.github.io/news.html</loc>
-    <lastmod>2026-12-22T06:59:06.563Z</lastmod>
+    <lastmod>2026-12-22T06:55:29.998Z</lastmod>
   </url>
   <url>
     <loc>https://rispace.github.io/codepages/lendingclub/index.html</loc>

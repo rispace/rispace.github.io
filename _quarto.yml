@@ -2,7 +2,6 @@ project:
   type: website
   output-dir: docs
   resources:
-    - ads.txt
     - googlead37e4a4b27153ed.html
     - langevin.js
     - LICENSE.txt
@@ -43,8 +42,6 @@ website:
         text: About
       - href: cv.qmd
         text: CV
-      - href: blog.qmd
-        text: Notebook
 
   page-footer:
     border: false
