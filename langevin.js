@@ -102,7 +102,7 @@
     const pw = (W - 2 * outer - gap) / 2;
     return { stacked, A: { x: outer, y: outer, w: pw, h: H - 2 * outer }, B: { x: outer + pw + gap, y: outer, w: pw, h: H - 2 * outer } };
   }
-  const plot = (P) => ({ l: P.x + 34, r: P.x + P.w - 8, t: P.y + 30, b: P.y + P.h - 26 });
+  const plot = (P) => ({ l: P.x + 34, r: P.x + P.w - 8, t: P.y + (W >= 640 ? 50 : 30), b: P.y + P.h - 26 });
   const UMIN = U(M1), UTOP = UMIN + 6.4, PMAX = pi(M1) * 1.3;
 
   function label(t, x, y, color, align = "left", size = 14, style = "") {
@@ -162,11 +162,12 @@
     }
     // arrow legend (wide layouts only; the text below the demo explains it too)
     if (W >= 640) {
-      const lgY = A.y + 14;
-      label("random kick", A.x + A.w, lgY, C.ribbon, "right", 13);
+      // second line under the panel title, so it never collides with it
+      const lgY = A.y + 34;
+      label("downhill pull", A.x + 2, lgY, C.pull, "left", 13);
       ctx.font = '13px "Times New Roman", Times, serif';
-      const kw = ctx.measureText("random kick").width;
-      label("downhill pull ·", A.x + A.w - kw - 6, lgY, C.pull, "right", 13);
+      const pw = ctx.measureText("downhill pull").width;
+      label("·  random kick", A.x + 2 + pw + 6, lgY, C.ribbon, "left", 13);
     }
 
     // ----- panel B: histogram vs target -----
@@ -189,7 +190,7 @@
     axes(pb, xb);
     if (W >= 640) {
       const sh = samples > 0 ? Math.round(100 * hist.slice(0, Math.round((0.1 - XMIN) / BW)).reduce((a, c) => a + c, 0) / samples) : 0;
-      label(`left valley: ${sh}% of samples (target ≈ 60%)`, B.x + B.w, B.y + 14, C.muted, "right", 13, "italic");
+      label(`left valley: ${sh}% of samples (target ≈ 60%)`, B.x + 2, B.y + 34, C.muted, "left", 13, "italic");
     }
 
     if (lblStep) lblStep.textContent = "step " + step.toLocaleString();
