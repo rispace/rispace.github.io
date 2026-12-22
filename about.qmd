@@ -54,6 +54,21 @@ In 2018 I moved to the United States for a second master's, in mathematics with 
 :::
 :::
 
+<h3 class="side-h">Course and thesis projects</h3>
+::: {.card-grid}
+::: {.card}
+<span class="meta">Florida State · Advisor: Giray Ökten</span>
+<h3>[Option pricing: randomized quasi-Monte Carlo vs. the Fourier-cosine method](https://www.academia.edu/103433771/Option_pricing_techniques_A_performance_based_comparative_study_of_the_randomized_quasi_Monte_Carlo_method_and_Fourier_cosine_method)</h3>
+<p>Prices European options with random-start Halton RQMC and the COS method, benchmarked against Black–Scholes–Merton, and identifies several reasons to prefer RQMC.</p>
+:::
+
+::: {.card}
+<span class="meta">University of Dhaka · Advisor: Md. Abdus Samad</span>
+<h3>[Higher-order Runge–Kutta methods and their applications](https://www.academia.edu/13322836/Study_of_Runge_Kutta_Method_of_Higher_orders_and_its_Applications)</h3>
+<p>Fourth- and sixth-order Runge–Kutta schemes in FORTRAN 90/95 for initial- and boundary-value problems, including the shooting method and a step-size error study.</p>
+:::
+:::
+
 <h3 class="side-h">Writing and side projects</h3>
 <p class="side-intro">I write about what I am learning and teaching, and I build small tools and data-science projects on the side.</p>
 <dl class="side-list">

@@ -59,7 +59,7 @@ $$x_{k+1} = x_k \;\underbrace{-\,h\,U'(x_k)}_{\text{downhill pull}} \;+\; \under
 
 <div class="glance">
 <h2>At a glance</h2>
-<div class="nums"><div><b>6</b><span>papers</span></div><div><b>9</b><span>talks</span></div><div><b>4</b><span>mentees</span></div></div>
+<div class="nums four"><div><b>2</b><span>journal articles</span></div><div><b>4</b><span>preprints</span></div><div><b>9</b><span>talks</span></div><div><b>4</b><span>mentees</span></div></div>
 <ul class="profiles-list">
 <li><a href="https://scholar.google.com/citations?user=gTz5r68AAAAJ&hl=en"><i class="bi bi-mortarboard-fill"></i><span>Google Scholar<span class="sub">citations &amp; papers</span></span><span class="go">→</span></a></li>
 <li><a href="https://orcid.org/0000-0002-4376-8971"><i class="bi bi-person-vcard"></i><span>ORCID<span class="sub">0000-0002-4376-8971</span></span><span class="go">→</span></a></li>
@@ -224,6 +224,10 @@ $$x_{k+1} = x_k \;\underbrace{-\,h\,U'(x_k)}_{\text{downhill pull}} \;+\; \under
 <li><time>Mar 28, 2026</time><div><a class="t" href="talks/2026-03-28-ams.html">Decentralized Constrained Sampling via Proximal Stochastic Langevin Dynamics</a><span class="where">AMS Spring Eastern Sectional Meeting · Boston College, MA</span></div><span class="kind">Contributed</span></li>
 <li><time>Mar 3, 2026</time><div><a class="t" href="talks/2026-03-03-icerm.html">Generalized EXTRA SGLD: Eliminating Network Bias in Decentralized Bayesian Learning</a><span class="where">Bayesian Inverse Problems &amp; UQ · ICERM, Brown University</span></div><span class="kind">Poster</span></li>
 <li><time>Jan 30, 2026</time><div><a class="t" href="talks/2026-01-30-gradseminar.html">High-Order and Bias-Free Distributed Langevin Dynamics for Scalable Bayesian Inference</a><span class="where">Department of Mathematics · Florida State University</span></div><span class="kind">Talk</span></li>
+</ul>
+
+<h3 class="talks-sub">Earlier talks</h3>
+<ul class="talks talks-earlier">
 <li><time>Nov 20, 2023</time><div><a class="t" href="talks/2023-11-20-candi.html">The Heavy-Tail Phenomenon in Decentralized Stochastic Gradient Descent</a><span class="where">Department of Mathematics · Florida State University</span></div><span class="kind">Candidacy</span></li>
 <li><time>Oct 5, 2023</time><div><a class="t" href="talks/2023-10-05-st-op.html">Decentralized Stochastic Gradient Langevin Dynamics and Hamiltonian Monte Carlo</a><span class="where">Department of Mathematics · Florida State University</span></div><span class="kind">Talk</span></li>
 <li><time>Dec 2, 2022</time><div><span class="t">Asymptotics and Calibration of Local Volatility Models</span><span class="where">Department of Mathematics · Florida State University</span></div><span class="kind">Talk</span></li>
@@ -256,28 +260,6 @@ $$x_{k+1} = x_k \;\underbrace{-\,h\,U'(x_k)}_{\text{downhill pull}} \;+\; \under
 <span class="meta">Directed Reading Program · 2024 – 2025</span>
 <h3>Identifying spam and non-spam emails</h3>
 <p>[Lily Kinney](https://www.linkedin.com/in/lily-g-kinney/) and [Kiera Agic](https://www.linkedin.com/in/kieraagic/): studying and implementing machine-learning methods for an NLP classification project.</p>
-:::
-:::
-:::
-:::
-
-::: {.band}
-::: {.wrap}
-::: {.band-head}
-<div><h2>Course &amp; thesis projects</h2></div>
-:::
-
-::: {.card-grid}
-::: {.card}
-<span class="meta">Florida State · Advisor: Giray Ökten</span>
-<h3>[Option pricing: randomized quasi-Monte Carlo vs. the Fourier-cosine method](https://www.academia.edu/103433771/Option_pricing_techniques_A_performance_based_comparative_study_of_the_randomized_quasi_Monte_Carlo_method_and_Fourier_cosine_method)</h3>
-<p>Prices European options with random-start Halton RQMC and the COS method, benchmarked against Black–Scholes–Merton, and identifies several reasons to prefer RQMC.</p>
-:::
-
-::: {.card}
-<span class="meta">University of Dhaka · Advisor: Md. Abdus Samad</span>
-<h3>[Higher-order Runge–Kutta methods and their applications](https://www.academia.edu/13322836/Study_of_Runge_Kutta_Method_of_Higher_orders_and_its_Applications)</h3>
-<p>Fourth- and sixth-order Runge–Kutta schemes in FORTRAN 90/95 for initial- and boundary-value problems, including the shooting method and a step-size error study.</p>
 :::
 :::
 :::

@@ -779,3 +779,10 @@ dialog.news-dialog::backdrop { background: rgba(10, 14, 22, .62); }
 .side-list dd a:not(:last-of-type)::after { content: "·"; color: var(--faint); margin: 0 .55rem; }
 .side-note { color: var(--muted); font-size: .93rem; margin-left: .55rem; }
 @media (max-width: 640px) { .side-list { grid-template-columns: minmax(0, 1fr); } .side-list dt { padding-top: .5rem; } }
+
+/* research: four stats, earlier-talks group */
+.glance .nums.four { grid-template-columns: repeat(2, 1fr); row-gap: .8rem; }
+.talks-sub { font-size: 1.1rem; margin: 2rem 0 .6rem; color: var(--muted); font-weight: 700; }
+.talks-earlier li { padding: .7rem 0; }
+.talks-earlier .t { font-weight: 400; }
+.card p { text-align: left !important; }
