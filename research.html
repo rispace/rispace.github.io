@@ -2,7 +2,7 @@
 <html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en"><head>
 
 <meta charset="utf-8">
-<meta name="generator" content="quarto-1.11.9">
+<meta name="generator" content="quarto-1.11.10">
 
 <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
 
@@ -43,14 +43,14 @@ ul.task-list li input[type="checkbox"] {
 <script src="site_libs/quarto-html/popper.min.js"></script>
 <script src="site_libs/quarto-html/tippy.umd.min.js"></script>
 <link href="site_libs/quarto-html/tippy.css" rel="stylesheet">
-<link href="site_libs/quarto-html/quarto-syntax-highlighting-d54ef80f13b3fec1116988fae58dc21c.css" rel="stylesheet" class="quarto-color-scheme" id="quarto-text-highlighting-styles">
-<link href="site_libs/quarto-html/quarto-syntax-highlighting-dark-cd800afc63fd88f337df4bc70e8b9793.css" rel="stylesheet" class="quarto-color-scheme quarto-color-alternate" id="quarto-text-highlighting-styles">
-<link href="site_libs/quarto-html/quarto-syntax-highlighting-d54ef80f13b3fec1116988fae58dc21c.css" rel="stylesheet" class="quarto-color-scheme-extra" id="quarto-text-highlighting-styles">
+<link href="site_libs/quarto-html/quarto-syntax-highlighting-79edb21d38b96dfc070d6b3711033747.css" rel="stylesheet" class="quarto-color-scheme" id="quarto-text-highlighting-styles">
+<link href="site_libs/quarto-html/quarto-syntax-highlighting-dark-8ab77369514e6eed42d05579afad7c94.css" rel="stylesheet" class="quarto-color-scheme quarto-color-alternate" id="quarto-text-highlighting-styles">
+<link href="site_libs/quarto-html/quarto-syntax-highlighting-79edb21d38b96dfc070d6b3711033747.css" rel="stylesheet" class="quarto-color-scheme-extra" id="quarto-text-highlighting-styles">
 <script src="site_libs/bootstrap/bootstrap.min.js"></script>
 <link href="site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
-<link href="site_libs/bootstrap/bootstrap-dafaadf497293bad856bc8e1955e1f2f.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme" id="quarto-bootstrap" data-mode="light">
-<link href="site_libs/bootstrap/bootstrap-dark-3ad452028917bba0471cee2dc0d952e1.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap" data-mode="dark">
-<link href="site_libs/bootstrap/bootstrap-dafaadf497293bad856bc8e1955e1f2f.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme-extra" id="quarto-bootstrap" data-mode="light">
+<link href="site_libs/bootstrap/bootstrap-abcb542dd7e6762840a2b5f1db2974fc.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme" id="quarto-bootstrap" data-mode="light">
+<link href="site_libs/bootstrap/bootstrap-dark-80b865606442e24ecd2b8eb10d07dc9a.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap" data-mode="dark">
+<link href="site_libs/bootstrap/bootstrap-abcb542dd7e6762840a2b5f1db2974fc.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme-extra" id="quarto-bootstrap" data-mode="light">
 <script id="quarto-search-options" type="application/json">{
   "location": "navbar",
   "copy-button": false,
@@ -366,84 +366,13 @@ window.Quarto = {
 
 <div class="wrap">
 <div class="r-head">
-<div>
-<h1>
-Research
+<div class="how-col">
+<h1 id="how-it-works">
+How a Langevin sampler works
 </h1>
 <p class="lede">
-Many questions in statistics and machine learning come down to drawing random samples from a complicated probability distribution. I study Langevin algorithms, which are Markov chain Monte Carlo methods that do this by simulating a random walk guided by the shape of the distribution. My work proves how quickly these samplers converge and designs versions that scale to networks of computers, respect constraints, and use higher-order dynamics to move faster.
-</p>
-<ul class="r-areas">
-<li>
-<span class="n">I</span>
-<div>
-<b>Decentralized sampling.</b> <span class="d">Agents on a network learn a shared posterior without pooling their data.</span>
-</div>
-</li>
-<li>
-<span class="n">II</span>
-<div>
-<b>Constrained and singular dynamics.</b> <span class="d">Samplers that stay inside a domain and avoid collisions.</span>
-</div>
-</li>
-<li>
-<span class="n">III</span>
-<div>
-<b>High-order Langevin Monte Carlo.</b> <span class="d">Faster mixing from higher-order dynamics, with Wasserstein guarantees.</span>
-</div>
-</li>
-<li>
-<span class="n">IV</span>
-<div>
-<b>Financial engineering.</b> <span class="d">Time-series prediction, derivative pricing, and risk.</span>
-</div>
-</li>
-</ul>
-</div>
-<div class="glance">
-<h2>
-At a glance
-</h2>
-<div class="nums">
-<div>
-<b>6</b><span>papers</span>
-</div>
-<div>
-<b>9</b><span>talks</span>
-</div>
-<div>
-<b>4</b><span>mentees</span>
-</div>
-</div>
-<ul class="profiles-list">
-<li>
-<a href="https://scholar.google.com/citations?user=gTz5r68AAAAJ&amp;hl=en"><i class="bi bi-mortarboard-fill"></i><span>Google Scholar<span class="sub">citations &amp; papers</span></span><span class="go">→</span></a>
-</li>
-<li>
-<a href="https://orcid.org/0000-0002-4376-8971"><i class="bi bi-person-vcard"></i><span>ORCID<span class="sub">0000-0002-4376-8971</span></span><span class="go">→</span></a>
-</li>
-<li>
-<a href="https://www.researchgate.net/profile/Mohammad-Rafiqul-Islam-5"><i class="bi bi-journal-richtext"></i><span>ResearchGate<span class="sub">publications &amp; discussions</span></span><span class="go">→</span></a>
-</li>
-<li>
-<a href="https://github.com/rispace"><i class="bi bi-github"></i><span>GitHub<span class="sub">github.com/rispace</span></span><span class="go">→</span></a>
-</li>
-</ul>
-</div>
-</div>
-</div>
-<div class="band tint">
-<div class="wrap">
-<div class="band-head">
-<div>
-<h2 id="how-it-works">
-How a Langevin sampler works
-</h2>
-<p>
 A short, hands-on introduction for anyone new to the topic.
 </p>
-</div>
-</div>
 <p>Suppose we want random numbers whose histogram follows a given curve. In this example the target is a mixture of two familiar bell curves (normal distributions), one centred at <span class="math inline">\(-1\)</span> that holds 60% of the probability and one centred at <span class="math inline">\(1.2\)</span> that holds the other 40%:</p>
 <p><span class="math display">\[\pi(x) \;=\; 0.6\cdot\frac{1}{0.7\sqrt{2\pi}}\,e^{-\frac{(x+1)^2}{2(0.7)^2}} \;+\; 0.4\cdot\frac{1}{0.6\sqrt{2\pi}}\,e^{-\frac{(x-1.2)^2}{2(0.6)^2}} .\]</span></p>
 <p>We can write this formula down and evaluate it at any point, but there is no direct way to draw random numbers from it. A Langevin sampler gets around this with walkers that take small random steps guided by the shape of <span class="math inline">\(\pi\)</span>.</p>
@@ -515,6 +444,37 @@ Turn the kicks off and every walker stops at the bottom of its nearest valley. T
 My research asks how quickly this happens, and how to keep it fast and accurate in high dimensions, across networks of computers, and inside constrained regions.
 </p>
 </div>
+</div>
+</div>
+<div class="glance">
+<h2>
+At a glance
+</h2>
+<div class="nums">
+<div>
+<b>6</b><span>papers</span>
+</div>
+<div>
+<b>9</b><span>talks</span>
+</div>
+<div>
+<b>4</b><span>mentees</span>
+</div>
+</div>
+<ul class="profiles-list">
+<li>
+<a href="https://scholar.google.com/citations?user=gTz5r68AAAAJ&amp;hl=en"><i class="bi bi-mortarboard-fill"></i><span>Google Scholar<span class="sub">citations &amp; papers</span></span><span class="go">→</span></a>
+</li>
+<li>
+<a href="https://orcid.org/0000-0002-4376-8971"><i class="bi bi-person-vcard"></i><span>ORCID<span class="sub">0000-0002-4376-8971</span></span><span class="go">→</span></a>
+</li>
+<li>
+<a href="https://www.researchgate.net/profile/Mohammad-Rafiqul-Islam-5"><i class="bi bi-journal-richtext"></i><span>ResearchGate<span class="sub">publications &amp; discussions</span></span><span class="go">→</span></a>
+</li>
+<li>
+<a href="https://github.com/rispace"><i class="bi bi-github"></i><span>GitHub<span class="sub">github.com/rispace</span></span><span class="go">→</span></a>
+</li>
+</ul>
 </div>
 </div>
 </div>
