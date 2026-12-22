@@ -341,10 +341,6 @@ window.Quarto = {
     <a class="nav-link" href="./cv.html"> 
 <span class="menu-text">CV</span></a>
   </li>  
-  <li class="nav-item">
-    <a class="nav-link" href="./blog.html"> 
-<span class="menu-text">Notebook</span></a>
-  </li>  
 </ul>
           </div> <!-- /navcollapse -->
             <div class="quarto-navbar-tools">
@@ -367,10 +363,16 @@ window.Quarto = {
 <div class="wrap">
 <div class="r-head">
 <div class="how-col">
-<h1 id="how-it-works">
-How a Langevin sampler works
+<h1>
+Research
 </h1>
 <p class="lede">
+I study Langevin algorithms: Markov chain Monte Carlo methods that draw samples from a probability distribution by simulating a random walk guided by its shape. My work proves how fast these samplers converge and designs versions that run across networks of agents without pooling their data, stay inside constrained domains, and use higher-order dynamics to converge faster.
+</p>
+<h2 id="how-it-works" class="how-title">
+How a Langevin sampler works
+</h2>
+<p class="how-sub">
 A short, hands-on introduction for anyone new to the topic.
 </p>
 <p>Suppose we want random numbers whose histogram follows a given curve. In this example the target is a mixture of two familiar bell curves (normal distributions), one centred at <span class="math inline">\(-1\)</span> that holds 60% of the probability and one centred at <span class="math inline">\(1.2\)</span> that holds the other 40%:</p>
@@ -762,6 +764,31 @@ Copy
 </div>
 </div>
 </article>
+</div>
+<div class="sw-block">
+<h3 id="software">
+Software
+</h3>
+<ul class="sw-list">
+<li>
+<div class="sw-name">
+<a href="https://rispace.github.io/higher-order-Langevin-dynamics/">holmc</a><span class="sw-kind">Python package</span>
+</div>
+<p>
+Third- and fourth-order Langevin Monte Carlo samplers for Bayesian regression and classification. Related to <a href="research/holmc/"><em>High-Order Langevin Monte Carlo Algorithms</em></a>.
+</p>
+<a class="sw-doc" href="https://rispace.github.io/higher-order-Langevin-dynamics/"><i class="bi bi-book"></i> Documentation</a>
+</li>
+<li>
+<div class="sw-name">
+<a href="https://rispace.github.io/desgld_package/desgld/">desgld</a><span class="sw-kind">Python package</span>
+</div>
+<p>
+Decentralized stochastic gradient Langevin dynamics for sampling across a network of agents. Related to <a href="research/extrasgld/"><em>Generalized EXTRA Stochastic Gradient Langevin Dynamics</em></a>.
+</p>
+<a class="sw-doc" href="https://rispace.github.io/desgld_package/desgld/"><i class="bi bi-book"></i> Documentation</a>
+</li>
+</ul>
 </div>
 </div>
 </div>

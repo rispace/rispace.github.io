@@ -753,3 +753,29 @@ dialog.news-dialog::backdrop { background: rgba(10, 14, 22, .62); }
 .cv-tools { align-items: center; gap: 1rem; flex-wrap: wrap; }
 .cv-updated { margin-right: auto; color: var(--muted); font-size: .95rem; font-style: italic; }
 .cv-updated i { font-style: normal; margin-right: .3rem; color: var(--ribbon); }
+
+/* research: summary first, then the explainer */
+.how-col h2.how-title { font-size: 1.55rem; margin: 2.2rem 0 .3rem; padding-top: 1.6rem; border-top: 1px solid var(--line); }
+.how-col .how-sub { color: var(--muted); margin-bottom: 1.1rem; }
+
+/* research: software */
+.sw-block { margin-top: 2.6rem; padding-top: 1.8rem; border-top: 1px solid var(--line); }
+.sw-block h3 { font-size: 1.35rem; margin: 0 0 1rem; }
+.sw-list { list-style: none; padding: 0; margin: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1rem; }
+.sw-list li { background: var(--surface); border: 1px solid var(--line); border-radius: 8px; padding: 1rem 1.2rem; }
+.sw-name { display: flex; align-items: baseline; gap: .6rem; margin-bottom: .35rem; }
+.sw-name a { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 1.05rem; font-weight: 700; }
+.sw-kind { font-size: .85rem; color: var(--muted); font-variant: small-caps; letter-spacing: .04em; }
+.sw-list p { margin: 0 0 .5rem; color: var(--muted); font-size: .97rem; text-align: left !important; }
+.sw-doc { font-size: .93rem; }
+@media (max-width: 760px) { .sw-list { grid-template-columns: minmax(0, 1fr); } }
+
+/* about: writing & side projects */
+.side-h { font-size: 1.15rem; margin: 2.2rem 0 .4rem; }
+.side-intro { color: var(--muted); margin: 0 0 .9rem; }
+.side-list { display: grid; grid-template-columns: 7rem minmax(0, 1fr); gap: .55rem 1rem; margin: 0; }
+.side-list dt { font-variant: small-caps; letter-spacing: .04em; color: var(--ribbon); font-weight: 400; padding-top: .1rem; }
+.side-list dd { margin: 0; display: flex; flex-wrap: wrap; gap: .25rem 0; align-items: baseline; }
+.side-list dd a:not(:last-of-type)::after { content: "·"; color: var(--faint); margin: 0 .55rem; }
+.side-note { color: var(--muted); font-size: .93rem; margin-left: .55rem; }
+@media (max-width: 640px) { .side-list { grid-template-columns: minmax(0, 1fr); } .side-list dt { padding-top: .5rem; } }
