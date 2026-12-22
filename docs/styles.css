@@ -786,3 +786,9 @@ dialog.news-dialog::backdrop { background: rgba(10, 14, 22, .62); }
 .talks-earlier li { padding: .7rem 0; }
 .talks-earlier .t { font-weight: 400; }
 .card p { text-align: left !important; }
+
+/* research: jump links */
+.jump { margin: -.4rem 0 0; font-size: .97rem; color: var(--muted); text-align: left !important; }
+.jump a { white-space: nowrap; }
+.jump a:not(:last-child)::after { content: "·"; color: var(--faint); margin: 0 .5rem; }
+.jump a:first-child { margin-left: .35rem; }

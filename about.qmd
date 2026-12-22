@@ -14,7 +14,8 @@ page-layout: custom
 Postdoctoral Research Associate<br>
 Department of Mathematics, Iowa State University<br>
 [Carver Hall, Room 461](https://maps.app.goo.gl/AXzBwijj2KkxnFDK9) · 411 Morrill Road, Ames, IA 50011<br>
-[mri@iastate.edu](mailto:mri@iastate.edu)
+[rafiqfsu@gmail.com](mailto:rafiqfsu@gmail.com)<br>
+Work: [mri@iastate.edu](mailto:mri@iastate.edu)
 </div>
 <div class="btn-row" style="margin-top:1.1rem">
 <a class="btn-r" href="https://www.linkedin.com/in/mohammad-rafiqul-islam/"><i class="bi bi-linkedin"></i> LinkedIn</a>

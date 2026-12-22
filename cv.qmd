@@ -81,7 +81,7 @@ page-layout: custom
 
 <section class="cvs"><h2>Undergraduate Research Mentoring</h2>
 <div class="ent"><span class="t">Research Mentor, FSU Undergraduate Research Opportunity Program</span><span class="d">Fall 2025 – Spring 2026</span><span class="s">Sarah Thapa: predictive modeling of Florida road crashes and the economic impact of crash casualties.<br>Aiden Marin: Black–Scholes–Merton vs. machine-learning models for option pricing.</span></div>
-<div class="ent"><span class="t">Research Mentor, FSU Mathematics Directed Reading Program</span><span class="d">Fall 2024 – Spring 2025</span><span class="s">Lily Kennedy and Kiera Agic: studying and implementing machine-learning methods for an NLP project, <i>Identifying Spam and Non-Spam Emails</i>.</span></div>
+<div class="ent"><span class="t">Research Mentor, FSU Mathematics Directed Reading Program</span><span class="d">Fall 2024 – Spring 2025</span><span class="s">Lily Kinney and Kiera Agic: studying and implementing machine-learning methods for an NLP project, <i>Identifying Spam and Non-Spam Emails</i>.</span></div>
 </section>
 
 <section class="cvs"><h2>Honors and Awards</h2>

@@ -9,6 +9,7 @@ page-layout: custom
 ::: {.how-col}
 <h1>Research</h1>
 <p class="lede">I study Langevin algorithms: Markov chain Monte Carlo methods that draw samples from a probability distribution by simulating a random walk guided by its shape. My work proves how fast these samplers converge and designs versions that run across networks of agents without pooling their data, stay inside constrained domains, and use higher-order dynamics to converge faster.</p>
+<p class="jump">Jump to: <a href="#current-project">Current project</a><a href="#publications">Publications</a><a href="#software">Software</a><a href="#talks">Talks</a><a href="#mentoring">Undergraduate research</a></p>
 
 <h2 id="how-it-works" class="how-title">How a Langevin sampler works</h2>
 <p class="how-sub">A short, hands-on introduction for anyone new to the topic.</p>
@@ -75,7 +76,7 @@ $$x_{k+1} = x_k \;\underbrace{-\,h\,U'(x_k)}_{\text{downhill pull}} \;+\; \under
 ::: {.band}
 ::: {.wrap}
 ::: {.band-head}
-<div><h2>Current project</h2></div>
+<div><h2 id="current-project">Current project</h2></div>
 :::
 
 <article class="project">
@@ -206,7 +207,7 @@ $$x_{k+1} = x_k \;\underbrace{-\,h\,U'(x_k)}_{\text{downhill pull}} \;+\; \under
 <h3 id="software">Software</h3>
 <ul class="sw-list">
 <li><div class="sw-name"><a href="https://rispace.github.io/higher-order-Langevin-dynamics/">holmc</a><span class="sw-kind">Python package</span></div><p>Third- and fourth-order Langevin Monte Carlo samplers for Bayesian regression and classification. Related to <a href="research/holmc/"><em>High-Order Langevin Monte Carlo Algorithms</em></a>.</p><a class="sw-doc" href="https://rispace.github.io/higher-order-Langevin-dynamics/"><i class="bi bi-book"></i> Documentation</a></li>
-<li><div class="sw-name"><a href="https://rispace.github.io/desgld_package/desgld/">desgld</a><span class="sw-kind">Python package</span></div><p>Decentralized stochastic gradient Langevin dynamics for sampling across a network of agents. Related to <a href="research/extrasgld/"><em>Generalized EXTRA Stochastic Gradient Langevin Dynamics</em></a>.</p><a class="sw-doc" href="https://rispace.github.io/desgld_package/desgld/"><i class="bi bi-book"></i> Documentation</a></li>
+<li><div class="sw-name"><a href="https://mrislambd.github.io/desgld_package/">desgld</a><span class="sw-kind">Python package</span></div><p>Decentralized stochastic gradient Langevin dynamics for sampling across a network of agents. Related to <a href="research/extrasgld/"><em>Generalized EXTRA Stochastic Gradient Langevin Dynamics</em></a>.</p><a class="sw-doc" href="https://mrislambd.github.io/desgld_package/"><i class="bi bi-book"></i> Documentation</a></li>
 </ul>
 </div>
 :::

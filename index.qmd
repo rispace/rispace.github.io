@@ -19,7 +19,7 @@ listing:
 <div class="btn-row">
 <a class="btn-r solid" href="research.qmd">Research &amp; papers <i class="bi bi-arrow-right"></i></a>
 <a class="btn-r solid" href="_assets/documents/CV.pdf"><i class="bi bi-file-earmark-text"></i> CV (PDF)</a>
-<a class="btn-r solid" href="mailto:mri@iastate.edu"><i class="bi bi-envelope"></i> Email</a>
+<a class="btn-r solid" href="mailto:rafiqfsu@gmail.com"><i class="bi bi-envelope"></i> Email</a>
 </div>
 
 <div class="hero-meta">
