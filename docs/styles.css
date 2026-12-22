@@ -736,7 +736,6 @@ dialog.news-dialog::backdrop { background: rgba(10, 14, 22, .62); }
 .how-col .lede { color: var(--muted); }
 .r-head .demo canvas { aspect-ratio: 16 / 9; }
 .r-head .demo-foot { grid-template-columns: minmax(0, 1fr); }
-@media (min-width: 992px) { .r-head .glance { position: sticky; top: 5.5rem; } }
 .nphotos > p { display: contents; }
 .ntext a { color: var(--link); text-decoration: underline; text-underline-offset: .16em; text-decoration-thickness: 1px; }
 .how-col .step3 p { text-align: left !important; }
@@ -792,3 +791,9 @@ dialog.news-dialog::backdrop { background: rgba(10, 14, 22, .62); }
 .jump a { white-space: nowrap; }
 .jump a:not(:last-child)::after { content: "·"; color: var(--faint); margin: 0 .5rem; }
 .jump a:first-child { margin-left: .35rem; }
+
+/* research: explainer spans the full width under the summary + stats */
+.how-wide { padding-bottom: 3.5rem; }
+.how-wide h2.how-title { font-size: 1.7rem; margin: 0 0 .3rem; padding-top: 2rem; border-top: 1px solid var(--line); }
+.how-wide .how-sub { color: var(--muted); margin-bottom: 1.1rem; }
+.how-wide .step3 p { text-align: left !important; }

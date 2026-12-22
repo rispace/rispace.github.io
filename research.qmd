@@ -11,6 +11,22 @@ page-layout: custom
 <p class="lede">I study Langevin algorithms: Markov chain Monte Carlo methods that draw samples from a probability distribution by simulating a random walk guided by its shape. My work proves how fast these samplers converge and designs versions that run across networks of agents without pooling their data, stay inside constrained domains, and use higher-order dynamics to converge faster.</p>
 <p class="jump">Jump to: <a href="#current-project">Current project</a><a href="#publications">Publications</a><a href="#software">Software</a><a href="#talks">Talks</a><a href="#mentoring">Undergraduate research</a></p>
 
+:::
+
+<div class="glance">
+<h2>At a glance</h2>
+<div class="nums four"><div><b>2</b><span>journal articles</span></div><div><b>4</b><span>preprints</span></div><div><b>9</b><span>talks</span></div><div><b>4</b><span>mentees</span></div></div>
+<ul class="profiles-list">
+<li><a href="https://scholar.google.com/citations?user=gTz5r68AAAAJ&hl=en"><i class="bi bi-mortarboard-fill"></i><span>Google Scholar<span class="sub">citations &amp; papers</span></span><span class="go">→</span></a></li>
+<li><a href="https://orcid.org/0000-0002-4376-8971"><i class="bi bi-person-vcard"></i><span>ORCID<span class="sub">0000-0002-4376-8971</span></span><span class="go">→</span></a></li>
+<li><a href="https://www.researchgate.net/profile/Mohammad-Rafiqul-Islam-5"><i class="bi bi-journal-richtext"></i><span>ResearchGate<span class="sub">publications &amp; discussions</span></span><span class="go">→</span></a></li>
+<li><a href="https://github.com/rispace"><i class="bi bi-github"></i><span>GitHub<span class="sub">github.com/rispace</span></span><span class="go">→</span></a></li>
+</ul>
+</div>
+:::
+:::
+
+::: {.wrap .how-wide}
 <h2 id="how-it-works" class="how-title">How a Langevin sampler works</h2>
 <p class="how-sub">A short, hands-on introduction for anyone new to the topic.</p>
 
@@ -55,19 +71,6 @@ $$x_{k+1} = x_k \;\underbrace{-\,h\,U'(x_k)}_{\text{downhill pull}} \;+\; \under
 <p>Turn the kicks off and every walker stops at the bottom of its nearest valley. That is gradient descent: it finds a single best point but loses the spread of the distribution. With the kicks on, the walkers keep exploring and occasionally cross the hill between the valleys, so each valley ends up with its correct share: about 60% on the left and 40% on the right.</p>
 <p>My research asks how quickly this happens, and how to keep it fast and accurate in high dimensions, across networks of computers, and inside constrained regions.</p>
 :::
-:::
-:::
-
-<div class="glance">
-<h2>At a glance</h2>
-<div class="nums four"><div><b>2</b><span>journal articles</span></div><div><b>4</b><span>preprints</span></div><div><b>9</b><span>talks</span></div><div><b>4</b><span>mentees</span></div></div>
-<ul class="profiles-list">
-<li><a href="https://scholar.google.com/citations?user=gTz5r68AAAAJ&hl=en"><i class="bi bi-mortarboard-fill"></i><span>Google Scholar<span class="sub">citations &amp; papers</span></span><span class="go">→</span></a></li>
-<li><a href="https://orcid.org/0000-0002-4376-8971"><i class="bi bi-person-vcard"></i><span>ORCID<span class="sub">0000-0002-4376-8971</span></span><span class="go">→</span></a></li>
-<li><a href="https://www.researchgate.net/profile/Mohammad-Rafiqul-Islam-5"><i class="bi bi-journal-richtext"></i><span>ResearchGate<span class="sub">publications &amp; discussions</span></span><span class="go">→</span></a></li>
-<li><a href="https://github.com/rispace"><i class="bi bi-github"></i><span>GitHub<span class="sub">github.com/rispace</span></span><span class="go">→</span></a></li>
-</ul>
-</div>
 :::
 :::
 
