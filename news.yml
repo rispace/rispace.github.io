@@ -1,0 +1,153 @@
+# News items for the home page (6 most recent) and news.qmd (all).
+# To add an item: copy a block, newest dates sort first automatically.
+#   date:    used for sorting (YYYY-MM-DD)
+#   when:    the date as it should be shown
+#   image:   card thumbnail (leave out for a text-only card)
+#   photos:  full-size images shown when "Read more" is opened
+#   body:    the full text (HTML)
+
+- title: "Contributed talk at the AMS Fall Western Sectional Meeting"
+  date: 2026-11-07
+  when: "Nov 7–8, 2026"
+  description: "Presented Generalized EXTRA Stochastic Gradient Langevin Dynamics at Arizona State University, Tempe, AZ."
+  image: _assets/images/news/ams-asu-2026-thumb.jpg
+  photos:
+    - _assets/images/news/ams-asu-2026-1.jpg
+    - _assets/images/news/ams-asu-2026-2.jpg
+    - _assets/images/news/ams-asu-2026-3.jpg
+    - _assets/images/news/ams-asu-2026-4.jpg
+  body: |
+    <p>I gave a contributed talk, <em>Generalized EXTRA Stochastic Gradient Langevin Dynamics</em>, at the 2026 Fall Western Sectional Meeting of the American Mathematical Society (AMS), held November 7–8 at Arizona State University in Tempe, Arizona.</p>
+    <p><a href="talks/2026-11-07-ams.html">Talk abstract</a> · <a href="research/extrasgld/">Related paper</a></p>
+
+- title: "Seminar talk at Iowa State"
+  date: 2026-09-09
+  when: "Sep 9, 2026"
+  description: "Spoke on scalable sampling algorithms via Langevin dynamics at the Analysis, Geometry & Probability Seminar."
+  body: |
+    <p>I spoke on <em>Scalable Sampling Algorithms via Langevin Dynamics</em> at the Analysis, Geometry and Probability Seminar, Department of Mathematics, Iowa State University.</p>
+    <p><a href="talks/2026-09-09-isu-agp.html">Talk abstract</a></p>
+
+- title: "Joined Iowa State University"
+  date: 2026-08-15
+  when: "Aug 2026"
+  description: "Started as a postdoctoral research associate in probability, working with David P. Herzog."
+  image: _assets/images/news/isu-joined-2026-thumb.jpg
+  photos:
+    - _assets/images/news/isu-joined-2026-1.jpg
+  body: |
+    <p>I joined the Department of Mathematics at Iowa State University as a postdoctoral research associate in probability, working with Professor David P. Herzog.</p>
+
+- title: "Defended my Ph.D. dissertation"
+  date: 2026-06-09
+  when: "Jun 9, 2026"
+  description: "Advances in Langevin Algorithms for Decentralized, Constrained, and Accelerated Sampling, Florida State University."
+  image: _assets/images/news/phd-defense-2026-thumb.jpg
+  photos:
+    - _assets/images/news/phd-defense-2026-1.jpg
+    - _assets/images/news/phd-defense-2026-2.jpg
+  body: |
+    <p>I defended my Ph.D. dissertation, <em>Advances in Langevin Algorithms for Decentralized, Constrained, and Accelerated Sampling</em>, in the Department of Mathematics at Florida State University. My advisor is Dr. Lingjiong Zhu. The degree was conferred in July 2026.</p>
+
+- title: "Three awards from FSU Mathematics"
+  date: 2026-04-10
+  when: "Apr 10, 2026"
+  description: "Tam Family Excellence in Graduate Student Research Award, Tam Family Poster Competition (2nd place), and Distinguished Teaching Assistant Award."
+  image: _assets/images/news/fsu-awards-2026-thumb.jpg
+  photos:
+    - _assets/images/news/fsu-awards-2026-1.jpg
+    - _assets/images/news/fsu-awards-2026-2.jpg
+    - _assets/images/news/fsu-awards-2026-3.jpg
+  body: |
+    <p>I’m excited to share that I have been honored with three awards from the <a href="https://www.linkedin.com/company/fsu-department-of-mathematics/">FSU Department of Mathematics</a>:</p>
+    <ol>
+    <li>Tam Family Excellence in Graduate Student Research Award</li>
+    <li>Tam Family Poster Competition Award (2nd Place)</li>
+    <li>Distinguished Teaching Assistant Award</li>
+    </ol>
+    <p>This year marks the final chapter of my Ph.D. journey at <a href="https://www.linkedin.com/school/florida-state-university/">Florida State University</a>, as I will be graduating this Summer.</p>
+    <p>I’m incredibly grateful to my advisors, mentors, colleagues, and the department for their support throughout this journey. Thank you!</p>
+
+- title: "Poster at FSU Graduate Research Week"
+  date: 2026-04-03
+  when: "Apr 3, 2026"
+  description: "Presented Generalized EXTRA SGLD: Eliminating Network Bias in Decentralized Bayesian Learning."
+  image: _assets/images/news/grad-week-2026-thumb.jpg
+  photos:
+    - _assets/images/news/grad-week-2026-1.jpg
+  body: |
+    <p>I took part in Graduate Research Week in the Department of Mathematics at Florida State University, presenting my poster <em>Generalized EXTRA SGLD: Eliminating Network Bias in Decentralized Bayesian Learning</em>.</p>
+
+- title: "Talk at the AMS Spring Eastern Sectional Meeting"
+  date: 2026-03-28
+  when: "Mar 28–29, 2026"
+  description: "My first AMS sectional meeting, at Boston College, supported by an AMS Travel Award."
+  image: _assets/images/news/ams-boston-2026-thumb.jpg
+  photos:
+    - _assets/images/news/ams-boston-2026-1.jpg
+    - _assets/images/news/ams-boston-2026-2.jpg
+  body: |
+    <p>I recently participated in the 2026 Spring Eastern Sectional Meeting of the <a href="https://www.linkedin.com/company/american-mathematical-society/">American Mathematical Society</a> (AMS), held March 28–29 at <a href="https://www.linkedin.com/school/boston-college/">Boston College</a> in Chestnut Hill, MA.</p>
+    <p>This was my first AMS sectional meeting, and I was honored to receive an AMS Travel Award that partially supported my attendance. I presented my research in the Contributed Paper Session with the talk titled “Decentralized Constrained Sampling via Proximal Stochastic Langevin Dynamics.”</p>
+    <p>Grateful for the experience and already looking forward to building on the insights gained!</p>
+    <p><a href="talks/2026-03-28-ams.html">Talk abstract</a></p>
+
+- title: "ICERM workshop at Brown University"
+  date: 2026-03-02
+  when: "Mar 2–6, 2026"
+  description: "A week at the workshop on Bayesian Inverse Problems and Uncertainty Quantification."
+  image: _assets/images/news/icerm-2026-thumb.jpg
+  photos:
+    - _assets/images/news/icerm-2026-1.jpg
+  body: |
+    <p>I recently spent an incredible week at <a href="https://www.linkedin.com/school/brown-university/">Brown University</a> attending the <a href="https://www.linkedin.com/company/institute-for-computational-and-experimental-research-in-mathematics-icerm-/">Institute for Computational and Experimental Research in Mathematics (ICERM)</a> workshop on Bayesian Inverse Problems and Uncertainty Quantification.</p>
+    <p>My research focuses on stochastic optimization and Langevin dynamics based MCMC sampling algorithms. Particularly, I work on developing scalable algorithms for collaborative learning under regularization and privacy constraints.</p>
+    <p>The workshop was highly valuable. The discussions on high-dimensional sampling were especially relevant to my work, particularly in understanding how these algorithms can be adapted to a broader range of sampling problems. It was also inspiring to see how the community is addressing scalability challenges in inverse problems, which has given me new perspectives on refining my own Langevin-based approaches.</p>
+    <p>Beyond the technical sessions, I truly enjoyed connecting with researchers and exchanging ideas. I’m grateful for the insightful conversations and new connections formed throughout the week.</p>
+    <p>Many thanks to the organizers and all the participants for creating such a stimulating and collaborative environment.</p>
+
+- title: "Completed the Erdős Institute Data Science Boot Camp"
+  date: 2024-06-10
+  when: "Jun 10, 2024"
+  description: "Finished the May–Summer 2024 Data Science Boot Camp at The Erdős Institute."
+  image: _assets/images/news/erdos-2024-thumb.jpg
+  photos:
+    - _assets/images/news/erdos-2024-1.jpg
+  body: |
+    <p>Thrilled to announce that I have successfully completed the May-Summer 2024 Data Science Boot Camp at <a href="https://www.linkedin.com/company/the-erd%C5%91s-institute/">The Erdős Institute</a>!</p>
+    <p>A huge thank you to <a href="https://www.linkedin.com/in/roman-holowinsky-16645480/">Roman Holowinsky</a>, <a href="https://www.linkedin.com/in/steven-gubkin-525335273/">Steven Gubkin</a>, and <a href="https://www.linkedin.com/in/alec-clott/">Alec Clott, PhD</a>, and to my peers Nina Adhikari, PhD, <a href="https://www.linkedin.com/in/viraj-meruliya/">Viraj Meruliya</a>, <a href="https://www.linkedin.com/in/rebecca-ceppas-de-castro/">Rebecca Ceppas de Castro</a>, <a href="https://www.linkedin.com/in/philip-barron/">Philip Barron</a>, and <a href="https://www.linkedin.com/in/fulya-tastan/">Fulya Tastan</a>, who made this journey so enriching.</p>
+    <p>Looking forward to the opportunities ahead and to contributing to impactful data-driven projects.</p>
+    <p><a href="https://lnkd.in/eUs39m3w">lnkd.in/eUs39m3w</a></p>
+
+- title: "Bettye Anne Busbee Case Graduate Fellowship"
+  date: 2024-04-19
+  when: "Apr 19, 2024"
+  description: "Received the Bettye Anne Busbee Case Graduate Fellowship & Doctoral Mentorship Recognition from FSU Mathematics."
+  image: _assets/images/news/busbee-2024-thumb.jpg
+  photos:
+    - _assets/images/news/busbee-2024-1.jpg
+  body: |
+    <p>Excited to share some fantastic news!</p>
+    <p>I’m honored to have received the Bettye Anne Busbee Case Graduate Fellowship &amp; Doctoral Mentorship Recognition from the <a href="https://www.linkedin.com/company/fsu-department-of-mathematics/">FSU Department of Mathematics</a>!</p>
+    <p>This recognition means a lot to me and highlights the invaluable support I’ve received on my academic journey. Can’t thank enough the <a href="https://www.linkedin.com/company/fsu-department-of-mathematics/">FSU Department of Mathematics</a>, the sponsors, and of course my advisor Dr. Lingjiong Zhu. More excited for what’s to come!</p>
+
+- title: "Advanced to Ph.D. candidacy"
+  date: 2023-11-20
+  when: "Nov 20, 2023"
+  description: "Passed my candidacy exam at Florida State with a talk on the heavy-tail phenomenon in decentralized SGD."
+  image: _assets/images/news/candidacy-2023-thumb.jpg
+  photos:
+    - _assets/images/news/candidacy-2023-1.jpg
+  body: |
+    <p>Delighted to share that I am now officially a Ph.D. candidate in the Department of Mathematics at <a href="https://www.linkedin.com/school/florida-state-university/">Florida State University</a>. The topic of my presentation was “The Heavy-Tail Phenomenon in Decentralized Stochastic Gradient Descent.”</p>
+    <p>I am so thankful to my supervisor, Dr. Lingjiong Zhu, for his support and mentorship. I extend my sincere gratitude to the audience for taking their time to be here, and to the esteemed committee members, Dr. Feng Bao, Dr. <a href="https://www.linkedin.com/in/qi-feng-9b54b03b/">Qi Feng</a>, and Dr. <a href="https://www.linkedin.com/in/adrianbarbu/">Adrian Barbu</a>.</p>
+    <p><a href="talks/2023-11-20-candi.html">Talk page</a></p>
+
+- title: "Featured by the U.S. Embassy Dhaka"
+  date: 2020-08-01
+  when: "2020"
+  description: "Recognized among Bangladeshi students graduating from U.S. universities in 2020."
+  body: |
+    <p>The U.S. Embassy in Dhaka featured me among the Bangladeshi students who graduated from U.S. universities in 2020:</p>
+    <blockquote>Join us in congratulating Mohammad Rafiqul Islam! 👏👏👏 He graduated in May from Youngstown State University with a Master’s degree in Mathematics, &amp; was recognized as Youngstown State University College of STEM’s 2019-2020 Outstanding Graduate Student in Statistics!! 🏆🏆🏆 Way to go Rafiqul!! Can’t wait to see what you achieve next! The skies the limit! Congratulations!</blockquote>
+    <p><a href="https://www.facebook.com/share/v/1Fic2znfs3/">See the post on Facebook</a></p>

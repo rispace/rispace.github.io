@@ -1,0 +1,55 @@
+<div class="news-grid">
+<% for (const item of items) { %>
+<article class="ncard<%= item.image ? '' : ' noimg' %>">
+<% if (item.image) { %>
+<button class="nthumb" type="button" data-news-open aria-label="Open: <%- item.title %>"><img src="<%= item.image %>" alt="" loading="lazy"><% if (item.photos && item.photos.length > 1) { %><span class="ncount"><i class="bi bi-images"></i> <%= item.photos.length %></span><% } %></button>
+<% } else { %>
+<div class="nthumb nplain" aria-hidden="true"><i class="bi bi-megaphone"></i></div>
+<% } %>
+<div class="nbody">
+<time><%= item.when %></time>
+<h3><%= item.title %></h3>
+<p class="ndesc"><%= item.description %></p>
+<button class="nmore" type="button" data-news-open>Read more <i class="bi bi-arrow-right"></i></button>
+</div>
+<template class="nfull">
+<time><%= item.when %></time>
+<h2><%= item.title %></h2>
+<div class="ntext"><%= item.body %></div>
+<% if (item.photos && item.photos.length) { %>
+<div class="nphotos<%= item.photos.length === 1 ? ' one' : '' %>">
+<% for (const p of item.photos) { %><a href="<%= p %>" target="_blank" rel="noopener"><img src="<%= p %>" alt="Photo: <%- item.title %>" loading="lazy"></a><% } %>
+</div>
+<% } %>
+</template>
+</article>
+<% } %>
+</div>
+
+<dialog class="news-dialog" aria-label="News item">
+<button class="nclose" type="button" aria-label="Close"><i class="bi bi-x-lg"></i></button>
+<div class="ndlg-body"></div>
+</dialog>
+
+<script>
+(function () {
+  var dlg = document.currentScript.previousElementSibling;
+  while (dlg && !dlg.classList.contains("news-dialog")) dlg = dlg.previousElementSibling;
+  if (!dlg || dlg.dataset.ready) return;
+  dlg.dataset.ready = "1";
+  var body = dlg.querySelector(".ndlg-body");
+  document.addEventListener("click", function (e) {
+    var btn = e.target.closest("[data-news-open]");
+    if (!btn) return;
+    var card = btn.closest(".ncard");
+    var tpl = card && card.querySelector("template.nfull");
+    if (!tpl) return;
+    body.innerHTML = "";
+    body.appendChild(tpl.content.cloneNode(true));
+    if (typeof dlg.showModal === "function") dlg.showModal(); else dlg.setAttribute("open", "");
+    dlg.scrollTop = 0;
+  });
+  dlg.querySelector(".nclose").addEventListener("click", function () { dlg.close(); });
+  dlg.addEventListener("click", function (e) { if (e.target === dlg) dlg.close(); });
+})();
+</script>

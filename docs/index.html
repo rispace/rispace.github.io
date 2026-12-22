@@ -36,6 +36,8 @@ ul.task-list li input[type="checkbox"] {
 <script src="site_libs/quarto-search/quarto-search.js"></script>
 <meta name="quarto:offset" content="./">
 <link href="./_assets/images/favicon.ico" rel="icon">
+<script src="site_libs/quarto-listing/list.min.js"></script>
+<script src="site_libs/quarto-listing/quarto-listing.js"></script>
 <script src="site_libs/quarto-html/quarto.js" type="module"></script>
 <script src="site_libs/quarto-html/tabsets/tabsets.js" type="module"></script>
 <script src="site_libs/quarto-html/popper.min.js"></script>
@@ -76,6 +78,35 @@ ul.task-list li input[type="checkbox"] {
     "search-label": "Search"
   }
 }</script>
+<script>
+
+  window.document.addEventListener("DOMContentLoaded", function (_event) {
+    const listingTargetEl = window.document.querySelector('#listing-news-recent .list');
+    if (!listingTargetEl) {
+      // No listing discovered, do not attach.
+      return; 
+    }
+
+    const options = {
+      valueNames: ['listing-title','listing-date','listing-when','listing-description','listing-image','listing-photos','listing-body',{ data: ['index'] },{ data: ['categories'] },{ data: ['listing-date-sort'] }],
+      
+      searchColumns: ["listing-title","listing-date","listing-when","listing-description","listing-image","listing-photos","listing-body"],
+    };
+
+    window['quarto-listings'] = window['quarto-listings'] || {};
+    window['quarto-listings']['listing-news-recent'] = new List('listing-news-recent', options);
+
+    if (window['quarto-listing-loaded']) {
+      window['quarto-listing-loaded']();
+    }
+  });
+
+  window.addEventListener('hashchange',() => {
+    if (window['quarto-listing-loaded']) {
+      window['quarto-listing-loaded']();
+    }
+  })
+  </script>
 <script async="" src="https://www.googletagmanager.com/gtag/js?id=G-J42B20L4ER"></script>
 
 <script type="text/javascript">
@@ -360,7 +391,7 @@ Mohammad Rafiqul Islam
 <b>Postdoctoral Research Associate</b> · Iowa State University
 </div>
 <p class="lede">
-I design and analyze Langevin algorithms: Markov chain Monte Carlo methods for sampling high-dimensional distributions across networks of agents, inside constrained domains, and at higher orders of accuracy. At Iowa State I work with David&nbsp;P.&nbsp;Herzog. I earned my Ph.D.&nbsp;at Florida State University in 2026, advised by Lingjiong&nbsp;Zhu.
+I design and analyze Langevin algorithms: Markov chain Monte Carlo methods for sampling high-dimensional distributions across networks of agents, inside constrained domains, and at higher orders of accuracy. At Iowa State I work with David&nbsp;P.&nbsp;Herzog. I earned my Ph.D.&nbsp;at Florida State University in 2026, advised by Lingjiong&nbsp;Zhu. <a class="text-link" href="about.html">More about me</a>
 </p>
 <div class="btn-row">
 <p><a class="btn-r solid" href="./research.html">Research &amp; papers <i class="bi bi-arrow-right"></i></a> <a class="btn-r solid" href="_assets/documents/CV.pdf"><i class="bi bi-file-earmark-text"></i> CV (PDF)</a> <a class="btn-r solid" href="mailto:mri@iastate.edu"><i class="bi bi-envelope"></i> Email</a></p>
@@ -369,111 +400,253 @@ I design and analyze Langevin algorithms: Markov chain Monte Carlo methods for s
 <p><span><i class="bi bi-geo-alt"></i> Carver Hall 461, Ames, IA</span> <span><i class="bi bi-mortarboard"></i> <a href="https://scholar.google.com/citations?user=gTz5r68AAAAJ&amp;hl=en">Google Scholar</a></span> <span><i class="bi bi-github"></i> <a href="https://github.com/rispace">GitHub</a></span></p>
 </div>
 </div>
-<figure class="portrait-arch figure">
-<span class="arch" aria-hidden="true"></span><img src="_assets/images/rafiq-cutout.png" alt="Portrait of Mohammad Rafiqul Islam" class="figure-img">
+<figure class="hero-photo figure">
+<img src="_assets/images/rafiq-portrait.png" alt="Portrait of Mohammad Rafiqul Islam" class="figure-img">
 </figure>
-</div>
-</div>
-<div class="band">
-<div class="wrap">
-<div class="band-head">
-<h2>
-Research Spotlight
-</h2>
-<p><a class="text-link" href="./research.html">All research</a></p>
-</div>
-<div class="theme-grid">
-<div class="theme-card">
-<div class="num">
-<span>I.</span><span class="status">current · 2026</span>
-</div>
-<h3>
-Constrained dynamics with singular repulsion
-</h3>
-<p>
-Collision-free stochastic particle systems inside a constrained domain, and numerical schemes that stay stable near the singularity without creating artificial collisions. Joint work with D.&nbsp;P.&nbsp;Herzog.
-</p>
-<div class="refs">
-<a href="research/singular-langevin/" target="_blank">Project overview</a>
-</div>
-</div>
-<div class="theme-card">
-<div class="num">
-<span>II.</span><span class="status">2024 – 2026</span>
-</div>
-<h3>
-Decentralized Bayesian sampling
-</h3>
-<p>
-Agents on a network sample a shared posterior without pooling their data. This line of work removes network bias with EXTRA-type corrections and handles convex constraints through proximal regularization.
-</p>
-<div class="refs">
-<a href="research/extrasgld/" target="_blank">Generalized EXTRA SGLD</a><a href="research/dpsgld/" target="_blank">Decentralized Proximal SGLD</a>
-</div>
-</div>
-<div class="theme-card">
-<div class="num">
-<span>III.</span><span class="status">2025</span>
-</div>
-<h3>
-High-order Langevin Monte Carlo
-</h3>
-<p>
-Samplers built from <span class="math inline">\(P\)</span>-th order Langevin dynamics through splitting and accurate integration. Their Wasserstein guarantees depend better on the dimension and the accuracy level as the order grows.
-</p>
-<div class="refs">
-<a href="research/holmc/" target="_blank">High-Order Langevin Monte Carlo</a>
-</div>
-</div>
-</div>
 </div>
 </div>
 <div class="band tint">
 <div class="wrap">
-<div class="two-col">
-<div>
+<div class="band-head">
 <h2>
 News
 </h2>
-<ul class="news">
-<li>
-<time>nov 2026</time><span>Contributed Talk on <strong>Generalized EXTRA Stochastic Gradient Langevin dynamics</strong> at the 2026 American Mathematical Society (AMS) Fall Western Sectional Meeting, Arizona State University, Tempe, AZ.</span>
-</li>
-<li>
-<time>sep 2026</time><span>Talk on <strong>scalable sampling via Langevin dynamics</strong> at the Analysis, Geometry &amp; Probability Seminar, Iowa State.</span>
-</li>
-<li>
-<time>aug 2026</time><span>Joined <strong>Iowa State University</strong> as a postdoctoral research associate in probability.</span>
-</li>
-<li>
-<time>jul 2026</time><span>Completed my <strong>Ph.D.&nbsp;at Florida State</strong>: <em>Advances in Langevin Algorithms for Decentralized, Constrained, and Accelerated Sampling.</em></span>
-</li>
-<!-- <li><time>apr 2026</time><span>Received FSU's <strong>Distinguished Teaching Assistant Award</strong> and the <strong>Tam Family Excellence in Graduate Student Research Award</strong>.</span></li> -->
-</ul>
 </div>
-<div>
+<div id="listing-news-recent" class="quarto-listing quarto-listing-container-custom">
+<div class="news-grid">
+<article class="ncard">
+<button class="nthumb" type="button" data-news-open="" aria-label="Open: Contributed talk at the AMS Fall Western Sectional Meeting">
+<img src="_assets/images/news/ams-asu-2026-thumb.jpg" alt="" loading="lazy"><span class="ncount"><i class="bi bi-images"></i> 4</span>
+</button>
+<div class="nbody">
+<time>Nov 7–8, 2026</time>
+<h3>
+Contributed talk at the AMS Fall Western Sectional Meeting
+</h3>
+<p class="ndesc">
+Presented Generalized EXTRA Stochastic Gradient Langevin Dynamics at Arizona State University, Tempe, AZ.
+</p>
+<button class="nmore" type="button" data-news-open="">
+Read more <i class="bi bi-arrow-right"></i>
+</button>
+</div>
+<template class="nfull"> <time>Nov 7–8, 2026</time>
 <h2>
-Selected papers
+Contributed talk at the AMS Fall Western Sectional Meeting
 </h2>
-<ol class="mini-pubs">
-<li>
-<a class="t" href="research/dpsgld/" target="_blank">Decentralized Proximal Stochastic Gradient Langevin Dynamics</a><span class="by"><b>M. R. Islam</b>, L. Zhu · arXiv 2026</span>
-</li>
-<li>
-<a class="t" href="research/holmc/" target="_blank">High-Order Langevin Monte Carlo Algorithms</a><span class="by">T. L. Dang, M. Gürbüzbalaban, <b>M. R. Islam</b>, N. Yao, L. Zhu · arXiv 2025</span>
-</li>
-<li>
-<a class="t" href="research/extrasgld/" target="_blank">Generalized EXTRA Stochastic Gradient Langevin Dynamics</a><span class="by">M. Gürbüzbalaban, <b>M. R. Islam</b>, X. Wang, L. Zhu · arXiv 2024</span>
-</li>
-<li>
-<a class="t" href="publication/pub2/" target="_blank">GJR-GARCH Volatility Modeling under NIG and ANN for Predicting Top Cryptocurrencies</a><span class="by">F. Mostafa, P. Saha, <b>M. R. Islam</b>, N. Nguyen · J. Risk Financial Manag. 2021</span>
-</li>
-</ol>
-<p style="margin-top:1.1rem">
-<a class="text-link" href="./research.html#publications" target="_blank">Full publication list</a>
+<div class="ntext">
+<p>
+I gave a contributed talk, <em>Generalized EXTRA Stochastic Gradient Langevin Dynamics</em>, at the 2026 Fall Western Sectional Meeting of the American Mathematical Society (AMS), held November 7–8 at Arizona State University in Tempe, Arizona.
+</p>
+<p>
+<a href="talks/2026-11-07-ams.html">Talk abstract</a> · <a href="research/extrasgld/">Related paper</a>
 </p>
 </div>
+<div class="nphotos">
+<p><a href="_assets/images/news/ams-asu-2026-1.jpg" target="_blank" rel="noopener"><img src="_assets/images/news/ams-asu-2026-1.jpg" alt="Photo: Contributed talk at the AMS Fall Western Sectional Meeting" loading="lazy"></a><a href="_assets/images/news/ams-asu-2026-2.jpg" target="_blank" rel="noopener"><img src="_assets/images/news/ams-asu-2026-2.jpg" alt="Photo: Contributed talk at the AMS Fall Western Sectional Meeting" loading="lazy"></a><a href="_assets/images/news/ams-asu-2026-3.jpg" target="_blank" rel="noopener"><img src="_assets/images/news/ams-asu-2026-3.jpg" alt="Photo: Contributed talk at the AMS Fall Western Sectional Meeting" loading="lazy"></a><a href="_assets/images/news/ams-asu-2026-4.jpg" target="_blank" rel="noopener"><img src="_assets/images/news/ams-asu-2026-4.jpg" alt="Photo: Contributed talk at the AMS Fall Western Sectional Meeting" loading="lazy"></a></p>
 </div>
+</template>
+</article>
+<article class="ncard noimg">
+<div class="nthumb nplain" aria-hidden="true">
+<i class="bi bi-megaphone"></i>
+</div>
+<div class="nbody">
+<time>Sep 9, 2026</time>
+<h3>
+Seminar talk at Iowa State
+</h3>
+<p class="ndesc">
+Spoke on scalable sampling algorithms via Langevin dynamics at the Analysis, Geometry &amp; Probability Seminar.
+</p>
+<button class="nmore" type="button" data-news-open="">
+Read more <i class="bi bi-arrow-right"></i>
+</button>
+</div>
+<template class="nfull"> <time>Sep 9, 2026</time>
+<h2>
+Seminar talk at Iowa State
+</h2>
+<div class="ntext">
+<p>
+I spoke on <em>Scalable Sampling Algorithms via Langevin Dynamics</em> at the Analysis, Geometry and Probability Seminar, Department of Mathematics, Iowa State University.
+</p>
+<p>
+<a href="talks/2026-09-09-isu-agp.html">Talk abstract</a>
+</p>
+</div>
+</template>
+</article>
+<article class="ncard">
+<button class="nthumb" type="button" data-news-open="" aria-label="Open: Joined Iowa State University">
+<img src="_assets/images/news/isu-joined-2026-thumb.jpg" alt="" loading="lazy">
+</button>
+<div class="nbody">
+<time>Aug 2026</time>
+<h3>
+Joined Iowa State University
+</h3>
+<p class="ndesc">
+Started as a postdoctoral research associate in probability, working with David P. Herzog.
+</p>
+<button class="nmore" type="button" data-news-open="">
+Read more <i class="bi bi-arrow-right"></i>
+</button>
+</div>
+<template class="nfull"> <time>Aug 2026</time>
+<h2>
+Joined Iowa State University
+</h2>
+<div class="ntext">
+<p>
+I joined the Department of Mathematics at Iowa State University as a postdoctoral research associate in probability, working with Professor David P. Herzog.
+</p>
+</div>
+<div class="nphotos one">
+<p><a href="_assets/images/news/isu-joined-2026-1.jpg" target="_blank" rel="noopener"><img src="_assets/images/news/isu-joined-2026-1.jpg" alt="Photo: Joined Iowa State University" loading="lazy"></a></p>
+</div>
+</template>
+</article>
+<article class="ncard">
+<button class="nthumb" type="button" data-news-open="" aria-label="Open: Defended my Ph.D. dissertation">
+<img src="_assets/images/news/phd-defense-2026-thumb.jpg" alt="" loading="lazy"><span class="ncount"><i class="bi bi-images"></i> 2</span>
+</button>
+<div class="nbody">
+<time>Jun 9, 2026</time>
+<h3>
+Defended my Ph.D.&nbsp;dissertation
+</h3>
+<p class="ndesc">
+Advances in Langevin Algorithms for Decentralized, Constrained, and Accelerated Sampling, Florida State University.
+</p>
+<button class="nmore" type="button" data-news-open="">
+Read more <i class="bi bi-arrow-right"></i>
+</button>
+</div>
+<template class="nfull"> <time>Jun 9, 2026</time>
+<h2>
+Defended my Ph.D.&nbsp;dissertation
+</h2>
+<div class="ntext">
+<p>
+I defended my Ph.D.&nbsp;dissertation, <em>Advances in Langevin Algorithms for Decentralized, Constrained, and Accelerated Sampling</em>, in the Department of Mathematics at Florida State University. My advisor is Dr.&nbsp;Lingjiong Zhu. The degree was conferred in July 2026.
+</p>
+</div>
+<div class="nphotos">
+<p><a href="_assets/images/news/phd-defense-2026-1.jpg" target="_blank" rel="noopener"><img src="_assets/images/news/phd-defense-2026-1.jpg" alt="Photo: Defended my Ph.D. dissertation" loading="lazy"></a><a href="_assets/images/news/phd-defense-2026-2.jpg" target="_blank" rel="noopener"><img src="_assets/images/news/phd-defense-2026-2.jpg" alt="Photo: Defended my Ph.D. dissertation" loading="lazy"></a></p>
+</div>
+</template>
+</article>
+<article class="ncard">
+<button class="nthumb" type="button" data-news-open="" aria-label="Open: Three awards from FSU Mathematics">
+<img src="_assets/images/news/fsu-awards-2026-thumb.jpg" alt="" loading="lazy"><span class="ncount"><i class="bi bi-images"></i> 3</span>
+</button>
+<div class="nbody">
+<time>Apr 10, 2026</time>
+<h3>
+Three awards from FSU Mathematics
+</h3>
+<p class="ndesc">
+Tam Family Excellence in Graduate Student Research Award, Tam Family Poster Competition (2nd place), and Distinguished Teaching Assistant Award.
+</p>
+<button class="nmore" type="button" data-news-open="">
+Read more <i class="bi bi-arrow-right"></i>
+</button>
+</div>
+<template class="nfull"> <time>Apr 10, 2026</time>
+<h2>
+Three awards from FSU Mathematics
+</h2>
+<div class="ntext">
+<p>
+I’m excited to share that I have been honored with three awards from the <a href="https://www.linkedin.com/company/fsu-department-of-mathematics/">FSU Department of Mathematics</a>:
+</p>
+<ol>
+<li>
+Tam Family Excellence in Graduate Student Research Award
+</li>
+<li>
+Tam Family Poster Competition Award (2nd Place)
+</li>
+<li>
+Distinguished Teaching Assistant Award
+</li>
+</ol>
+<p>
+This year marks the final chapter of my Ph.D.&nbsp;journey at <a href="https://www.linkedin.com/school/florida-state-university/">Florida State University</a>, as I will be graduating this Summer.
+</p>
+<p>
+I’m incredibly grateful to my advisors, mentors, colleagues, and the department for their support throughout this journey. Thank you!
+</p>
+</div>
+<div class="nphotos">
+<p><a href="_assets/images/news/fsu-awards-2026-1.jpg" target="_blank" rel="noopener"><img src="_assets/images/news/fsu-awards-2026-1.jpg" alt="Photo: Three awards from FSU Mathematics" loading="lazy"></a><a href="_assets/images/news/fsu-awards-2026-2.jpg" target="_blank" rel="noopener"><img src="_assets/images/news/fsu-awards-2026-2.jpg" alt="Photo: Three awards from FSU Mathematics" loading="lazy"></a><a href="_assets/images/news/fsu-awards-2026-3.jpg" target="_blank" rel="noopener"><img src="_assets/images/news/fsu-awards-2026-3.jpg" alt="Photo: Three awards from FSU Mathematics" loading="lazy"></a></p>
+</div>
+</template>
+</article>
+<article class="ncard">
+<button class="nthumb" type="button" data-news-open="" aria-label="Open: Poster at FSU Graduate Research Week">
+<img src="_assets/images/news/grad-week-2026-thumb.jpg" alt="" loading="lazy">
+</button>
+<div class="nbody">
+<time>Apr 3, 2026</time>
+<h3>
+Poster at FSU Graduate Research Week
+</h3>
+<p class="ndesc">
+Presented Generalized EXTRA SGLD: Eliminating Network Bias in Decentralized Bayesian Learning.
+</p>
+<button class="nmore" type="button" data-news-open="">
+Read more <i class="bi bi-arrow-right"></i>
+</button>
+</div>
+<template class="nfull"> <time>Apr 3, 2026</time>
+<h2>
+Poster at FSU Graduate Research Week
+</h2>
+<div class="ntext">
+<p>
+I took part in Graduate Research Week in the Department of Mathematics at Florida State University, presenting my poster <em>Generalized EXTRA SGLD: Eliminating Network Bias in Decentralized Bayesian Learning</em>.
+</p>
+</div>
+<div class="nphotos one">
+<p><a href="_assets/images/news/grad-week-2026-1.jpg" target="_blank" rel="noopener"><img src="_assets/images/news/grad-week-2026-1.jpg" alt="Photo: Poster at FSU Graduate Research Week" loading="lazy"></a></p>
+</div>
+</template>
+</article>
+</div>
+<dialog class="news-dialog" aria-label="News item"> <button class="nclose" type="button" aria-label="Close"><i class="bi bi-x-lg"></i></button>
+<div class="ndlg-body">
+
+</div>
+<p></p></dialog><p></p>
+<script>
+(function () {
+  var dlg = document.currentScript.previousElementSibling;
+  while (dlg && !dlg.classList.contains("news-dialog")) dlg = dlg.previousElementSibling;
+  if (!dlg || dlg.dataset.ready) return;
+  dlg.dataset.ready = "1";
+  var body = dlg.querySelector(".ndlg-body");
+  document.addEventListener("click", function (e) {
+    var btn = e.target.closest("[data-news-open]");
+    if (!btn) return;
+    var card = btn.closest(".ncard");
+    var tpl = card && card.querySelector("template.nfull");
+    if (!tpl) return;
+    body.innerHTML = "";
+    body.appendChild(tpl.content.cloneNode(true));
+    if (typeof dlg.showModal === "function") dlg.showModal(); else dlg.setAttribute("open", "");
+    dlg.scrollTop = 0;
+  });
+  dlg.querySelector(".nclose").addEventListener("click", function () { dlg.close(); });
+  dlg.addEventListener("click", function (e) { if (e.target === dlg) dlg.close(); });
+})();
+</script>
+<div class="listing-no-matching d-none">No matching items</div>
+</div>
+<p class="news-all">
+<a class="btn-r" href="./news.html">See all news <i class="bi bi-arrow-right"></i></a>
+</p>
 </div>
 </div>
 <div class="band">
@@ -498,6 +671,7 @@ I have taught calculus, differential equations, precalculus, and actuarial mathe
 </div>
 </div>
 </div>
+
 
 
 

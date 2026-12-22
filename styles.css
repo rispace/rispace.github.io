@@ -687,3 +687,64 @@ body.quarto-dark .portrait-arch::before { inset: calc(2% + 14px) -14px -14px 14p
 /* CV: submission status after a preprint */
 .cv-status { font-style: italic; color: var(--muted); font-size: .92em; }
 .cv-status::before { content: "("; } .cv-status::after { content: ")"; }
+
+/* ---------- home: portrait photo (same photo as the About page) ---------- */
+.hero-photo { margin: 0; justify-self: center; width: min(100%, 21rem); }
+.hero-photo img { display: block; width: 100%; aspect-ratio: 1; object-fit: cover; margin: 0 !important; border-radius: 18px !important; box-shadow: var(--shadow); }
+@media (min-width: 992px) { .home-hero .hero-photo { order: -1; justify-self: start; } }
+@media (max-width: 991.98px) { .home-hero .hero-photo { order: -1; width: min(62%, 15rem); margin: 0 auto .4rem; } }
+
+/* ---------- news cards + reader ---------- */
+.news-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1.3rem; }
+.ncard { display: flex; flex-direction: column; background: var(--surface); border: 1px solid var(--line); border-radius: 10px; overflow: hidden; transition: transform .15s ease, box-shadow .15s ease; }
+.ncard:hover { transform: translateY(-2px); box-shadow: var(--shadow); }
+.nthumb { position: relative; display: block; width: 100%; aspect-ratio: 4 / 3; padding: 0; border: 0; background: var(--surface-2); cursor: pointer; overflow: hidden; }
+.nthumb img { display: block; width: 100%; height: 100%; object-fit: cover; margin: 0 !important; border-radius: 0 !important; transition: transform .35s ease; }
+.ncard:hover .nthumb img { transform: scale(1.03); }
+.nthumb.nplain { display: flex; align-items: center; justify-content: center; cursor: default; background: var(--ribbon-soft); color: var(--ribbon); font-size: 2.6rem; }
+.ncount { position: absolute; right: .55rem; bottom: .55rem; background: rgba(15, 20, 30, .68); color: #fff; font-size: .8rem; line-height: 1; padding: .3rem .55rem; border-radius: 999px; }
+.nbody { display: flex; flex-direction: column; flex: 1; padding: 1rem 1.1rem 1.05rem; }
+.nbody time { font-size: .9rem; color: var(--ribbon); font-variant: small-caps; letter-spacing: .04em; }
+.nbody h3 { font-size: 1.12rem; line-height: 1.3; margin: .3rem 0 .45rem; color: var(--ink-strong); }
+.ndesc { flex: 1; margin: 0 0 .85rem; color: var(--muted); font-size: .96rem; line-height: 1.5; text-align: left !important; }
+.nmore { align-self: flex-start; padding: 0; border: 0; background: none; color: var(--link); font: inherit; font-size: .95rem; cursor: pointer; }
+.nmore:hover { text-decoration: underline; }
+.nmore i { font-size: .85em; margin-left: .15rem; }
+.news-all { margin: 1.8rem 0 0; text-align: center !important; }
+
+dialog.news-dialog { width: min(920px, calc(100vw - 32px)); max-height: calc(100vh - 48px); padding: 1.9rem 2.2rem 2.2rem; border: 1px solid var(--line); border-radius: 12px; background: var(--paper); color: var(--ink); box-shadow: 0 24px 60px rgba(0, 0, 0, .35); overflow: auto; }
+dialog.news-dialog::backdrop { background: rgba(10, 14, 22, .62); }
+.nclose { position: sticky; top: 0; float: right; margin: -.6rem -.9rem 0 1rem; width: 2.3rem; height: 2.3rem; border-radius: 50%; border: 1px solid var(--line); background: var(--surface); color: var(--ink); cursor: pointer; z-index: 2; }
+.nclose:hover { border-color: var(--accent); color: var(--accent); }
+.ndlg-body time { font-size: .95rem; color: var(--ribbon); font-variant: small-caps; letter-spacing: .04em; }
+.ndlg-body h2 { font-size: clamp(1.4rem, 3vw, 1.8rem); line-height: 1.25; margin: .25rem 0 1rem; color: var(--ink-strong); }
+.ntext p, .ntext li { text-align: justify; hyphens: auto; }
+.ntext blockquote { margin: .8rem 0; padding: .2rem 0 .2rem 1rem; border-left: 3px solid var(--ribbon); color: var(--muted); font-style: italic; }
+.nphotos { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .8rem; align-items: start; margin-top: 1.3rem; }
+.nphotos.one { grid-template-columns: minmax(0, 1fr); }
+.nphotos a { display: block; }
+.nphotos img { display: block; width: 100%; height: auto; margin: 0 !important; border-radius: 8px !important; }
+@media (max-width: 991.98px) { .news-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 640px) {
+  .news-grid { grid-template-columns: minmax(0, 1fr); }
+  dialog.news-dialog { padding: 1.4rem 1.1rem 1.6rem; }
+  .nphotos { grid-template-columns: minmax(0, 1fr); }
+}
+
+/* ---------- research: "How a Langevin sampler works" opens the page ---------- */
+.how-col h1 { font-size: clamp(2rem, 4vw, 2.7rem); line-height: 1.15; margin: 0 0 .5rem; }
+.how-col .lede { color: var(--muted); }
+.r-head .demo canvas { aspect-ratio: 16 / 9; }
+.r-head .demo-foot { grid-template-columns: minmax(0, 1fr); }
+@media (min-width: 992px) { .r-head .glance { position: sticky; top: 5.5rem; } }
+.nphotos > p { display: contents; }
+.ntext a { color: var(--link); text-decoration: underline; text-underline-offset: .16em; text-decoration-thickness: 1px; }
+.how-col .step3 p { text-align: left !important; }
+
+/* news: thumbnails a little smaller (16:9) */
+.nthumb { aspect-ratio: 16 / 9; }
+.nbody { padding: .85rem 1rem .95rem; }
+
+/* home portrait: background removed, sits on the page colour */
+.hero-photo img { aspect-ratio: auto; object-fit: contain; border-radius: 0 !important; box-shadow: none !important;
+  -webkit-mask-image: none; mask-image: none; }

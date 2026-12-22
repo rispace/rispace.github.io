@@ -355,84 +355,13 @@ window.Quarto = {
 
 <div class="wrap">
 <div class="r-head">
-<div>
-<h1>
-Research
+<div class="how-col">
+<h1 id="how-it-works">
+How a Langevin sampler works
 </h1>
 <p class="lede">
-Many questions in statistics and machine learning come down to drawing random samples from a complicated probability distribution. I study Langevin algorithms, which are Markov chain Monte Carlo methods that do this by simulating a random walk guided by the shape of the distribution. My work proves how quickly these samplers converge and designs versions that scale to networks of computers, respect constraints, and use higher-order dynamics to move faster.
-</p>
-<ul class="r-areas">
-<li>
-<span class="n">I</span>
-<div>
-<b>Decentralized sampling.</b> <span class="d">Agents on a network learn a shared posterior without pooling their data.</span>
-</div>
-</li>
-<li>
-<span class="n">II</span>
-<div>
-<b>Constrained and singular dynamics.</b> <span class="d">Samplers that stay inside a domain and avoid collisions.</span>
-</div>
-</li>
-<li>
-<span class="n">III</span>
-<div>
-<b>High-order Langevin Monte Carlo.</b> <span class="d">Faster mixing from higher-order dynamics, with Wasserstein guarantees.</span>
-</div>
-</li>
-<li>
-<span class="n">IV</span>
-<div>
-<b>Financial engineering.</b> <span class="d">Time-series prediction, derivative pricing, and risk.</span>
-</div>
-</li>
-</ul>
-</div>
-<div class="glance">
-<h2>
-At a glance
-</h2>
-<div class="nums">
-<div>
-<b>5</b><span>papers</span>
-</div>
-<div>
-<b>8</b><span>talks</span>
-</div>
-<div>
-<b>4</b><span>mentees</span>
-</div>
-</div>
-<ul class="profiles-list">
-<li>
-<a href="https://scholar.google.com/citations?user=gTz5r68AAAAJ&amp;hl=en"><i class="bi bi-mortarboard-fill"></i><span>Google Scholar<span class="sub">citations &amp; papers</span></span><span class="go">→</span></a>
-</li>
-<li>
-<a href="https://orcid.org/0000-0002-4376-8971"><i class="bi bi-person-vcard"></i><span>ORCID<span class="sub">0000-0002-4376-8971</span></span><span class="go">→</span></a>
-</li>
-<li>
-<a href="https://www.researchgate.net/profile/Mohammad-Rafiqul-Islam-5"><i class="bi bi-journal-richtext"></i><span>ResearchGate<span class="sub">publications &amp; discussions</span></span><span class="go">→</span></a>
-</li>
-<li>
-<a href="https://github.com/rispace"><i class="bi bi-github"></i><span>GitHub<span class="sub">github.com/rispace</span></span><span class="go">→</span></a>
-</li>
-</ul>
-</div>
-</div>
-</div>
-<div class="band tint">
-<div class="wrap">
-<div class="band-head">
-<div>
-<h2 id="how-it-works">
-How a Langevin sampler works
-</h2>
-<p>
 A short, hands-on introduction for anyone new to the topic.
 </p>
-</div>
-</div>
 <p>Suppose we want random numbers whose histogram follows a given curve. In this example the target is a mixture of two familiar bell curves (normal distributions), one centred at <span class="math inline">\(-1\)</span> that holds 60% of the probability and one centred at <span class="math inline">\(1.2\)</span> that holds the other 40%:</p>
 <p><span class="math display">\[\pi(x) \;=\; 0.6\cdot\frac{1}{0.7\sqrt{2\pi}}\,e^{-\frac{(x+1)^2}{2(0.7)^2}} \;+\; 0.4\cdot\frac{1}{0.6\sqrt{2\pi}}\,e^{-\frac{(x-1.2)^2}{2(0.6)^2}} .\]</span></p>
 <p>We can write this formula down and evaluate it at any point, but there is no direct way to draw random numbers from it. A Langevin sampler gets around this with walkers that take small random steps guided by the shape of <span class="math inline">\(\pi\)</span>.</p>
@@ -504,6 +433,37 @@ Turn the kicks off and every walker stops at the bottom of its nearest valley. T
 My research asks how quickly this happens, and how to keep it fast and accurate in high dimensions, across networks of computers, and inside constrained regions.
 </p>
 </div>
+</div>
+</div>
+<div class="glance">
+<h2>
+At a glance
+</h2>
+<div class="nums">
+<div>
+<b>6</b><span>papers</span>
+</div>
+<div>
+<b>9</b><span>talks</span>
+</div>
+<div>
+<b>4</b><span>mentees</span>
+</div>
+</div>
+<ul class="profiles-list">
+<li>
+<a href="https://scholar.google.com/citations?user=gTz5r68AAAAJ&amp;hl=en"><i class="bi bi-mortarboard-fill"></i><span>Google Scholar<span class="sub">citations &amp; papers</span></span><span class="go">→</span></a>
+</li>
+<li>
+<a href="https://orcid.org/0000-0002-4376-8971"><i class="bi bi-person-vcard"></i><span>ORCID<span class="sub">0000-0002-4376-8971</span></span><span class="go">→</span></a>
+</li>
+<li>
+<a href="https://www.researchgate.net/profile/Mohammad-Rafiqul-Islam-5"><i class="bi bi-journal-richtext"></i><span>ResearchGate<span class="sub">publications &amp; discussions</span></span><span class="go">→</span></a>
+</li>
+<li>
+<a href="https://github.com/rispace"><i class="bi bi-github"></i><span>GitHub<span class="sub">github.com/rispace</span></span><span class="go">→</span></a>
+</li>
+</ul>
 </div>
 </div>
 </div>
@@ -590,6 +550,46 @@ BibTeX
   year={2026}
 }</pre>
 <button class="bibtex-copy" data-copy-target="bib-dpsgld" type="button">
+Copy
+</button>
+</div>
+</details>
+</div>
+</div>
+</article>
+<article class="pub">
+<div class="pub-rail">
+<span class="year">2026</span><span class="type">Preprint</span><a class="pub-thumb" href="https://openreview.net/forum?id=GZxEMfjutA"><img class="th-light" src="_assets/images/pubs/rawls.png" alt="Illustration: a Nash bargaining solution where a level set of the Nash product touches the frontier of achievable utilities for two groups"><img class="th-dark" src="_assets/images/pubs/rawls-dark.png" alt="" aria-hidden="true"></a>
+</div>
+<div>
+<h3>
+<a href="https://openreview.net/forum?id=GZxEMfjutA">Rawls–Shapley Fairness: A Nash-Bargaining Approach to Equitable Machine Learning</a>
+</h3>
+<div class="authors">
+Forhan Bin Emdad, Mohammad Ishtiaque Rahman, and <b>Mohammad Rafiqul Islam</b>
+</div>
+<div class="venue">
+OpenReview · under review
+</div>
+<p class="summary">
+A fairness framework for machine learning that treats equitable prediction as a bargaining problem between groups. Drawing on Rawlsian and Shapley-value ideas, it uses a Nash-bargaining formulation to balance the utilities of different groups. Two variants, RS-Known and RS-Proxy, are evaluated on the Adult and COMPAS benchmarks.
+</p>
+<div class="pub-actions">
+<a href="https://openreview.net/pdf?id=GZxEMfjutA">PDF</a><a href="https://openreview.net/forum?id=GZxEMfjutA">OpenReview</a>
+<details class="bibtex-dropdown">
+<summary>
+BibTeX
+</summary>
+<div class="bibtex-panel">
+<pre id="bib-rawls">@misc{emdad2026rawls,
+  title={Rawls--Shapley Fairness: A Nash-Bargaining Approach to Equitable Machine Learning},
+  author={Emdad, Forhan Bin and Rahman, Mohammad Ishtiaque and Islam, Mohammad Rafiqul},
+  howpublished={OpenReview},
+  url={https://openreview.net/forum?id=GZxEMfjutA},
+  note={Under review},
+  year={2026}
+}</pre>
+<button class="bibtex-copy" data-copy-target="bib-rawls" type="button">
 Copy
 </button>
 </div>
@@ -764,6 +764,13 @@ Talks &amp; presentations
 </div>
 </div>
 <ul class="talks">
+<li>
+<time>Nov 7, 2026</time>
+<div>
+<a class="t" href="talks/2026-11-07-ams.html">Generalized EXTRA Stochastic Gradient Langevin Dynamics</a><span class="where">AMS Fall Western Sectional Meeting · Arizona State University, AZ</span>
+</div>
+<span class="kind">Contributed</span>
+</li>
 <li>
 <time>Sep 9, 2026</time>
 <div>

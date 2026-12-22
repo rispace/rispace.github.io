@@ -1,5 +1,11 @@
 ---
 page-layout: custom
+listing:
+  - id: news-recent
+    contents: news.yml
+    template: _includes/news.ejs
+    sort: "date desc"
+    max-items: 6
 ---
 
 ::: {.wrap}
@@ -8,7 +14,7 @@ page-layout: custom
 <h1>Mohammad Rafiqul Islam</h1>
 <div class="role"><b>Postdoctoral Research Associate</b> · Iowa State University </div>
 
-<p class="lede">I design and analyze Langevin algorithms: Markov chain Monte Carlo methods for sampling high-dimensional distributions across networks of agents, inside constrained domains, and at higher orders of accuracy. At Iowa State I work with David&nbsp;P.&nbsp;Herzog. I earned my Ph.D. at Florida State University in 2026, advised by Lingjiong&nbsp;Zhu.</p>
+<p class="lede">I design and analyze Langevin algorithms: Markov chain Monte Carlo methods for sampling high-dimensional distributions across networks of agents, inside constrained domains, and at higher orders of accuracy. At Iowa State I work with David&nbsp;P.&nbsp;Herzog. I earned my Ph.D. at Florida State University in 2026, advised by Lingjiong&nbsp;Zhu. <a class="text-link" href="about.html">More about me</a></p>
 
 <div class="btn-row">
 <a class="btn-r solid" href="research.qmd">Research &amp; papers <i class="bi bi-arrow-right"></i></a>
@@ -23,67 +29,20 @@ page-layout: custom
 </div>
 :::
 
-<figure class="portrait-arch"><span class="arch" aria-hidden="true"></span><img src="_assets/images/rafiq-cutout.png" alt="Portrait of Mohammad Rafiqul Islam"></figure>
-:::
-:::
-
-::: {.band}
-::: {.wrap}
-::: {.band-head}
-<h2>Research Spotlight</h2>
-<a class="text-link" href="research.qmd">All research</a>
-:::
-
-::: {.theme-grid}
-::: {.theme-card}
-<div class="num"><span>I.</span><span class="status">current · 2026</span></div>
-<h3>Constrained dynamics with singular repulsion</h3>
-<p>Collision-free stochastic particle systems inside a constrained domain, and numerical schemes that stay stable near the singularity without creating artificial collisions. Joint work with D.&nbsp;P.&nbsp;Herzog.</p>
-<div class="refs"><a href="research/singular-langevin/" target="_blank">Project overview</a></div>
-:::
-
-::: {.theme-card}
-<div class="num"><span>II.</span><span class="status">2024 – 2026</span></div>
-<h3>Decentralized Bayesian sampling</h3>
-<p>Agents on a network sample a shared posterior without pooling their data. This line of work removes network bias with EXTRA-type corrections and handles convex constraints through proximal regularization.</p>
-<div class="refs"><a href="research/extrasgld/" target="_blank">Generalized EXTRA SGLD</a><a href="research/dpsgld/" target="_blank">Decentralized Proximal SGLD</a></div>
-:::
-
-::: {.theme-card}
-<div class="num"><span>III.</span><span class="status">2025</span></div>
-<h3>High-order Langevin Monte Carlo</h3>
-<p>Samplers built from $P$-th order Langevin dynamics through splitting and accurate integration. Their Wasserstein guarantees depend better on the dimension and the accuracy level as the order grows.</p>
-<div class="refs"><a href="research/holmc/" target="_blank">High-Order Langevin Monte Carlo</a></div>
-:::
-:::
+<figure class="hero-photo"><img src="_assets/images/rafiq-portrait.png" alt="Portrait of Mohammad Rafiqul Islam"></figure>
 :::
 :::
 
 ::: {.band .tint}
 ::: {.wrap}
-::: {.two-col}
-::: {}
+::: {.band-head}
 <h2>News</h2>
-<ul class="news">
-<li><time>nov 2026</time><span>Contributed Talk on <strong>Generalized EXTRA Stochastic Gradient Langevin dynamics</strong> at the 2026 American Mathematical Society (AMS) Fall Western Sectional Meeting, Arizona State University, Tempe, AZ.</span></li>
-<li><time>sep 2026</time><span>Talk on <strong>scalable sampling via Langevin dynamics</strong> at the Analysis, Geometry &amp; Probability Seminar, Iowa State.</span></li>
-<li><time>aug 2026</time><span>Joined <strong>Iowa State University</strong> as a postdoctoral research associate in probability.</span></li>
-<li><time>jul 2026</time><span>Completed my <strong>Ph.D. at Florida State</strong>: <em>Advances in Langevin Algorithms for Decentralized, Constrained, and Accelerated Sampling.</em></span></li>
-<!-- <li><time>apr 2026</time><span>Received FSU's <strong>Distinguished Teaching Assistant Award</strong> and the <strong>Tam Family Excellence in Graduate Student Research Award</strong>.</span></li> -->
-</ul>
 :::
 
-::: {}
-<h2>Selected papers</h2>
-<ol class="mini-pubs">
-<li><a class="t" href="research/dpsgld/" target="_blank">Decentralized Proximal Stochastic Gradient Langevin Dynamics</a><span class="by"><b>M. R. Islam</b>, L. Zhu · arXiv 2026</span></li>
-<li><a class="t" href="research/holmc/" target="_blank">High-Order Langevin Monte Carlo Algorithms</a><span class="by">T. L. Dang, M. Gürbüzbalaban, <b>M. R. Islam</b>, N. Yao, L. Zhu · arXiv 2025</span></li>
-<li><a class="t" href="research/extrasgld/" target="_blank">Generalized EXTRA Stochastic Gradient Langevin Dynamics</a><span class="by">M. Gürbüzbalaban, <b>M. R. Islam</b>, X. Wang, L. Zhu · arXiv 2024</span></li>
-<li><a class="t" href="publication/pub2/" target="_blank">GJR-GARCH Volatility Modeling under NIG and ANN for Predicting Top Cryptocurrencies</a><span class="by">F. Mostafa, P. Saha, <b>M. R. Islam</b>, N. Nguyen · J. Risk Financial Manag. 2021</span></li>
-</ol>
-<p style="margin-top:1.1rem"><a class="text-link" href="research.qmd#publications" target="_blank">Full publication list</a></p>
+::: {#news-recent}
 :::
-:::
+
+<p class="news-all"><a class="btn-r" href="news.qmd">See all news <i class="bi bi-arrow-right"></i></a></p>
 :::
 :::
 

@@ -1,0 +1,20 @@
+---
+pagetitle: "News"
+description: "News and updates from Mohammad Rafiqul Islam."
+page-layout: custom
+listing:
+  - id: news-all
+    contents: news.yml
+    template: _includes/news.ejs
+    sort: "date desc"
+---
+
+::: {.wrap}
+::: {.page-head}
+<h1>News</h1>
+<p class="lede">Talks, awards, and milestones, most recent first. Select an item to read the full story and see its photos.</p>
+:::
+
+::: {#news-all}
+:::
+:::

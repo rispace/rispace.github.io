@@ -49,200 +49,144 @@
     "text": "from mywebstyle import plot_style\nimport matplotlib.pyplot as plt\nimport seaborn as sns\nimport numpy as np\nimport pandas as pd\nimport kaggle\nplot_style('#f4f4f4')\nloandata = pd.read_csv('lending_club_loan_two.csv')\nfirst_13_cols = loandata.iloc[:, :13]\nfirst_13_cols.head()\n\nWarning: Your Kaggle API key is readable by other users on this system! To fix this, you can run 'chmod 600 /Users/macpc/.kaggle/kaggle.json'\n\n\n\n\n\n\n\n\n\nloan_amnt\nterm\nint_rate\ninstallment\ngrade\nsub_grade\nemp_title\nemp_length\nhome_ownership\nannual_inc\nverification_status\nissue_d\nloan_status\n\n\n\n\n0\n10000\n36 months\n11.44\n329.48\nB\nB4\nMarketing\n10+ years\nRENT\n117000.0\nNot Verified\nJan-15\nFully Paid\n\n\n1\n8000\n36 months\n11.99\n265.68\nB\nB5\nCredit analyst\n4 years\nMORTGAGE\n65000.0\nNot Verified\nJan-15\nFully Paid\n\n\n2\n15600\n36 months\n10.49\n506.97\nB\nB3\nStatistician\n&lt; 1 year\nRENT\n43057.0\nSource Verified\nJan-15\nFully Paid\n\n\n3\n7200\n36 months\n6.49\n220.65\nA\nA2\nClient Advocate\n6 years\nRENT\n54000.0\nNot Verified\nNov-14\nFully Paid\n\n\n4\n24375\n60 months\n17.27\n609.33\nC\nC5\nDestiny Management Inc.\n9 years\nMORTGAGE\n55000.0\nVerified\nApr-13\nCharged Off\n\n\n\n\n\n\n\n\nsecond_13_cols = loandata.iloc[:, 13:]\nsecond_13_cols.head()\n\n\n\n\n\n\n\n\npurpose\ntitle\ndti\nearliest_cr_line\nopen_acc\npub_rec\nrevol_bal\nrevol_util\ntotal_acc\ninitial_list_status\napplication_type\nmort_acc\npub_rec_bankruptcies\naddress\n\n\n\n\n0\nvacation\nVacation\n26.24\nJun-90\n16\n0\n36369\n41.8\n25\nw\nINDIVIDUAL\n0.0\n0.0\n0174 Michelle Gateway\\r\\nMendozaberg, OK 22690\n\n\n1\ndebt_consolidation\nDebt consolidation\n22.05\nJul-04\n17\n0\n20131\n53.3\n27\nf\nINDIVIDUAL\n3.0\n0.0\n1076 Carney Fort Apt. 347\\r\\nLoganmouth, SD 05113\n\n\n2\ncredit_card\nCredit card refinancing\n12.79\nAug-07\n13\n0\n11987\n92.2\n26\nf\nINDIVIDUAL\n0.0\n0.0\n87025 Mark Dale Apt. 269\\r\\nNew Sabrina, WV 05113\n\n\n3\ncredit_card\nCredit card refinancing\n2.60\nSep-06\n6\n0\n5472\n21.5\n13\nf\nINDIVIDUAL\n0.0\n0.0\n823 Reid Ford\\r\\nDelacruzside, MA 00813\n\n\n4\ncredit_card\nCredit Card Refinance\n33.95\nMar-99\n13\n0\n24584\n69.8\n43\nf\nINDIVIDUAL\n1.0\n0.0\n679 Luna Roads\\r\\nGreggshire, VA 11650\n\n\n\n\n\n\n\n\nloandata.info()\n\n&lt;class 'pandas.core.frame.DataFrame'&gt;\nRangeIndex: 395900 entries, 0 to 395899\nData columns (total 27 columns):\n #   Column                Non-Null Count   Dtype  \n---  ------                --------------   -----  \n 0   loan_amnt             395900 non-null  int64  \n 1   term                  395900 non-null  object \n 2   int_rate              395900 non-null  float64\n 3   installment           395900 non-null  float64\n 4   grade                 395900 non-null  object \n 5   sub_grade             395900 non-null  object \n 6   emp_title             372982 non-null  object \n 7   emp_length            377608 non-null  object \n 8   home_ownership        395900 non-null  object \n 9   annual_inc            395900 non-null  float64\n 10  verification_status   395900 non-null  object \n 11  issue_d               395900 non-null  object \n 12  loan_status           395900 non-null  object \n 13  purpose               395900 non-null  object \n 14  title                 394145 non-null  object \n 15  dti                   395900 non-null  float64\n 16  earliest_cr_line      395900 non-null  object \n 17  open_acc              395900 non-null  int64  \n 18  pub_rec               395900 non-null  int64  \n 19  revol_bal             395900 non-null  int64  \n 20  revol_util            395624 non-null  float64\n 21  total_acc             395900 non-null  int64  \n 22  initial_list_status   395900 non-null  object \n 23  application_type      395900 non-null  object \n 24  mort_acc              358117 non-null  float64\n 25  pub_rec_bankruptcies  395365 non-null  float64\n 26  address               395900 non-null  object \ndtypes: float64(7), int64(5), object(15)\nmemory usage: 81.6+ MB\n\n\n\nsns.heatmap(loandata.isnull(), yticklabels=False, cbar=False, cmap='viridis')\n\n\n\n\n\n\n\n\n\nloandata.describe().T\n\n\n\n\n\n\n\n\ncount\nmean\nstd\nmin\n25%\n50%\n75%\nmax\n\n\n\n\nloan_amnt\n395900.0\n14114.249305\n8357.637338\n500.00\n8000.00\n12000.00\n20000.00\n40000.00\n\n\nint_rate\n395900.0\n13.639385\n4.472112\n5.32\n10.49\n13.33\n16.49\n30.99\n\n\ninstallment\n395900.0\n431.859947\n250.733444\n16.08\n250.33\n375.43\n567.30\n1533.81\n\n\nannual_inc\n395900.0\n74206.819251\n61645.032777\n0.00\n45000.00\n64000.00\n90000.00\n8706582.00\n\n\ndti\n395900.0\n17.379187\n18.021550\n0.00\n11.28\n16.91\n22.98\n9999.00\n\n\nopen_acc\n395900.0\n11.311081\n5.137591\n0.00\n8.00\n10.00\n14.00\n90.00\n\n\npub_rec\n395900.0\n0.178204\n0.530716\n0.00\n0.00\n0.00\n0.00\n86.00\n\n\nrevol_bal\n395900.0\n15844.331435\n20589.846553\n0.00\n6026.00\n11181.00\n19620.00\n1743266.00\n\n\nrevol_util\n395624.0\n53.793449\n24.452575\n0.00\n35.80\n54.80\n72.90\n892.30\n\n\ntotal_acc\n395900.0\n25.414622\n11.887279\n2.00\n17.00\n24.00\n32.00\n151.00\n\n\nmort_acc\n358117.0\n1.814091\n2.148006\n0.00\n0.00\n1.00\n3.00\n34.00\n\n\npub_rec_bankruptcies\n395365.0\n0.121647\n0.356176\n0.00\n0.00\n0.00\n0.00\n8.00\n\n\n\n\n\n\n\n\nsns.countplot(x='loan_status', data=loandata)\nfp = np.round(\n    len(loandata[loandata['loan_status'] == 'Fully Paid'])/len(loandata)*100, 2\n)\n\nco = np.round(\n    len(loandata[loandata['loan_status'] == 'Charged Off']) /\n    len(loandata)*100, 2\n)\n\n\n\n\n\n\n\n\n\nfig = plt.figure(figsize=(9, 4))\nax1 = fig.add_subplot(121)\nloandata[loandata['loan_status'] == 'Charged Off']['loan_amnt'].hist(\n    alpha=0.5, color='red', bins=30, ax=ax1,\n    label='Charged Off'\n)\nloandata[loandata['loan_status'] == 'Fully Paid']['loan_amnt'].hist(\n    alpha=0.5, color='blue', bins=30, ax=ax1,\n    label='Fully Paid'\n)\nax1.set_title('Loan Amount Distribution')\nax1.set_xlabel('Loan Amount')\nax1.legend()\n\nax2 = fig.add_subplot(122)\nloandata[loandata['loan_status'] == 'Charged Off']['installment'].hist(\n    alpha=0.5, color='red', bins=30, ax=ax2,\n    label='Charged Off'\n)\nloandata[loandata['loan_status'] == 'Fully Paid']['installment'].hist(\n    alpha=0.5, color='blue', bins=30, ax=ax2,\n    label='Fully Paid'\n)\nax2.set_title('Installment Distribution')\nax2.set_xlabel('Installment')\nax2.legend()\n\n\n\n\n\n\n\n\n\nfig = plt.figure(figsize=(8.8, 4))\nax1 = fig.add_subplot(121)\nsns.boxplot(\n    x='loan_status', y='loan_amnt', hue='loan_status',\n    data=loandata, ax=ax1, palette='winter'\n)\nax1.set_title('Loan Amount Boxplot')\n\nax2 = fig.add_subplot(122)\nsns.boxplot(\n    x='loan_status', y='installment', hue='loan_status',\n    data=loandata, ax=ax2, palette='winter'\n)\nax2.set_title('Installment Boxplot')\n\nText(0.5, 1.0, 'Installment Boxplot')\n\n\n\n\n\n\n\n\n\n\nfig = plt.figure(figsize=(8.8, 4))\nax1 = fig.add_subplot(121)\nsns.countplot(\n    x='loan_status',\n    hue='term', data=loandata,\n    palette='RdBu_r', ax=ax1\n)\nax2 = fig.add_subplot(122)\nsns.countplot(\n    x='loan_status',\n    hue='grade', data=loandata,\n    palette='winter', ax=ax2\n)\n\n\n\n\n\n\n\n\n\nfig, ax = plt.subplots(figsize=(10, 5))\nsns.histplot(x='sub_grade', hue='loan_status', data=loandata, ax=ax)\n\n\n\n\n\n\n\n\n\nloandata['emp_title'] = loandata['emp_title'].str.lower()\nloandata.emp_title.value_counts()[:25]\n\nemp_title\nmanager                     5635\nteacher                     5426\nregistered nurse            2626\nsupervisor                  2589\nsales                       2381\ndriver                      2306\nowner                       2200\nrn                          2072\nproject manager             1776\noffice manager              1638\ngeneral manager             1460\ntruck driver                1288\ndirector                    1192\nengineer                    1187\npolice officer              1041\nvice president               961\nsales manager                961\noperations manager           960\nstore manager                941\npresident                    877\nadministrative assistant     865\naccountant                   845\naccount manager              845\ntechnician                   839\nmechanic                     753\nName: count, dtype: int64\n\n\n\npd.set_option('future.no_silent_downcasting', True)\nloandata['emp_length'] = loandata['emp_length'].replace({\n    '&lt; 1 year': 0,\n    '1 year': 1,\n    '2 years': 2,\n    '3 years': 3,\n    '4 years': 4,\n    '5 years': 5,\n    '6 years': 6,\n    '7 years': 7,\n    '8 years': 8,\n    '9 years': 9,\n    '10+ years': 10\n}\n).infer_objects(copy=False)\n\nloandata['emp_length_group'] = pd.cut(\n    loandata['emp_length'],\n    bins=[-1, 2, 7, 10],  # Bins: &lt;3 years, 3-7 years, &gt; 7 years\n    labels=['Short-term', 'Mid-term', 'Long-term']\n)\n\nsns.countplot(\n    x='emp_length_group',\n    hue='loan_status',\n    data=loandata,\n    palette='winter',\n    stat='count'\n)\n\n\n\n\n\n\n\n\n\nfig = plt.figure(figsize=(8, 10))\nax1 = fig.add_subplot(211)\nannual_income_threshod = loandata['annual_inc'].quantile(0.95)\nfiltered_income = loandata[loandata['annual_inc'] &lt;= annual_income_threshod]\nsns.boxplot(\n    x='loan_status', y='annual_inc',\n    hue='loan_status', palette='winter',\n    data=filtered_income, ax=ax1\n)\nax1.set_title('Income Distribution')\nax1.set_xlabel('Loan Status')\nax1.set_ylabel('Annual Income')\n\nax2 = fig.add_subplot(212)\nsns.countplot(\n    x='home_ownership', hue='loan_status',\n    data=loandata, ax=ax2\n)\n\n\n\n\n\n\n\n\n\nloandata['issue_d'] = pd.to_datetime(\n    loandata['issue_d'], format='%b-%y'\n)\nloandata = loandata.sort_values('issue_d')\nloan_status_trend = loandata.groupby(\n    ['issue_d', 'loan_status']).size().unstack()\n\nfig = plt.figure(figsize=(8, 10))\nax1 = fig.add_subplot(211)\nloan_status_trend.plot(\n    kind='line', marker='o', ax=ax1\n)\nax1.set_title('Loan Status Over Time by Issue Date')\nax1.set_xlabel('Issue Date(mm-yyyy)')\nax1.set_ylabel('Number of Loans')\nax1.legend(title='Loan Status')\n\nax2 = fig.add_subplot(212)\nsns.countplot(\n    x='verification_status', hue='loan_status',\n    data=loandata, palette='winter', ax=ax2\n)\n\n\n\n\n\n\n\n\n\nloandata['purpose'].value_counts()\n\npurpose\ndebt_consolidation    234420\ncredit_card            82998\nhome_improvement       24024\nother                  21177\nmajor_purchase          8788\nsmall_business          5701\ncar                     4696\nmedical                 4194\nmoving                  2853\nvacation                2452\nhouse                   2201\nwedding                 1811\nrenewable_energy         328\neducational              257\nName: count, dtype: int64\n\n\n\nfig = plt.figure(figsize=(9, 4))\nax1 = fig.add_subplot(121)\nsns.countplot(\n    y='purpose', hue='loan_status',\n    data=loandata, palette='coolwarm'\n)\nax1.set_title('Loan Purpose')\n\nax2 = fig.add_subplot(122)\ndti_threshold = loandata['dti'].quantile(0.95)\nfiltereddata = loandata[loandata['dti'] &lt;= dti_threshold]\n\nsns.boxplot(\n    x='loan_status', y='dti',\n    hue='loan_status', data=filtereddata,\n    palette='coolwarm', ax=ax2\n)\nax2.set_title('Debt-to-Income Ratio on Loan Status')\n\nText(0.5, 1.0, 'Debt-to-Income Ratio on Loan Status')\n\n\n\n\n\n\n\n\n\n\nInsights: From the purpose column, we see that most of the loans that were charged off were used to make debt consolidation. Therefore, debt consolidation may have been a significant factor when a loan is charged off. Another insight we obtain from the debt-to-income ratio is that the charged off loans have higher dti ratio\n\n\nfig = plt.figure(figsize=(9, 4))\nax1 = fig.add_subplot(121)\nfiltered_open_account_threshold = loandata['open_acc'].quantile(0.98)\nfiltered_open_account = loandata[loandata['open_acc']\n                                 &lt;= filtered_open_account_threshold]\nfiltered_open_account[filtered_open_account['loan_status'] == 'Fully Paid']['open_acc'].hist(\n    alpha=0.5, color='green', bins=30, label='Fully Paid', ax=ax1\n)\nfiltered_open_account[filtered_open_account['loan_status'] == 'Charged Off']['open_acc'].hist(\n    alpha=0.5, color='red', bins=30, label='Charged Off', ax=ax1\n)\nax1.set_xlabel('Number of Credit Acc.')\nax1.legend()\nax1.set_title('Number of credit accounts and Loan Status')\n\nloandata['pub_rec_group'] = pd.cut(\n    loandata['pub_rec'], bins=[-1, 0, 1, 3, loandata['pub_rec'].max()],\n    labels=['0', '1', '2-3', '4+']\n)\nloan_status_by_pub_rec = loandata.groupby(\n    ['pub_rec_group', 'loan_status'], observed=False\n).size().unstack()\n\nax2 = fig.add_subplot(122)\nloan_status_by_pub_rec.plot(\n    kind='bar', stacked=False, edgecolor='black',\n    color=['#1f77b4', '#ff7f0e'], ax=ax2\n)\nax2.set_title('Public Records and Loan Status')\nax2.set_xlabel('Public Records')\n\nText(0.5, 0, 'Public Records')\n\n\n\n\n\n\n\n\n\n\nsns.boxplot(\n    y='open_acc', x='loan_status',\n    hue='loan_status',\n    data=filtered_open_account\n)\n\n\n\n\n\n\n\n\n\n\n\nInsights: Number of credit account seems normally distributed among both groups except for some outliers. However, the mean number of credit accounts are slightly higher for the charged off category than the fully paid category. So, higher credit account has some sort of relation with loan being charged off. Also, people who doesn’t have any public record seems to have higher chance of loan status being charged off\n\n\nrevol_bal_threshold = loandata['revol_bal'].quantile(0.95)\nfiltered_revol_bal = loandata[loandata['revol_bal'] &lt;= revol_bal_threshold]\nsns.boxplot(\n    x='loan_status', y='revol_bal',\n    data=filtered_revol_bal, hue='loan_status',\n    palette='Set2'\n)\n\n\n\n\n\n\n\n\n\nrevol_util_threshold = loandata['revol_util'].quantile(0.95)\nfiltered_revol_util = loandata[loandata['revol_util'] &lt;= revol_util_threshold]\nsns.boxplot(\n    x='loan_status', y='revol_util',\n    hue='loan_status', data=filtered_revol_util,\n    palette='Set1'\n)\n\n\n\n\n\n\n\n\n\nfig = plt.figure(figsize=(9, 4))\nax1 = fig.add_subplot(121)\nrevol_bal_threshold = loandata['revol_bal'].quantile(0.95)\nfiltered_revol_bal = loandata[loandata['revol_bal'] &lt;= revol_bal_threshold]\nsns.boxplot(\n    x='loan_status', y='revol_bal',\n    data=filtered_revol_bal, hue='loan_status',\n    palette='Set2', ax=ax1\n)\nax1.set_xlabel('Loan Status')\nax1.set_ylabel('Revolving Balance')\nax1.set_title('Revolving Balance vs Loan Status')\n\nax2 = fig.add_subplot(122)\nrevol_util_threshold = loandata['revol_util'].quantile(0.95)\nfiltered_revol_util = loandata[loandata['revol_util'] &lt;= revol_util_threshold]\nsns.boxplot(\n    x='loan_status', y='revol_util',\n    hue='loan_status', data=filtered_revol_util,\n    palette='Set1', ax=ax2\n)\nax2.set_xlabel('Loan Status')\nax2.set_ylabel('Revolving Utilization')\nax2.set_title('Revolving Utilization vs Loan Status')\n\nText(0.5, 1.0, 'Revolving Utilization vs Loan Status')\n\n\n\n\n\n\n\n\n\n\nloandata['total_acc'].value_counts()\n\ntotal_acc\n21     14274\n22     14255\n20     14220\n23     13915\n24     13874\n       ...  \n151        1\n104        1\n135        1\n108        1\n115        1\nName: count, Length: 118, dtype: int64\n\n\n\nfig = plt.figure(figsize=(9, 4))\nax1 = fig.add_subplot(121)\nfiltered_total_account_threshold = loandata['total_acc'].quantile(0.95)\nfiltered_total_account = loandata[loandata['total_acc']\n                                  &lt;= filtered_total_account_threshold]\nfiltered_total_account[filtered_total_account['loan_status'] == 'Fully Paid']['total_acc'].hist(\n    alpha=0.5, color='green', bins=30, label='Fully Paid', ax=ax1\n)\nfiltered_total_account[filtered_total_account['loan_status'] == 'Charged Off']['total_acc'].hist(\n    alpha=0.5, color='red', bins=30, label='Charged Off', ax=ax1\n)\nax1.set_xlabel('Number of Total Credit Acc.')\nax1.legend()\nax1.set_title('Number of Total credit accounts and Loan Status')\n\n\nax2 = fig.add_subplot(122)\nsns.countplot(\n    x='initial_list_status', hue='loan_status',\n    data=loandata, palette='winter'\n)\nax2.set_title('Initial Status and Loan Status')\nax2.set_xlabel('Initial Status (Funded or Withdrawn)')\n\nText(0.5, 0, 'Initial Status (Funded or Withdrawn)')\n\n\n\n\n\n\n\n\n\n\nsns.boxplot(\n    y='total_acc', x='loan_status',\n    hue='loan_status',\n    data=filtered_total_account\n)\n\n\n\n\n\n\n\n\n\nloandata['application_type'].value_counts()\n\napplication_type\nINDIVIDUAL    395189\nJOINT            425\nDIRECT_PAY       286\nName: count, dtype: int64\n\n\n\nloandata['mort_acc'].value_counts()\n\nmort_acc\n0.0     139727\n1.0      60392\n2.0      49931\n3.0      38040\n4.0      27880\n5.0      18188\n6.0      11067\n7.0       6050\n8.0       3121\n9.0       1655\n10.0       865\n11.0       479\n12.0       264\n13.0       146\n14.0       107\n15.0        61\n16.0        37\n17.0        22\n18.0        18\n19.0        15\n20.0        13\n24.0        10\n22.0         7\n25.0         4\n21.0         4\n27.0         3\n23.0         2\n31.0         2\n32.0         2\n26.0         2\n34.0         1\n30.0         1\n28.0         1\nName: count, dtype: int64\n\n\n\nmort_acc_summary = loandata.groupby('loan_status')['mort_acc'].describe()\nprint(mort_acc_summary)\n\n                count      mean       std  min  25%  50%  75%   max\nloan_status                                                        \nCharged Off   72103.0  1.501214  1.974335  0.0  0.0  1.0  2.0  23.0\nFully Paid   286014.0  1.892967  2.182550  0.0  0.0  1.0  3.0  34.0\n\n\n\n# Bin the mort_acc column into categories\nloandata['mort_acc_group'] = pd.cut(\n    loandata['mort_acc'], bins=[-1, 0, 2, 5, 10, loandata['mort_acc'].max()],\n    labels=['0', '1-2', '3-5', '6-10', '10+']\n)\n\n# Plot the grouped bar chart\nmort_acc_counts = loandata.groupby(\n    ['mort_acc_group', 'loan_status'], observed=False\n).size().unstack()\n\nmort_acc_counts.plot(kind='bar', stacked=False,\n                     figsize=(10, 6), colormap='viridis')\nplt.title('Loan Status by Number of Mortgage Accounts')\nplt.xlabel('Number of Mortgage Accounts (Grouped)')\nplt.ylabel('Number of Loans')\nplt.xticks(rotation=0)\nplt.legend(title='Loan Status')\nplt.show()\n\n\n\n\n\n\n\n\n\nloandata['pub_rec_bankruptcies'].value_counts()\n\npub_rec_bankruptcies\n0.0    350265\n1.0     42776\n2.0      1846\n3.0       351\n4.0        82\n5.0        32\n6.0         7\n7.0         4\n8.0         2\nName: count, dtype: int64\n\n\n\nloandata['pub_rec_bankruptcies_group'] = pd.cut(\n    loandata['pub_rec_bankruptcies'], bins=[-1, 0,\n                                            loandata['pub_rec_bankruptcies'].max()],\n    labels=['0', '1 or More']\n)\n\n# Plot the grouped bar chart\npub_rec_bankruptcies_counts = loandata.groupby(\n    ['pub_rec_bankruptcies_group', 'loan_status'], observed=False\n).size().unstack()\n\npub_rec_bankruptcies_counts.plot(\n    kind='bar', stacked=False, figsize=(10, 6), colormap='viridis')\nplt.title('Loan Status by Number of Public Record of Bankruptcies')\nplt.xlabel('Public Record of Bankruptcies (Grouped)')\nplt.ylabel('Number of Loans')\nplt.xticks(rotation=0)\nplt.legend(title='Loan Status')\nplt.show()\n\n\n\n\n\n\n\n\n\nfig = plt.figure(figsize=(9, 4))\n\nax1 = fig.add_subplot(121)\n\nloandata['mort_acc_group'] = pd.cut(\n    loandata['mort_acc'], bins=[-1, 0, 2, 5, 10, loandata['mort_acc'].max()],\n    labels=['0', '1-2', '3-5', '6-10', '10+']\n)\n\nmort_acc_counts = loandata.groupby(\n    ['mort_acc_group', 'loan_status'], observed=False\n).size().unstack()\n\nmort_acc_counts.plot(\n    kind='bar', stacked=False,\n    colormap='viridis', ax=ax1\n)\nax1.set_title('Loan Status by the # of Mort. Acc')\nax1.set_xlabel('Number of Mortgage Accounts (Grouped)')\nax1.set_ylabel('Number of Loans')\nax1.set_xticklabels(ax1.get_xticklabels(), rotation=0)\nax1.legend(title='Loan Status')\n\nax2 = fig.add_subplot(122)\n\nloandata['pub_rec_bankruptcies_group'] = pd.cut(\n    loandata['pub_rec_bankruptcies'], bins=[-1, 0,\n                                            loandata['pub_rec_bankruptcies'].max()],\n    labels=['0', '1 or More']\n)\n\n# Plot the grouped bar chart\npub_rec_bankruptcies_counts = loandata.groupby(\n    ['pub_rec_bankruptcies_group', 'loan_status'], observed=False\n).size().unstack()\n\npub_rec_bankruptcies_counts.plot(\n    kind='bar', stacked=False,\n    colormap='coolwarm', ax=ax2\n)\nax2.set_title('Loan Status by the # of Pub Rec of Bankruptcies')\nax2.set_xlabel('Public Record of Bankruptcies (Grouped)')\nax2.set_ylabel('Number of Loans')\nax2.set_xticklabels(ax2.get_xticklabels(), rotation=0)\nax2.legend(title='Loan Status')\nplt.show()\n\n\n\n\n\n\n\n\n\nloandata['application_type'].value_counts()\n\napplication_type\nINDIVIDUAL    395189\nJOINT            425\nDIRECT_PAY       286\nName: count, dtype: int64\n\n\n\nsns.countplot(\n    x='loan_status', hue= 'application_type', \n    data=loandata, palette='winter'\n)\n\n\n\n\n\n\n\n\n\nnumeric_loandata = loandata.select_dtypes(include=['float64','int64'])\nplt.figure(figsize=(10,8))\nsns.heatmap(numeric_loandata.corr(), annot=True, cmap='coolwarm', vmin=-1, vmax=1)\nplt.show()\n\n\n\n\n\n\n\n\n\n\n\n Back to top"
   },
   {
-    "objectID": "publication/pub2/index.html",
-    "href": "publication/pub2/index.html",
-    "title": "GJR-GARCH Volatility Modeling under NIG and ANN for Predicting Top Cryptocurrencies",
+    "objectID": "publication/pub1/index.html",
+    "href": "publication/pub1/index.html",
+    "title": "Comparison of financial models for stock price prediction",
     "section": "",
-    "text": "Cryptocurrencies are currently traded worldwide, with hundreds of different currencies in existence and even more on the way. This study implements some statistical and machine learning approaches for cryptocurrency investments. First, we implement GJR-GARCH over the GARCH model to estimate the volatility of ten popular cryptocurrencies based on market capitalization: Bitcoin, Bitcoin Cash, Bitcoin SV, Chainlink, EOS, Ethereum, Litecoin, TETHER, Tezos, and XRP. Then, we use Monte Carlo simulations to generate the conditional variance of the cryptocurrencies using the GJR-GARCH model, and calculate the value at risk (VaR) of the simulations. We also estimate the tail-risk using VaR backtesting. Finally, we use an artificial neural network (ANN) for predicting the prices of the ten cryptocurrencies. The graphical analysis and mean square errors (MSEs) from the ANN models confirmed that the predicted prices are close to the market prices. For some cryptocurrencies, the ANN models perform better than traditional ARIMA models.\n\n PDF Journal page (MDPI) DOI\n\n\n\n\n Back to topCitationBibTeX citation:@article{mostafa2021,\n  author = {Mostafa, Fahad and Saha, Pritam and Rafiqul Islam, Mohammad\n    and Nguyen, Nguyet},\n  title = {GJR-GARCH {Volatility} {Modeling} Under {NIG} and {ANN} for\n    {Predicting} {Top} {Cryptocurrencies}},\n  journal = {Journal of Risk and Financial Management},\n  date = {2021-09-03},\n  url = {https://rispace.github.io/publication/pub2/},\n  doi = {10.3390/jrfm14090421},\n  langid = {en}\n}\nFor attribution, please cite this work as:\nMostafa, Fahad, Pritam Saha, Mohammad Rafiqul Islam, and Nguyet Nguyen.\n2021. “GJR-GARCH Volatility Modeling Under NIG and ANN for\nPredicting Top Cryptocurrencies.” Journal of Risk and\nFinancial Management, September. https://doi.org/10.3390/jrfm14090421."
+    "text": "Time series analysis of daily stock data and building predictive models are complicated. This project presents a comparative study for stock price prediction using three different methods, namely autoregressive integrated moving average, artificial neural network, and stochastic process-geometric Brownian motion. Each of the methods is used to build predictive models using historical stock data collected from Yahoo Finance. Finally, output from each of the models is compared to the actual stock price. Empirical results show that the conventional statistical model and the stochastic model provide better approximation for next-day stock price prediction compared to the neural network model.\n\n PDF Journal page (MDPI) DOI\n\n\n\n\n Back to topCitationBibTeX citation:@article{rafiqul_islam2020,\n  author = {Rafiqul Islam, Mohammad and Nguyen, Nguyet},\n  publisher = {MDPI},\n  title = {Comparison of Financial Models for Stock Price Prediction},\n  journal = {Journal of Risk and Financial Management},\n  date = {2020-08-14},\n  url = {https://www.mdpi.com/1911-8074/13/8/181},\n  doi = {10.3390/jrfm13080181},\n  langid = {en}\n}\nFor attribution, please cite this work as:\nRafiqul Islam, Mohammad, and Nguyet Nguyen. 2020. “Comparison of\nFinancial Models for Stock Price Prediction.” Journal of Risk\nand Financial Management, August. https://doi.org/10.3390/jrfm13080181."
   },
   {
-    "objectID": "portfolio/dsp/ecommerce/index.html",
-    "href": "portfolio/dsp/ecommerce/index.html",
-    "title": "Feature Selection: A linear regression approach to find the impact of the features of e-commerce sales data",
+    "objectID": "portfolio/dsp/titanic/index.html",
+    "href": "portfolio/dsp/titanic/index.html",
+    "title": "Classification Probelm: Predict the chance of survival of a voager on Titanic based on the voager’s information",
     "section": "",
-    "text": "Notebook"
+    "text": "Notebook\n\n\n\n\n Back to topCitationBibTeX citation:@online{islam2021,\n  author = {Islam, Rafiq},\n  title = {Classification {Probelm:} {Predict} the Chance of Survival of\n    a Voager on {Titanic} Based on the Voager’s Information},\n  date = {2021-10-15},\n  url = {https://rispace.github.io/portfolio/dsp/titanic/},\n  langid = {en}\n}\nFor attribution, please cite this work as:\nIslam, Rafiq. 2021. “Classification Probelm: Predict the Chance of\nSurvival of a Voager on Titanic Based on the Voager’s\nInformation.” October 15, 2021. https://rispace.github.io/portfolio/dsp/titanic/."
   },
   {
-    "objectID": "portfolio/dsp/ecommerce/index.html#project-overview",
-    "href": "portfolio/dsp/ecommerce/index.html#project-overview",
-    "title": "Feature Selection: A linear regression approach to find the impact of the features of e-commerce sales data",
+    "objectID": "portfolio/dsp/dp-nlp/index.html",
+    "href": "portfolio/dsp/dp-nlp/index.html",
+    "title": "Disease diagnosis using classification and NLP",
+    "section": "",
+    "text": "Team Members\nRebecca Ceppas de Castro, Fulya Tastan, Philip Barron, Mohammad Rafiqul Islam, Nina Adhikari, Viraj Meruliya\nAutomatic Symptom Detection (ASD) and Automatic Diagnosis (AD) have seen several advances in recent years. Patients and medical professionals would benefit from tools that can aid in diagnosing diseases based on antecedents and presenting symptoms. The lack of quality healthcare in many parts of the world makes solving this problem a matter of utmost urgency. The aim of this project is to build a tool that can diagnose a disease based on a list of symptoms and contribute to our understanding of automatic diagnosis.\nProject Details\nSlides\nExecutive Summary\nGitHub Repo\n\n\n\n Back to topCitationBibTeX citation:@online{ceppas_de_castro,_fulya_tastan,_philip_barron,_mohammad_rafiqul_islam,_nina_adhikari,_viraj_meruliya_2024,\n  author = {Ceppas de Castro, Fulya Tastan, Philip Barron, Mohammad\n    Rafiqul Islam, Nina Adhikari, Viraj Meruliya , Rebecca},\n  title = {Disease Diagnosis Using Classification and {NLP}},\n  date = {2024-06-18},\n  url = {https://rispace.github.io/portfolio/dsp/dp-nlp/},\n  langid = {en}\n}\nFor attribution, please cite this work as:\nCeppas de Castro, Fulya Tastan, Philip Barron, Mohammad Rafiqul Islam,\nNina Adhikari, Viraj Meruliya, Rebecca. 2024. “Disease Diagnosis\nUsing Classification and NLP.” June 18, 2024. https://rispace.github.io/portfolio/dsp/dp-nlp/."
+  },
+  {
+    "objectID": "portfolio/dsp/medicalcost/index.html",
+    "href": "portfolio/dsp/medicalcost/index.html",
+    "title": "Insurance Cost Forecast by using Linear Regression",
+    "section": "",
+    "text": "Notebook GitHub WebApp"
+  },
+  {
+    "objectID": "portfolio/dsp/medicalcost/index.html#project-overview",
+    "href": "portfolio/dsp/medicalcost/index.html#project-overview",
+    "title": "Insurance Cost Forecast by using Linear Regression",
     "section": "Project Overview",
-    "text": "Project Overview\n\nThis is a preliminary level linear regression based machine learning project to investigate the feature importance for an e-commerce based company or simply building a predictive model to generate insights on different features."
+    "text": "Project Overview\n\nThis predictive modeling project involves personal medical data to predict the medical insurance charge by using a linear regression model."
   },
   {
-    "objectID": "portfolio/dsp/ecommerce/index.html#dataset",
-    "href": "portfolio/dsp/ecommerce/index.html#dataset",
-    "title": "Feature Selection: A linear regression approach to find the impact of the features of e-commerce sales data",
+    "objectID": "portfolio/dsp/medicalcost/index.html#dataset",
+    "href": "portfolio/dsp/medicalcost/index.html#dataset",
+    "title": "Insurance Cost Forecast by using Linear Regression",
     "section": "Dataset",
-    "text": "Dataset\nThe data is collected from kaggle.com. It contains 500 observations with the following columns\n\nEmail: Email address of the customers\nAddress: Physical mailing address of the customers\n\nAvatar: The fancy avater of the customers\n\nAvg. Session Length: Average session lenght spent either on app or web\n\nLength of Membership: Length of the membership of the customers with the e-commerce company\n\nTime on App: Time spent on the mobile app\n\nTime on Website: Time spent on web based browser\n\nYearly Amount Spent: This is the dependent variable."
+    "text": "Dataset\nThe dataset used in this project is collected from Kaggle\nColumns\nage: age of primary beneficiary\nsex: insurance contractor gender, female, male\nbmi: Body mass index, providing an understanding of body, weights that are relatively high or low relative to height, objective index of body weight \\(\\frac{kg}{m^ 2}\\) using the ratio of height to weight, ideally \\(18.5\\) to \\(24.9\\)\nchildren: Number of children covered by health insurance / Number of dependents\nsmoker: Smoking\nregion: the beneficiary’s residential area in the US, northeast, southeast, southwest, northwest.\ncharges: Individual medical costs billed by health insurance\nAcknowledgements\nThe dataset is available on GitHub here."
   },
   {
-    "objectID": "portfolio/dsp/ecommerce/index.html#stakeholders",
-    "href": "portfolio/dsp/ecommerce/index.html#stakeholders",
-    "title": "Feature Selection: A linear regression approach to find the impact of the features of e-commerce sales data",
+    "objectID": "portfolio/dsp/medicalcost/index.html#stakeholders",
+    "href": "portfolio/dsp/medicalcost/index.html#stakeholders",
+    "title": "Insurance Cost Forecast by using Linear Regression",
     "section": "Stakeholders",
-    "text": "Stakeholders\nIf the company wants to decide whether to focus their efforts on the mobile app or the website."
+    "text": "Stakeholders\nCan we accurately predict insurance costs?"
   },
   {
-    "objectID": "portfolio/dsp/ecommerce/index.html#key-performance-indicators-kpis",
-    "href": "portfolio/dsp/ecommerce/index.html#key-performance-indicators-kpis",
-    "title": "Feature Selection: A linear regression approach to find the impact of the features of e-commerce sales data",
+    "objectID": "portfolio/dsp/medicalcost/index.html#key-performance-indicators-kpis",
+    "href": "portfolio/dsp/medicalcost/index.html#key-performance-indicators-kpis",
+    "title": "Insurance Cost Forecast by using Linear Regression",
     "section": "Key Performance Indicators (KPIs)",
-    "text": "Key Performance Indicators (KPIs)\n\nAll the quantitative features were considered to find their importance on the Yearly Amount Spent variable. However, it was found that Length of Membership, Time on App, Avg. Session Length have the highest impact on the dependent variable in decreasing order."
+    "text": "Key Performance Indicators (KPIs)\n\nAll the features were considered for the modeling purposes. However, from the exploratory data analysis and mathematical analysis, it was found that the charges usually goes up for the factors such as increase in age, living in certain region, having certain number of children. But this is not always the same depending on the smoker variable. Also, there is a strong correlation between age and bmi variable. Age a result new features such as age_bmi and age_bmi_smoker features were created to see how the charges interact."
   },
   {
-    "objectID": "portfolio/dsp/ecommerce/index.html#modeling",
-    "href": "portfolio/dsp/ecommerce/index.html#modeling",
-    "title": "Feature Selection: A linear regression approach to find the impact of the features of e-commerce sales data",
+    "objectID": "portfolio/dsp/medicalcost/index.html#modeling",
+    "href": "portfolio/dsp/medicalcost/index.html#modeling",
+    "title": "Insurance Cost Forecast by using Linear Regression",
     "section": "Modeling",
-    "text": "Modeling\n\\[\\begin{align*}\n\\text{Yearly Amount Spent}&=-1054.215476+25.362665\\times (\\text{Avg. Session Length})\\\\\n& +38.823679\\times (\\text{Time on App})+0.803568\\times (\\text{Time on Website})\\\\\n& + 61.549053\\times (\\text{Length of Membership})\n\\end{align*}\\]"
+    "text": "Modeling\n\nModeling Approaches\nWe consider the following models\n\nBaseline model: Assumption that the charges variable can be modeled with the mean value of this charges variable.\n\\[\n\\text{charges}=\\mathbb{E}[\\text{charges}]+\\xi\n\\]\nLinear Regression with age-bmi-smoke interaction\n\\[\n\\text{charges}=\\beta_0+\\beta_1 (\\text{age\\_bmi})+\\beta_2 (\\text{male})+\\beta_3 (\\text{smoke})+\\beta_4 (\\text{children})+\\beta_5 (\\text{region})+\\beta_6 (\\text{age-bmi-smoke})+\\xi\n\\]\nK-Neighbor Regression\n\\(k\\)NN using all the original feature with \\(k=10\\)\n\n\n\nFinal Model\nFinally the modeling was done based on the lowest MSE value found from the 5-fold cross validation and the model has the following form\n\\[\\begin{align*}\n\\text{charges} &=10621.25+ 3346.14\\times \\text{Age\\_BMI}+4570.76\\times \\text{Male}+ 479.61\\times \\text{Smoke}-315.12\\times \\text{Children}\\\\\n&+13274.48\\times \\text{Region}-212.22\\times \\text{Age\\_BMI\\_Smoke}\n\\end{align*}\\]"
   },
   {
-    "objectID": "portfolio/dsp/ecommerce/index.html#results-and-outcome",
-    "href": "portfolio/dsp/ecommerce/index.html#results-and-outcome",
-    "title": "Feature Selection: A linear regression approach to find the impact of the features of e-commerce sales data",
-    "section": "Results and Outcome",
-    "text": "Results and Outcome\n\nModel Explanation\nBased on the model above, we can sumerize as follows\n\nIf everything else remain unchanged, a 1 unit increase in Avg. Session Length is associated with an increase of \\(25.36\\) in total Yearly Amount Spent\n\nIf everything else remain unchanged, a 1 unit increase in Time on App is associated with an increase of \\(38.82\\) in total Yearly Amount Spent\n\nIf everything else remain unchanged, a 1 unit increase in Time on Website is associated with an increase of \\(0.80\\) in total Yearly Amount Spent\n\nIf everything else remain unchanged, a 1 unit increase in Length of Membership is associated with an increase of \\(61.55\\) in total Yearly Amount Spent\n\nNow the key question, should the company focus more on Time on App more?\n\nThe answer to the question above is a little bit tricky. Based on the modeling approach, appearantly it may seems that time on app has more impact than the time on web. However, the most significant factor seems the Length of Memberhsip. So we need further analysis of this two features to properly answer if the company should focus more on app.\n\n\n\nModel Accuracy\nThe model above returns a MAE of 7.99, MSE of 102.72, RMSE of 10.14, and \\(R^2=98.46\\%\\)"
+    "objectID": "portfolio/dsp/medicalcost/index.html#results-and-outcomes",
+    "href": "portfolio/dsp/medicalcost/index.html#results-and-outcomes",
+    "title": "Insurance Cost Forecast by using Linear Regression",
+    "section": "Results and Outcomes",
+    "text": "Results and Outcomes\n\nModel Accuracy\nThe model above returns an RMSE of \\(5853.0\\) on the training set and an RMSE of \\(5600.0\\) on the test set with an \\(R^2=80\\%\\).\n\n\nWeb Application\nThe final model was developed and deployed using Streamlit. To try a single instance, fill out the following form and then click predict charges."
   },
   {
-    "objectID": "portfolio/dsp/autoloan/index.html",
-    "href": "portfolio/dsp/autoloan/index.html",
-    "title": "Auto Loan Decision Model",
-    "section": "",
-    "text": "Report Presentation"
-  },
-  {
-    "objectID": "portfolio/dsp/autoloan/index.html#objective",
-    "href": "portfolio/dsp/autoloan/index.html#objective",
-    "title": "Auto Loan Decision Model",
-    "section": "Objective",
-    "text": "Objective\n\nThe Auto Loan Credit Decisioning Model project aimed to enhance the application decision process for auto loans by leveraging machine learning techniques to classify applicants into approved or rejected categories. The project focused on improving prediction accuracy and ensuring fairness across demographic groups while addressing challenges like class imbalance and missing data."
-  },
-  {
-    "objectID": "portfolio/dsp/autoloan/index.html#data-overview",
-    "href": "portfolio/dsp/autoloan/index.html#data-overview",
-    "title": "Auto Loan Decision Model",
-    "section": "Data Overview",
-    "text": "Data Overview\n\nDataset: Auto loan account data with 21,000 training records and 5,400 test records.\nFeatures: 43 columns, including borrower creditworthiness, loan application attributes, and demographics.\nTarget Variable: ‘Bad Flag’ (binary), indicating ‘Poor Credit Quality’ (95.5%) or ‘Good Credit Quality’ (4.5%).\nChallenges: Significant class imbalance and high proportion of missing values in several predictors."
-  },
-  {
-    "objectID": "portfolio/dsp/autoloan/index.html#methodology",
-    "href": "portfolio/dsp/autoloan/index.html#methodology",
-    "title": "Auto Loan Decision Model",
-    "section": "Methodology",
-    "text": "Methodology\n\nExploratory Data Analysis (EDA):\n\nInvestigated class distributions and correlations with the target variable.\nAddressed missing values using mode and median imputations based on feature types.\nAnalyzed key predictors such as FICO scores, loan-to-value ratios, and credit utilization rates.\n\nModel Development:\n\nBuilt models using Logistic Regression, Decision Tree, and Random Forest classifiers.\nConducted hyperparameter tuning via GridSearchCV for optimal model settings.\nAddressed class imbalance with resampling techniques like SMOTE.\n\nEvaluation Metrics:\n\nPrioritized ROC-AUC, F1-Score, and classification reports over accuracy to account for imbalanced data."
-  },
-  {
-    "objectID": "portfolio/dsp/autoloan/index.html#results",
-    "href": "portfolio/dsp/autoloan/index.html#results",
-    "title": "Auto Loan Decision Model",
-    "section": "Results",
-    "text": "Results\n\nBest Model: Random Forest Classifier with an ROC-AUC score of 0.8078.\nPerformance:\n\nTest data accuracy: 94.08%\nPrecision (Class 0): 96.16%\nRecall (Class 0): 97.70%\n\nFairness Analysis:\n\nGender-neutral approval rates.\nNo significant racial bias in decisions."
-  },
-  {
-    "objectID": "portfolio/dsp/autoloan/index.html#key-insights",
-    "href": "portfolio/dsp/autoloan/index.html#key-insights",
-    "title": "Auto Loan Decision Model",
-    "section": "Key Insights",
-    "text": "Key Insights\n\nFICO scores, loan-to-value ratios, and credit utilization rates were strong predictors of credit quality.\nHigher class imbalance and overfitting issues were observed with resampling techniques."
-  },
-  {
-    "objectID": "portfolio/dsp/autoloan/index.html#innovations",
-    "href": "portfolio/dsp/autoloan/index.html#innovations",
-    "title": "Auto Loan Decision Model",
-    "section": "Innovations",
-    "text": "Innovations\n\nImplemented Local Interpretable Model-agnostic Explanations (LIME) for model transparency, allowing stakeholders to understand prediction outcomes."
-  },
-  {
-    "objectID": "portfolio/dsp/autoloan/index.html#conclusion",
-    "href": "portfolio/dsp/autoloan/index.html#conclusion",
-    "title": "Auto Loan Decision Model",
-    "section": "Conclusion",
-    "text": "Conclusion\nThe Random Forest Classifier demonstrated strong predictive performance and fairness, providing a reliable foundation for auto loan decisioning. Opportunities for further improvements include advanced resampling methods, enhanced feature engineering, and exploring models like XGBoost or LightGBM for better results.\nKeywords: Auto Loan, Predictive Modeling, Random Forest, Class Imbalance, Machine Learning, LIME."
-  },
-  {
-    "objectID": "portfolio/dsp/nlp-sales/index.html",
-    "href": "portfolio/dsp/nlp-sales/index.html",
-    "title": "Predicting Product Success Using Customer Reviews and Sales Data",
-    "section": "",
-    "text": "Notebook GitHub (Private until finished)\n\n\n\n\n\n\n\n Back to topCitationBibTeX citation:@online{islam2024,\n  author = {Islam, Rafiq},\n  title = {Predicting {Product} {Success} {Using} {Customer} {Reviews}\n    and {Sales} {Data}},\n  date = {2024-10-11},\n  url = {https://rispace.github.io/portfolio/dsp/nlp-sales/},\n  langid = {en}\n}\nFor attribution, please cite this work as:\nIslam, Rafiq. 2024. “Predicting Product Success Using Customer\nReviews and Sales Data.” October 11, 2024. https://rispace.github.io/portfolio/dsp/nlp-sales/."
-  },
-  {
-    "objectID": "portfolio/dsp/lendingclub/index.html",
-    "href": "portfolio/dsp/lendingclub/index.html",
-    "title": "Lendingclub’s loan default prediction",
-    "section": "",
-    "text": "Notebook"
-  },
-  {
-    "objectID": "portfolio/dsp/lendingclub/index.html#project-overview",
-    "href": "portfolio/dsp/lendingclub/index.html#project-overview",
-    "title": "Lendingclub’s loan default prediction",
-    "section": "Project Overview",
-    "text": "Project Overview\n\nLendingClub is a U.S.-based financial services company that initially began as a peer-to-peer (P2P) lending platform, allowing individual investors to lend directly to individual borrowers through a marketplace. Founded in 2006, it grew quickly to become one of the largest and most popular P2P lending platforms, helping connect borrowers in need of personal loans with investors looking for alternative investment opportunities.  LendingClub has been known for its transparent data-sharing practices, making anonymized loan data available to researchers, data scientists, and investors. This data is widely used in financial research, especially for predictive modeling of loan risk and borrower behavior.   The aim of this data science project is to build a machine learning model to predict the likelihood of a loan default.\n\n\nMore information about LendingClub\n\nP2P Lending Model (Early Focus):\n\nBorrowers could apply for loans, typically unsecured personal loans, through LendingClub’s platform.\nLoans were then funded by individual investors who could review borrowers’ profiles, risk grades, and other financial information before committing funds.\nThe model offered borrowers a way to access loans outside traditional banks, often at lower interest rates, and allowed investors to diversify by spreading investments across multiple loans.\n\nRisk and Return:\n\nLendingClub assigned credit grades (A–G) to each loan based on creditworthiness, which affected interest rates. Higher risk meant potentially higher returns for investors but also higher chances of default.\nInvestors bore the risk if a borrower defaulted, which was a notable risk factor compared to FDIC-insured deposits.\n\nShift to a Bank Model:\n\nOver time, LendingClub transitioned away from P2P lending and restructured as a more traditional bank, obtaining a bank charter in 2021.\nIt now offers banking products, such as high-yield savings accounts, and operates more like a digital bank while still focusing on lending products.\n\nBorrower and Loan Profiles:\n\nLendingClub primarily focuses on personal loans for debt consolidation, credit card refinancing, home improvement, and other purposes.\nBorrowers’ profiles typically include information on income, credit score, debt-to-income ratio, and loan purpose, which is used for assessing risk."
-  },
-  {
-    "objectID": "portfolio/dsp/lendingclub/index.html#dataset",
-    "href": "portfolio/dsp/lendingclub/index.html#dataset",
-    "title": "Lendingclub’s loan default prediction",
-    "section": "Dataset",
-    "text": "Dataset\n\nThe dataset is a publicly available data from kaggle.com. It originally contains 396030 entries, with 100.4 MB. However, for easy github push, I reduce the dataset slightly in order to have size smaller than 100 MB. So, in the reduced form, it has 395900 entries with the following columns:\n\n\nloan_amnt: The listed amount of the loan applied for by the borrower. If at some point in time, the credit department reduces the loan amount, then it will be reflected in this value.\n\nterm: The number of payments on the loan. Values are in months and can be either 36 or 60.\n\nint_rate: Interest Rate on the loan installment The monthly payment owed by the borrower if the loan originates.\n\ngrade: LC assigned loan grade\n\nsub_grade: LC assigned loan subgrade\n\nemp_title: The job title supplied by the Borrower when applying for the loan.\n\nemp_length: Employment length in years. Possible values are between 0 and 10 where 0 means less than one year and 10 means ten or more years.\n\nhome_ownership: The home ownership status provided by the borrower during registration or obtained from the credit report. Our values are: RENT, OWN, MORTGAGE, OTHER\n\nannual_inc: The self-reported annual income provided by the borrower during registration.\n\nverification_status: Indicates if income was verified by LC, not verified, or if the income source was verified\n\nissue_d: The month which the loan was funded\n\nloan_status: Current status of the loan\n\npurpose: A category provided by the borrower for the loan request.\n\ntitle: The loan title provided by the borrower\n\nzip_code: The first 3 numbers of the zip code provided by the borrower in the loan application.\n\naddr_state: The state provided by the borrower in the loan application.\n\ndti: A ratio calculated using the borrower’s total monthly debt payments on the total debt obligations, excluding mortgage and the requested LC loan, divided by the borrower’s self-reported monthly income.\n\nearliest_cr_line: The month the borrower’s earliest reported credit line was opened.\n\nopen_acc: The number of open credit lines in the borrower’s credit file.\n\npub_rec: Number of derogatory public records.\n\nrevol_bal: Total credit revolving balance.\n\nrevol_util: Revolving line utilization rate, or the amount of credit the borrower is using relative to all available revolving credit.\n\ntotal_acc: The total number of credit lines currently in the borrower’s credit file\ninitial_list_status: The initial listing status of the loan. Possible values are – W, F\napplication_type: Indicates whether the loan is an individual application or a joint application with two co-borrowers.\n\nmort_acc: Number of mortgage accounts.\n\npub_rec_bankruptcies: Number of public record bankruptcies\n\n\nHere loan_status is the predictive or dependent variable and the rest are predicting or independent variables aka features. We want to predict if the loan will be Fully Paid or Charged Off given the feature values."
-  },
-  {
-    "objectID": "portfolio/dsp/lendingclub/index.html#stakeholders",
-    "href": "portfolio/dsp/lendingclub/index.html#stakeholders",
-    "title": "Lendingclub’s loan default prediction",
-    "section": "Stakeholders",
-    "text": "Stakeholders"
-  },
-  {
-    "objectID": "portfolio/dsp/lendingclub/index.html#key-performance-indicators-kpis-of-lendingclub",
-    "href": "portfolio/dsp/lendingclub/index.html#key-performance-indicators-kpis-of-lendingclub",
-    "title": "Lendingclub’s loan default prediction",
-    "section": "Key Performance Indicators (KPIs) of LendingClub",
-    "text": "Key Performance Indicators (KPIs) of LendingClub"
-  },
-  {
-    "objectID": "portfolio/dsp/lendingclub/index.html#modeling",
-    "href": "portfolio/dsp/lendingclub/index.html#modeling",
-    "title": "Lendingclub’s loan default prediction",
-    "section": "Modeling",
-    "text": "Modeling"
-  },
-  {
-    "objectID": "portfolio/dsp/lendingclub/index.html#results-and-outcome",
-    "href": "portfolio/dsp/lendingclub/index.html#results-and-outcome",
-    "title": "Lendingclub’s loan default prediction",
-    "section": "Results and Outcome",
-    "text": "Results and Outcome"
-  },
-  {
-    "objectID": "portfolio/dsp/lendingclub/index.html#future-directions",
-    "href": "portfolio/dsp/lendingclub/index.html#future-directions",
-    "title": "Lendingclub’s loan default prediction",
+    "objectID": "portfolio/dsp/medicalcost/index.html#future-directions",
+    "href": "portfolio/dsp/medicalcost/index.html#future-directions",
+    "title": "Insurance Cost Forecast by using Linear Regression",
     "section": "Future Directions",
-    "text": "Future Directions"
+    "text": "Future Directions\nFuture project on the same data could be adding a neural network and compare the relative performances of the two models."
   },
   {
-    "objectID": "portfolio/spd/webapp/index.html",
-    "href": "portfolio/spd/webapp/index.html",
-    "title": "Streamlit Web App",
+    "objectID": "portfolio/spd/desgld/index.html",
+    "href": "portfolio/spd/desgld/index.html",
+    "title": "Python Application Library: desgld packaging",
     "section": "",
-    "text": "Welcome to MiCharge Predictor! This web app is a part of my data science project Insurance Cost Forecast by using Linear Regression, aimed at predicting the medical cost based on various personal and lifestyle factors. By leveraging advanced machine learning techniques, MiCharge Predictor provides an approximate estimates to help users understand potential medical expances.\n\n\n\n\nUser-Friendly Interface: Easily input your personal details and receive instant predictions.\n\nCopmprehensive Data Analysis: Utilizes sophisticated algorithms to analyze factors such as age, BMI, smoking habits, and more.\n\nAccessibility: Available both on web and mobile platforms.\n\n\n\n\n\nInput Your Data: Enter details such as age, gender, BMI, number of children, smoking status, and region.\n\nage: Minimum 18, maximum 100\ngender: Male or Female\nBMI: Minimum 15.0, maximum 60\nnumber of children: Takes values from 0 to 5\nsmoking: Yes or No\nregion: Takes four string input: Northeast, Northwest, Southeast, Southwest\n\nAnalyze: The algorithm process the given input\nGet Prediction: Based on the input, you get the output."
+    "text": "This package is related to my ongoing project “EXTRA decentralized stochastic gradient Langevin dynamics”. The detail of the package can be found here\n\n\n\n Back to topCitationBibTeX citation:@online{islam2024,\n  author = {Islam, Rafiq},\n  title = {Python {Application} {Library:} Desgld Packaging},\n  date = {2024-05-03},\n  url = {https://rispace.github.io/portfolio/spd/desgld/},\n  langid = {en}\n}\nFor attribution, please cite this work as:\nIslam, Rafiq. 2024. “Python Application Library: Desgld\nPackaging.” May 3, 2024. https://rispace.github.io/portfolio/spd/desgld/."
   },
   {
-    "objectID": "portfolio/spd/webapp/index.html#about",
-    "href": "portfolio/spd/webapp/index.html#about",
-    "title": "Streamlit Web App",
+    "objectID": "portfolio/spd/finance/index.html",
+    "href": "portfolio/spd/finance/index.html",
+    "title": "Personal Finance WebApp: Finance",
     "section": "",
-    "text": "Welcome to MiCharge Predictor! This web app is a part of my data science project Insurance Cost Forecast by using Linear Regression, aimed at predicting the medical cost based on various personal and lifestyle factors. By leveraging advanced machine learning techniques, MiCharge Predictor provides an approximate estimates to help users understand potential medical expances.\n\n\n\n\nUser-Friendly Interface: Easily input your personal details and receive instant predictions.\n\nCopmprehensive Data Analysis: Utilizes sophisticated algorithms to analyze factors such as age, BMI, smoking habits, and more.\n\nAccessibility: Available both on web and mobile platforms.\n\n\n\n\n\nInput Your Data: Enter details such as age, gender, BMI, number of children, smoking status, and region.\n\nage: Minimum 18, maximum 100\ngender: Male or Female\nBMI: Minimum 15.0, maximum 60\nnumber of children: Takes values from 0 to 5\nsmoking: Yes or No\nregion: Takes four string input: Northeast, Northwest, Southeast, Southwest\n\nAnalyze: The algorithm process the given input\nGet Prediction: Based on the input, you get the output."
+    "text": "Your money, at a glance. Private by design.\nA free, open-source personal finance app with no server. Your data stays on your device and, if you choose, in a private folder in your own Google Drive.\n\n\n\nOpen the app\n\n\n       \nAbout · Privacy policy · Terms · Report a problem\n\n\n\n      \nScreenshots use made-up demo data."
   },
   {
-    "objectID": "portfolio/spd/webapp/index.html#usage",
-    "href": "portfolio/spd/webapp/index.html#usage",
-    "title": "Streamlit Web App",
-    "section": "Usage",
-    "text": "Usage\nYou can use the app directly from streamlit web using this link or just here.."
+    "objectID": "portfolio/spd/finance/index.html#finance",
+    "href": "portfolio/spd/finance/index.html#finance",
+    "title": "Personal Finance WebApp: Finance",
+    "section": "",
+    "text": "Your money, at a glance. Private by design.\nA free, open-source personal finance app with no server. Your data stays on your device and, if you choose, in a private folder in your own Google Drive.\n\n\n\nOpen the app\n\n\n       \nAbout · Privacy policy · Terms · Report a problem\n\n\n\n      \nScreenshots use made-up demo data."
+  },
+  {
+    "objectID": "portfolio/spd/finance/index.html#features",
+    "href": "portfolio/spd/finance/index.html#features",
+    "title": "Personal Finance WebApp: Finance",
+    "section": "✨ Features",
+    "text": "✨ Features\n\n\n\n\n\n\n\n🧾 Spending\nCategories and subcategories, a monthly donut chart (tap for subcategories and 12-month history), a 12-month trend, search, filters, four sort orders, CSV import/export\n\n\n💵 Earnings\nPaychecks, side income, interest and refunds; monthly totals, savings rate, year-to-date, a 12-month earned-vs-spent chart, filters, sorting and CSV\n\n\n🎯 Budgets\nAn overall monthly limit plus lines you name yourself (“Groceries”, “Netflix, YouTube”), matched automatically to your spending; pace marker; copy last month\n\n\n💳 Credit cards\nBalances, limits, utilization, charges, payments and refunds, limit-change history, monthly summary, CSV\n\n\n🚗 Loans\nCar, mortgage, student and personal loans; each payment is split into interest (estimated from balance × APR × days) and principal\n\n\n🏠 Assets & net worth\nCar, home and savings with value history and equity against linked loans; stocks and ETFs with live prices; uninvested cash\n\n\n🔄 Sync\nOptional: keeps your phone, tablet and computer in sync through your Google Drive\n\n\n📴 Offline\nOpens instantly and works with no connection; changes sync when you’re back online\n\n\n🌗 Light & dark\nFollows your device’s appearance"
+  },
+  {
+    "objectID": "portfolio/spd/finance/index.html#install",
+    "href": "portfolio/spd/finance/index.html#install",
+    "title": "Personal Finance WebApp: Finance",
+    "section": "📲 Install",
+    "text": "📲 Install\nFinance is a web app you add to your home screen. It then opens full-screen like any other app. There’s no app store and nothing to download.\n👉 Step-by-step guide with pictures: iPhone (including iOS 26’s new Safari), Android and computers.\n\n\n\n📱 iPhone / iPad\n\n\n🤖 Android\n\n\n\n\n\nOpen rispace.github.io/my-finance in Safari\nTap ⋯ next to the address bar, then Share (older iOS: tap Share  directly)\nTap Add to Home Screen, keep Open as Web App on, tap Add\nOpen Finance from your home screen\n\n\n\n\nOpen rispace.github.io/my-finance in Chrome\nTap Install app (or ⋮ → Add to Home screen)\nOpen Finance from your home screen\n\n\n\n\n\n💻 Mac\n\n\n🖥️ Windows / Linux\n\n\n\n\n\nSafari: open the app, then File → Add to Dock\nChrome / Edge: click the install icon at the right of the address bar\n\n\n\n\nChrome / Edge: click the install icon in the address bar, or menu → Install Finance\n\n\n\n\nThen, in the app:\n\nTap Start with starter categories. You can rename or delete them any time.\n(Optional) Settings → Sign in with Google on each device to sync them.\n(Optional) Paste a free Finnhub key in Settings → Stock prices to get live stock prices.\n\n\nTip: use the installed app rather than a browser tab. Browsers may clear data from websites you haven’t visited in a while, but not from installed apps. Signing in to Google adds a second copy, and Settings → Full backup gives you a file you control."
+  },
+  {
+    "objectID": "portfolio/spd/finance/index.html#privacy-data",
+    "href": "portfolio/spd/finance/index.html#privacy-data",
+    "title": "Personal Finance WebApp: Finance",
+    "section": "🔒 Privacy & data",
+    "text": "🔒 Privacy & data\n\nThere is no Finance server. The app is static files on GitHub Pages, and nothing you enter is ever sent to the developer.\nOn your device: all data is stored in the browser’s private storage (IndexedDB).\nIn your Google Drive (optional): signing in grants one permission, drive.appdata. It lets the app keep its own file in a hidden app folder in your Drive. It can’t see any of your other files, and nobody else can read that folder.\nNo ads, analytics, trackers or cookies.\nDelete anytime: Settings → Erase this device. In Google Drive, go to Settings → Manage apps → Finance → Delete hidden app data. To revoke access, use myaccount.google.com/permissions.\n\nFull details are in the privacy policy. Finance’s use of information received from Google APIs adheres to the Google API Services User Data Policy, including the Limited Use requirements."
+  },
+  {
+    "objectID": "portfolio/spd/finance/index.html#how-it-works",
+    "href": "portfolio/spd/finance/index.html#how-it-works",
+    "title": "Personal Finance WebApp: Finance",
+    "section": "⚙️ How it works",
+    "text": "⚙️ How it works\n Your phone / laptop                                  Your Google Drive\n┌──────────────────────────────────┐   1-hour pass    ┌────────────────────────┐\n│  App ─▶ IndexedDB (all your data)│ ◀─────────────▶ │ hidden app folder/     │\n│          ▲ instant, works offline│ merge by record │   finance-data.json    │\n└──────────────────────────────────┘                 └────────────────────────┘\n\nEvery record has an id, a last-changed time and a deleted flag. A sync merges your device’s copy with the Drive copy record by record, and the newest edit wins.\nSyncs run when the app opens, about 2 seconds after each change, when you return to the app, and when the connection comes back.\nGoogle sign-in renews silently while you’re signed in to Google. You see Tap to sync only when it can’t."
+  },
+  {
+    "objectID": "portfolio/spd/finance/index.html#for-developers",
+    "href": "portfolio/spd/finance/index.html#for-developers",
+    "title": "Personal Finance WebApp: Finance",
+    "section": "🧑‍💻 For developers",
+    "text": "🧑‍💻 For developers\nNo build step and no dependencies: the files in this repo are the app.\ngit clone https://github.com/rispace/my-finance.git && cd my-finance\npython3 -m http.server 8080          # then open http://localhost:8080\nnode tests/merge.test.mjs && node tests/calc.test.mjs && node tests/earnings.test.mjs\n\n\nProject structure\n\n\n\n\n\n\n\n\nPath\nWhat it does\n\n\n\n\nindex.html, styles.css\nApp shell and design system (light and dark)\n\n\nabout.html, privacy.html, terms.html\nPublic homepage, privacy policy, terms\n\n\nconfig.js\nGoogle OAuth client ID (public; there’s no secret)\n\n\njs/app.js\nStart-up, hash routes, sync scheduling, status chip\n\n\njs/calc.js\nAll money math: dashboard, budgets, cards, loans, portfolio, earnings\n\n\njs/store.js, js/db.js\nIn-memory data and on-device storage (IndexedDB)\n\n\njs/sync.js, js/merge.js, js/drive.js, js/auth.js\nGoogle Drive sync and sign-in\n\n\njs/importer.js, js/csv.js, js/quotes.js\nBackup and CSV import/export, Finnhub prices\n\n\njs/views/*.js\nScreens: overview, activity, earnings, budget, debt, assets, settings\n\n\nsw.js, manifest.webmanifest\nOffline support and installability\n\n\ntests/\nUnit tests with a synthetic backup (no real data)\n\n\n\n\n\n\nReleasing a change\n\n\nMake the change and test locally.\nBump CACHE in sw.js (for example finance-drive-v4). Installed apps only pick up new files when it changes.\nRun git add -A && git commit -m \"…\" && git push. GitHub Pages redeploys in about a minute, and open apps switch to the new version automatically.\n\n\n\n\nRun your own copy\n\nFork the repo and enable GitHub Pages (Settings → Pages → Deploy from branch → main / root). Then create your own Google OAuth client:\n\nIn Google Cloud Console, create a project and enable the Google Drive API.\nGo to Google Auth Platform → Get started. Choose External and fill in the app name and emails.\nUnder Data Access, add the scope https://www.googleapis.com/auth/drive.appdata.\nUnder Clients → Create client → Web application, set the JavaScript origin to https://&lt;you&gt;.github.io and the redirect URI to https://&lt;you&gt;.github.io/&lt;repo&gt;/.\nPut the client ID in config.js.\n\ndocs/GOOGLE_SETUP.md covers publishing and brand verification.\n\n\n\nComing from the older Django “Personal Finance” app?\n\nIn the old app, go to Settings → Full backup → Download. In Finance, go to Settings → Import backup (JSON). Transactions, categories, payment methods, cards, card activity, limit history, loans, payments, stocks and cash all come across. Importing twice doesn’t create duplicates. Budgets and assets weren’t part of the old backup, so set those up once."
+  },
+  {
+    "objectID": "portfolio/spd/finance/index.html#license",
+    "href": "portfolio/spd/finance/index.html#license",
+    "title": "Personal Finance WebApp: Finance",
+    "section": "📄 License",
+    "text": "📄 License\nMIT © 2026 Mohammad Rafiqul Islam\nFigures in the app come from what you enter and from third-party price data. They aren’t financial advice."
   },
   {
     "objectID": "banglablog/welcomepost/index.html",
@@ -406,6 +350,55 @@
     "text": "Related paper\n\nDecentralized Proximal Stochastic Gradient Langevin Dynamics · arXiv:2605.00723"
   },
   {
+    "objectID": "talks/2026-11-07-ams.html",
+    "href": "talks/2026-11-07-ams.html",
+    "title": "Generalized EXTRA Stochastic Gradient Langevin Dynamics",
+    "section": "",
+    "text": "Langevin algorithms are widely used Markov chain Monte Carlo methods for Bayesian learning, enabling posterior sampling from parametric models. Stochastic gradient Langevin dynamics (SGLD) scales these methods to large datasets through updates based on randomly sampled minibatches. However, standard SGLD is unsuitable when data are distributed across agents subject to communication and privacy constraints. Decentralized SGLD (DE-SGLD) enables collaborative Bayesian learning without sharing individual data, but it can introduce network-dependent bias that adversely affects individual agents. For quadratic potentials, we demonstrate that this bias can persist even with full gradients.\nMotivated by EXTRA and its generalizations, which eliminate the fixed-point bias of decentralized gradient descent, we propose generalized EXTRA stochastic gradient Langevin dynamics (EXTRA-SGLD). The algorithm combines an EXTRA-inspired correction with stochastic gradient estimates and injected Gaussian noise. We establish an iteration complexity bound that avoids a network-dependent factor present in the corresponding DE-SGLD bound. Because this factor becomes large as network connectivity weakens, our result yields an improved iteration complexity, with significant gains for weakly connected networks.\nWe complement the theoretical analysis with Bayesian deep learning experiments on MNIST and exact Gaussian experiments. On MNIST, EXTRA-SGLD achieves higher consensus model accuracy, closer agreement among agent parameters, and stable mean and worst-agent accuracies as connectivity weakens. The Gaussian experiments isolate the network-induced stationary mean bias of DE-SGLD and examine EXTRA-SGLD under heterogeneous local Hessians. Together, these results demonstrate the theoretical and empirical advantages of EXTRA-SGLD for decentralized Bayesian learning, particularly in networks where limited connectivity compromises the performance of DE-SGLD."
+  },
+  {
+    "objectID": "talks/2026-11-07-ams.html#abstract",
+    "href": "talks/2026-11-07-ams.html#abstract",
+    "title": "Generalized EXTRA Stochastic Gradient Langevin Dynamics",
+    "section": "",
+    "text": "Langevin algorithms are widely used Markov chain Monte Carlo methods for Bayesian learning, enabling posterior sampling from parametric models. Stochastic gradient Langevin dynamics (SGLD) scales these methods to large datasets through updates based on randomly sampled minibatches. However, standard SGLD is unsuitable when data are distributed across agents subject to communication and privacy constraints. Decentralized SGLD (DE-SGLD) enables collaborative Bayesian learning without sharing individual data, but it can introduce network-dependent bias that adversely affects individual agents. For quadratic potentials, we demonstrate that this bias can persist even with full gradients.\nMotivated by EXTRA and its generalizations, which eliminate the fixed-point bias of decentralized gradient descent, we propose generalized EXTRA stochastic gradient Langevin dynamics (EXTRA-SGLD). The algorithm combines an EXTRA-inspired correction with stochastic gradient estimates and injected Gaussian noise. We establish an iteration complexity bound that avoids a network-dependent factor present in the corresponding DE-SGLD bound. Because this factor becomes large as network connectivity weakens, our result yields an improved iteration complexity, with significant gains for weakly connected networks.\nWe complement the theoretical analysis with Bayesian deep learning experiments on MNIST and exact Gaussian experiments. On MNIST, EXTRA-SGLD achieves higher consensus model accuracy, closer agreement among agent parameters, and stable mean and worst-agent accuracies as connectivity weakens. The Gaussian experiments isolate the network-induced stationary mean bias of DE-SGLD and examine EXTRA-SGLD under heterogeneous local Hessians. Together, these results demonstrate the theoretical and empirical advantages of EXTRA-SGLD for decentralized Bayesian learning, particularly in networks where limited connectivity compromises the performance of DE-SGLD."
+  },
+  {
+    "objectID": "talks/2026-11-07-ams.html#related-paper",
+    "href": "talks/2026-11-07-ams.html#related-paper",
+    "title": "Generalized EXTRA Stochastic Gradient Langevin Dynamics",
+    "section": "Related paper",
+    "text": "Related paper\n\nGeneralized EXTRA Stochastic Gradient Langevin Dynamics · arXiv:2412.01993"
+  },
+  {
+    "objectID": "talks/2020-04-26-project.html",
+    "href": "talks/2020-04-26-project.html",
+    "title": "Sensitivity analysis for Monte Carlo and Quasi Monte Carlo option pricing",
+    "section": "",
+    "text": "A copy of the presentation can be found  here \n\n\n\n Back to top"
+  },
+  {
+    "objectID": "talks/2023-11-20-candi.html",
+    "href": "talks/2023-11-20-candi.html",
+    "title": "The Heavy-Tail Phenomenon in Decentralized Stochastic Gradient Descent",
+    "section": "",
+    "text": "Stochastic Gradient Descent (SGD) method is one of the most popular optimization techniques in machine learning, particularly in Deep Neural Network (DNN). The gradient noise in this method is often modeled by Gaussian or assumed to have finite variance. However, empirical evidence suggests that the gradient noises can be highly non-Gaussian and often exhibit heavy tails in nature. This heaviness has a direct relationship to the generalization performance of the algorithm.\n\n\nIn this candidacy paper we discuss materials from three papers where we first present the tail-index analysis in SGD that shows empirically that gradient noise can have heavy tails, and through metastability analysis, the heavy-tailed SGD validates the wide minima phenomenon. We then present the paper about the heavy-tail phenomenon in SGD and investigates the origins of the heavy tails. We show that the heaviness of the tail is related to the choice of stepsize, batch-size and other hyperparameters of the algorithm. Finally, we discuss the heavy-tail phenomenon in decentralized SGD. We conclude the candidacy paper by proposing a few future research directions.\n\nA copy of the presentation can be found here\n\n\n\n Back to top"
+  },
+  {
+    "objectID": "talks/2026-03-03-icerm.html",
+    "href": "talks/2026-03-03-icerm.html",
+    "title": "Generalized EXTRA SGLD: Eliminating Network Bias in Decentralized Bayesian Learning",
+    "section": "",
+    "text": "Back to top"
+  },
+  {
+    "objectID": "talks/2023-10-05-st-op.html",
+    "href": "talks/2023-10-05-st-op.html",
+    "title": "Decentralized Stochastic Gradient Langevin Dynamics andHamiltonian Monte Carlo",
+    "section": "",
+    "text": "This presentation is based on the paper Decentralized Stochastic Gradient Langevin Dynamics andHamiltonian Monte Carlo by Dr. Lingjiong Zhu\nA copy of the presentation can be found here\n\n\n\n Back to top"
+  },
+  {
     "objectID": "talks/2026-09-09-isu-agp.html",
     "href": "talks/2026-09-09-isu-agp.html",
     "title": "Scalable Sampling Algorithms via Langevin Dynamics",
@@ -425,34 +418,6 @@
     "title": "Scalable Sampling Algorithms via Langevin Dynamics",
     "section": "Related papers",
     "text": "Related papers\n\nDecentralized Proximal Stochastic Gradient Langevin Dynamics\nGeneralized EXTRA Stochastic Gradient Langevin Dynamics\nHigh-Order Langevin Monte Carlo Algorithms"
-  },
-  {
-    "objectID": "talks/2023-10-05-st-op.html",
-    "href": "talks/2023-10-05-st-op.html",
-    "title": "Decentralized Stochastic Gradient Langevin Dynamics andHamiltonian Monte Carlo",
-    "section": "",
-    "text": "This presentation is based on the paper Decentralized Stochastic Gradient Langevin Dynamics andHamiltonian Monte Carlo by Dr. Lingjiong Zhu\nA copy of the presentation can be found here\n\n\n\n Back to top"
-  },
-  {
-    "objectID": "talks/2026-03-03-icerm.html",
-    "href": "talks/2026-03-03-icerm.html",
-    "title": "Generalized EXTRA SGLD: Eliminating Network Bias in Decentralized Bayesian Learning",
-    "section": "",
-    "text": "Back to top"
-  },
-  {
-    "objectID": "talks/2023-11-20-candi.html",
-    "href": "talks/2023-11-20-candi.html",
-    "title": "The Heavy-Tail Phenomenon in Decentralized Stochastic Gradient Descent",
-    "section": "",
-    "text": "Stochastic Gradient Descent (SGD) method is one of the most popular optimization techniques in machine learning, particularly in Deep Neural Network (DNN). The gradient noise in this method is often modeled by Gaussian or assumed to have finite variance. However, empirical evidence suggests that the gradient noises can be highly non-Gaussian and often exhibit heavy tails in nature. This heaviness has a direct relationship to the generalization performance of the algorithm.\n\n\nIn this candidacy paper we discuss materials from three papers where we first present the tail-index analysis in SGD that shows empirically that gradient noise can have heavy tails, and through metastability analysis, the heavy-tailed SGD validates the wide minima phenomenon. We then present the paper about the heavy-tail phenomenon in SGD and investigates the origins of the heavy tails. We show that the heaviness of the tail is related to the choice of stepsize, batch-size and other hyperparameters of the algorithm. Finally, we discuss the heavy-tail phenomenon in decentralized SGD. We conclude the candidacy paper by proposing a few future research directions.\n\nA copy of the presentation can be found here\n\n\n\n Back to top"
-  },
-  {
-    "objectID": "talks/2020-04-26-project.html",
-    "href": "talks/2020-04-26-project.html",
-    "title": "Sensitivity analysis for Monte Carlo and Quasi Monte Carlo option pricing",
-    "section": "",
-    "text": "A copy of the presentation can be found  here \n\n\n\n Back to top"
   },
   {
     "objectID": "talks/2026-01-30-gradseminar.html",
@@ -676,91 +641,203 @@
     "href": "portfolio/spd/holmc/index.html",
     "title": "Python Package: holmc",
     "section": "",
-    "text": "A Higher-Order Langevin Monte Carlo Sampler for Bayesian Learning\nHolmc provides third- and fourth-order Langevin MCMC samplers designed for efficient sampling in Bayesian regression and classification problems. The detail of the package can be found here\n\n\n\n Back to topCitationBibTeX citation:@online{islam2025,\n  author = {Islam, Rafiq},\n  title = {Python {Package:} Holmc},\n  date = {2025-08-14},\n  url = {https://rispace.github.io/portfolio/spd/holmc/},\n  langid = {en}\n}\nFor attribution, please cite this work as:\nIslam, Rafiq. 2025. “Python Package: Holmc.” August 14. https://rispace.github.io/portfolio/spd/holmc/."
+    "text": "A Higher-Order Langevin Monte Carlo Sampler for Bayesian Learning\nHolmc provides third- and fourth-order Langevin MCMC samplers designed for efficient sampling in Bayesian regression and classification problems. The detail of the package can be found here\n\n\n\n Back to topCitationBibTeX citation:@online{islam2025,\n  author = {Islam, Rafiq},\n  title = {Python {Package:} Holmc},\n  date = {2025-08-14},\n  url = {https://rispace.github.io/portfolio/spd/holmc/},\n  langid = {en}\n}\nFor attribution, please cite this work as:\nIslam, Rafiq. 2025. “Python Package: Holmc.” August 14,\n2025. https://rispace.github.io/portfolio/spd/holmc/."
   },
   {
-    "objectID": "portfolio/spd/desgld/index.html",
-    "href": "portfolio/spd/desgld/index.html",
-    "title": "Python Application Library: desgld packaging",
+    "objectID": "portfolio/spd/webapp/index.html",
+    "href": "portfolio/spd/webapp/index.html",
+    "title": "Streamlit Web App",
     "section": "",
-    "text": "This package is related to my ongoing project “EXTRA decentralized stochastic gradient Langevin dynamics”. The detail of the package can be found here\n\n\n\n Back to topCitationBibTeX citation:@online{islam2024,\n  author = {Islam, Rafiq},\n  title = {Python {Application} {Library:} Desgld Packaging},\n  date = {2024-05-03},\n  url = {https://rispace.github.io/portfolio/spd/desgld/},\n  langid = {en}\n}\nFor attribution, please cite this work as:\nIslam, Rafiq. 2024. “Python Application Library: Desgld\nPackaging.” May 3, 2024. https://rispace.github.io/portfolio/spd/desgld/."
+    "text": "Welcome to MiCharge Predictor! This web app is a part of my data science project Insurance Cost Forecast by using Linear Regression, aimed at predicting the medical cost based on various personal and lifestyle factors. By leveraging advanced machine learning techniques, MiCharge Predictor provides an approximate estimates to help users understand potential medical expances.\n\n\n\n\nUser-Friendly Interface: Easily input your personal details and receive instant predictions.\n\nCopmprehensive Data Analysis: Utilizes sophisticated algorithms to analyze factors such as age, BMI, smoking habits, and more.\n\nAccessibility: Available both on web and mobile platforms.\n\n\n\n\n\nInput Your Data: Enter details such as age, gender, BMI, number of children, smoking status, and region.\n\nage: Minimum 18, maximum 100\ngender: Male or Female\nBMI: Minimum 15.0, maximum 60\nnumber of children: Takes values from 0 to 5\nsmoking: Yes or No\nregion: Takes four string input: Northeast, Northwest, Southeast, Southwest\n\nAnalyze: The algorithm process the given input\nGet Prediction: Based on the input, you get the output."
   },
   {
-    "objectID": "portfolio/dsp/medicalcost/index.html",
-    "href": "portfolio/dsp/medicalcost/index.html",
-    "title": "Insurance Cost Forecast by using Linear Regression",
+    "objectID": "portfolio/spd/webapp/index.html#about",
+    "href": "portfolio/spd/webapp/index.html#about",
+    "title": "Streamlit Web App",
     "section": "",
-    "text": "Notebook GitHub WebApp"
+    "text": "Welcome to MiCharge Predictor! This web app is a part of my data science project Insurance Cost Forecast by using Linear Regression, aimed at predicting the medical cost based on various personal and lifestyle factors. By leveraging advanced machine learning techniques, MiCharge Predictor provides an approximate estimates to help users understand potential medical expances.\n\n\n\n\nUser-Friendly Interface: Easily input your personal details and receive instant predictions.\n\nCopmprehensive Data Analysis: Utilizes sophisticated algorithms to analyze factors such as age, BMI, smoking habits, and more.\n\nAccessibility: Available both on web and mobile platforms.\n\n\n\n\n\nInput Your Data: Enter details such as age, gender, BMI, number of children, smoking status, and region.\n\nage: Minimum 18, maximum 100\ngender: Male or Female\nBMI: Minimum 15.0, maximum 60\nnumber of children: Takes values from 0 to 5\nsmoking: Yes or No\nregion: Takes four string input: Northeast, Northwest, Southeast, Southwest\n\nAnalyze: The algorithm process the given input\nGet Prediction: Based on the input, you get the output."
   },
   {
-    "objectID": "portfolio/dsp/medicalcost/index.html#project-overview",
-    "href": "portfolio/dsp/medicalcost/index.html#project-overview",
-    "title": "Insurance Cost Forecast by using Linear Regression",
+    "objectID": "portfolio/spd/webapp/index.html#usage",
+    "href": "portfolio/spd/webapp/index.html#usage",
+    "title": "Streamlit Web App",
+    "section": "Usage",
+    "text": "Usage\nYou can use the app directly from streamlit web using this link or just here.."
+  },
+  {
+    "objectID": "portfolio/dsp/lendingclub/index.html",
+    "href": "portfolio/dsp/lendingclub/index.html",
+    "title": "Lendingclub’s loan default prediction",
+    "section": "",
+    "text": "Notebook"
+  },
+  {
+    "objectID": "portfolio/dsp/lendingclub/index.html#project-overview",
+    "href": "portfolio/dsp/lendingclub/index.html#project-overview",
+    "title": "Lendingclub’s loan default prediction",
     "section": "Project Overview",
-    "text": "Project Overview\n\nThis predictive modeling project involves personal medical data to predict the medical insurance charge by using a linear regression model."
+    "text": "Project Overview\n\nLendingClub is a U.S.-based financial services company that initially began as a peer-to-peer (P2P) lending platform, allowing individual investors to lend directly to individual borrowers through a marketplace. Founded in 2006, it grew quickly to become one of the largest and most popular P2P lending platforms, helping connect borrowers in need of personal loans with investors looking for alternative investment opportunities.  LendingClub has been known for its transparent data-sharing practices, making anonymized loan data available to researchers, data scientists, and investors. This data is widely used in financial research, especially for predictive modeling of loan risk and borrower behavior.   The aim of this data science project is to build a machine learning model to predict the likelihood of a loan default.\n\n\nMore information about LendingClub\n\nP2P Lending Model (Early Focus):\n\nBorrowers could apply for loans, typically unsecured personal loans, through LendingClub’s platform.\nLoans were then funded by individual investors who could review borrowers’ profiles, risk grades, and other financial information before committing funds.\nThe model offered borrowers a way to access loans outside traditional banks, often at lower interest rates, and allowed investors to diversify by spreading investments across multiple loans.\n\nRisk and Return:\n\nLendingClub assigned credit grades (A–G) to each loan based on creditworthiness, which affected interest rates. Higher risk meant potentially higher returns for investors but also higher chances of default.\nInvestors bore the risk if a borrower defaulted, which was a notable risk factor compared to FDIC-insured deposits.\n\nShift to a Bank Model:\n\nOver time, LendingClub transitioned away from P2P lending and restructured as a more traditional bank, obtaining a bank charter in 2021.\nIt now offers banking products, such as high-yield savings accounts, and operates more like a digital bank while still focusing on lending products.\n\nBorrower and Loan Profiles:\n\nLendingClub primarily focuses on personal loans for debt consolidation, credit card refinancing, home improvement, and other purposes.\nBorrowers’ profiles typically include information on income, credit score, debt-to-income ratio, and loan purpose, which is used for assessing risk."
   },
   {
-    "objectID": "portfolio/dsp/medicalcost/index.html#dataset",
-    "href": "portfolio/dsp/medicalcost/index.html#dataset",
-    "title": "Insurance Cost Forecast by using Linear Regression",
+    "objectID": "portfolio/dsp/lendingclub/index.html#dataset",
+    "href": "portfolio/dsp/lendingclub/index.html#dataset",
+    "title": "Lendingclub’s loan default prediction",
     "section": "Dataset",
-    "text": "Dataset\nThe dataset used in this project is collected from Kaggle\nColumns\nage: age of primary beneficiary\nsex: insurance contractor gender, female, male\nbmi: Body mass index, providing an understanding of body, weights that are relatively high or low relative to height, objective index of body weight \\(\\frac{kg}{m^ 2}\\) using the ratio of height to weight, ideally \\(18.5\\) to \\(24.9\\)\nchildren: Number of children covered by health insurance / Number of dependents\nsmoker: Smoking\nregion: the beneficiary’s residential area in the US, northeast, southeast, southwest, northwest.\ncharges: Individual medical costs billed by health insurance\nAcknowledgements\nThe dataset is available on GitHub here."
+    "text": "Dataset\n\nThe dataset is a publicly available data from kaggle.com. It originally contains 396030 entries, with 100.4 MB. However, for easy github push, I reduce the dataset slightly in order to have size smaller than 100 MB. So, in the reduced form, it has 395900 entries with the following columns:\n\n\nloan_amnt: The listed amount of the loan applied for by the borrower. If at some point in time, the credit department reduces the loan amount, then it will be reflected in this value.\n\nterm: The number of payments on the loan. Values are in months and can be either 36 or 60.\n\nint_rate: Interest Rate on the loan installment The monthly payment owed by the borrower if the loan originates.\n\ngrade: LC assigned loan grade\n\nsub_grade: LC assigned loan subgrade\n\nemp_title: The job title supplied by the Borrower when applying for the loan.\n\nemp_length: Employment length in years. Possible values are between 0 and 10 where 0 means less than one year and 10 means ten or more years.\n\nhome_ownership: The home ownership status provided by the borrower during registration or obtained from the credit report. Our values are: RENT, OWN, MORTGAGE, OTHER\n\nannual_inc: The self-reported annual income provided by the borrower during registration.\n\nverification_status: Indicates if income was verified by LC, not verified, or if the income source was verified\n\nissue_d: The month which the loan was funded\n\nloan_status: Current status of the loan\n\npurpose: A category provided by the borrower for the loan request.\n\ntitle: The loan title provided by the borrower\n\nzip_code: The first 3 numbers of the zip code provided by the borrower in the loan application.\n\naddr_state: The state provided by the borrower in the loan application.\n\ndti: A ratio calculated using the borrower’s total monthly debt payments on the total debt obligations, excluding mortgage and the requested LC loan, divided by the borrower’s self-reported monthly income.\n\nearliest_cr_line: The month the borrower’s earliest reported credit line was opened.\n\nopen_acc: The number of open credit lines in the borrower’s credit file.\n\npub_rec: Number of derogatory public records.\n\nrevol_bal: Total credit revolving balance.\n\nrevol_util: Revolving line utilization rate, or the amount of credit the borrower is using relative to all available revolving credit.\n\ntotal_acc: The total number of credit lines currently in the borrower’s credit file\ninitial_list_status: The initial listing status of the loan. Possible values are – W, F\napplication_type: Indicates whether the loan is an individual application or a joint application with two co-borrowers.\n\nmort_acc: Number of mortgage accounts.\n\npub_rec_bankruptcies: Number of public record bankruptcies\n\n\nHere loan_status is the predictive or dependent variable and the rest are predicting or independent variables aka features. We want to predict if the loan will be Fully Paid or Charged Off given the feature values."
   },
   {
-    "objectID": "portfolio/dsp/medicalcost/index.html#stakeholders",
-    "href": "portfolio/dsp/medicalcost/index.html#stakeholders",
-    "title": "Insurance Cost Forecast by using Linear Regression",
+    "objectID": "portfolio/dsp/lendingclub/index.html#stakeholders",
+    "href": "portfolio/dsp/lendingclub/index.html#stakeholders",
+    "title": "Lendingclub’s loan default prediction",
     "section": "Stakeholders",
-    "text": "Stakeholders\nCan we accurately predict insurance costs?"
+    "text": "Stakeholders"
   },
   {
-    "objectID": "portfolio/dsp/medicalcost/index.html#key-performance-indicators-kpis",
-    "href": "portfolio/dsp/medicalcost/index.html#key-performance-indicators-kpis",
-    "title": "Insurance Cost Forecast by using Linear Regression",
-    "section": "Key Performance Indicators (KPIs)",
-    "text": "Key Performance Indicators (KPIs)\n\nAll the features were considered for the modeling purposes. However, from the exploratory data analysis and mathematical analysis, it was found that the charges usually goes up for the factors such as increase in age, living in certain region, having certain number of children. But this is not always the same depending on the smoker variable. Also, there is a strong correlation between age and bmi variable. Age a result new features such as age_bmi and age_bmi_smoker features were created to see how the charges interact."
+    "objectID": "portfolio/dsp/lendingclub/index.html#key-performance-indicators-kpis-of-lendingclub",
+    "href": "portfolio/dsp/lendingclub/index.html#key-performance-indicators-kpis-of-lendingclub",
+    "title": "Lendingclub’s loan default prediction",
+    "section": "Key Performance Indicators (KPIs) of LendingClub",
+    "text": "Key Performance Indicators (KPIs) of LendingClub"
   },
   {
-    "objectID": "portfolio/dsp/medicalcost/index.html#modeling",
-    "href": "portfolio/dsp/medicalcost/index.html#modeling",
-    "title": "Insurance Cost Forecast by using Linear Regression",
+    "objectID": "portfolio/dsp/lendingclub/index.html#modeling",
+    "href": "portfolio/dsp/lendingclub/index.html#modeling",
+    "title": "Lendingclub’s loan default prediction",
     "section": "Modeling",
-    "text": "Modeling\n\nModeling Approaches\nWe consider the following models\n\nBaseline model: Assumption that the charges variable can be modeled with the mean value of this charges variable.\n\\[\n\\text{charges}=\\mathbb{E}[\\text{charges}]+\\xi\n\\]\nLinear Regression with age-bmi-smoke interaction\n\\[\n\\text{charges}=\\beta_0+\\beta_1 (\\text{age\\_bmi})+\\beta_2 (\\text{male})+\\beta_3 (\\text{smoke})+\\beta_4 (\\text{children})+\\beta_5 (\\text{region})+\\beta_6 (\\text{age-bmi-smoke})+\\xi\n\\]\nK-Neighbor Regression\n\\(k\\)NN using all the original feature with \\(k=10\\)\n\n\n\nFinal Model\nFinally the modeling was done based on the lowest MSE value found from the 5-fold cross validation and the model has the following form\n\\[\\begin{align*}\n\\text{charges} &=10621.25+ 3346.14\\times \\text{Age\\_BMI}+4570.76\\times \\text{Male}+ 479.61\\times \\text{Smoke}-315.12\\times \\text{Children}\\\\\n&+13274.48\\times \\text{Region}-212.22\\times \\text{Age\\_BMI\\_Smoke}\n\\end{align*}\\]"
+    "text": "Modeling"
   },
   {
-    "objectID": "portfolio/dsp/medicalcost/index.html#results-and-outcomes",
-    "href": "portfolio/dsp/medicalcost/index.html#results-and-outcomes",
-    "title": "Insurance Cost Forecast by using Linear Regression",
-    "section": "Results and Outcomes",
-    "text": "Results and Outcomes\n\nModel Accuracy\nThe model above returns an RMSE of \\(5853.0\\) on the training set and an RMSE of \\(5600.0\\) on the test set with an \\(R^2=80\\%\\).\n\n\nWeb Application\nThe final model was developed and deployed using Streamlit. To try a single instance, fill out the following form and then click predict charges."
+    "objectID": "portfolio/dsp/lendingclub/index.html#results-and-outcome",
+    "href": "portfolio/dsp/lendingclub/index.html#results-and-outcome",
+    "title": "Lendingclub’s loan default prediction",
+    "section": "Results and Outcome",
+    "text": "Results and Outcome"
   },
   {
-    "objectID": "portfolio/dsp/medicalcost/index.html#future-directions",
-    "href": "portfolio/dsp/medicalcost/index.html#future-directions",
-    "title": "Insurance Cost Forecast by using Linear Regression",
+    "objectID": "portfolio/dsp/lendingclub/index.html#future-directions",
+    "href": "portfolio/dsp/lendingclub/index.html#future-directions",
+    "title": "Lendingclub’s loan default prediction",
     "section": "Future Directions",
-    "text": "Future Directions\nFuture project on the same data could be adding a neural network and compare the relative performances of the two models."
+    "text": "Future Directions"
   },
   {
-    "objectID": "portfolio/dsp/dp-nlp/index.html",
-    "href": "portfolio/dsp/dp-nlp/index.html",
-    "title": "Disease diagnosis using classification and NLP",
+    "objectID": "portfolio/dsp/nlp-sales/index.html",
+    "href": "portfolio/dsp/nlp-sales/index.html",
+    "title": "Predicting Product Success Using Customer Reviews and Sales Data",
     "section": "",
-    "text": "Team Members\nRebecca Ceppas de Castro, Fulya Tastan, Philip Barron, Mohammad Rafiqul Islam, Nina Adhikari, Viraj Meruliya\nAutomatic Symptom Detection (ASD) and Automatic Diagnosis (AD) have seen several advances in recent years. Patients and medical professionals would benefit from tools that can aid in diagnosing diseases based on antecedents and presenting symptoms. The lack of quality healthcare in many parts of the world makes solving this problem a matter of utmost urgency. The aim of this project is to build a tool that can diagnose a disease based on a list of symptoms and contribute to our understanding of automatic diagnosis.\nProject Details\nSlides\nExecutive Summary\nGitHub Repo\n\n\n\n Back to topCitationBibTeX citation:@online{ceppas_de_castro,_fulya_tastan,_philip_barron,_mohammad_rafiqul_islam,_nina_adhikari,_viraj_meruliya_2024,\n  author = {Ceppas de Castro, Fulya Tastan, Philip Barron, Mohammad\n    Rafiqul Islam, Nina Adhikari, Viraj Meruliya , Rebecca},\n  title = {Disease Diagnosis Using Classification and {NLP}},\n  date = {2024-06-18},\n  url = {https://rispace.github.io/portfolio/dsp/dp-nlp/},\n  langid = {en}\n}\nFor attribution, please cite this work as:\nCeppas de Castro, Fulya Tastan, Philip Barron, Mohammad Rafiqul Islam,\nNina Adhikari, Viraj Meruliya, Rebecca. 2024. “Disease Diagnosis\nUsing Classification and NLP.” June 18, 2024. https://rispace.github.io/portfolio/dsp/dp-nlp/."
+    "text": "Notebook GitHub (Private until finished)\n\n\n\n\n\n\n\n Back to topCitationBibTeX citation:@online{islam2024,\n  author = {Islam, Rafiq},\n  title = {Predicting {Product} {Success} {Using} {Customer} {Reviews}\n    and {Sales} {Data}},\n  date = {2024-10-11},\n  url = {https://rispace.github.io/portfolio/dsp/nlp-sales/},\n  langid = {en}\n}\nFor attribution, please cite this work as:\nIslam, Rafiq. 2024. “Predicting Product Success Using Customer\nReviews and Sales Data.” October 11, 2024. https://rispace.github.io/portfolio/dsp/nlp-sales/."
   },
   {
-    "objectID": "portfolio/dsp/titanic/index.html",
-    "href": "portfolio/dsp/titanic/index.html",
-    "title": "Classification Probelm: Predict the chance of survival of a voager on Titanic based on the voager’s information",
+    "objectID": "portfolio/dsp/autoloan/index.html",
+    "href": "portfolio/dsp/autoloan/index.html",
+    "title": "Auto Loan Decision Model",
     "section": "",
-    "text": "Notebook\n\n\n\n\n Back to topCitationBibTeX citation:@online{islam2021,\n  author = {Islam, Rafiq},\n  title = {Classification {Probelm:} {Predict} the Chance of Survival of\n    a Voager on {Titanic} Based on the Voager’s Information},\n  date = {2021-10-15},\n  url = {https://rispace.github.io/portfolio/dsp/titanic/},\n  langid = {en}\n}\nFor attribution, please cite this work as:\nIslam, Rafiq. 2021. “Classification Probelm: Predict the Chance of\nSurvival of a Voager on Titanic Based on the Voager’s\nInformation.” October 15, 2021. https://rispace.github.io/portfolio/dsp/titanic/."
+    "text": "Report Presentation"
   },
   {
-    "objectID": "publication/pub1/index.html",
-    "href": "publication/pub1/index.html",
-    "title": "Comparison of financial models for stock price prediction",
+    "objectID": "portfolio/dsp/autoloan/index.html#objective",
+    "href": "portfolio/dsp/autoloan/index.html#objective",
+    "title": "Auto Loan Decision Model",
+    "section": "Objective",
+    "text": "Objective\n\nThe Auto Loan Credit Decisioning Model project aimed to enhance the application decision process for auto loans by leveraging machine learning techniques to classify applicants into approved or rejected categories. The project focused on improving prediction accuracy and ensuring fairness across demographic groups while addressing challenges like class imbalance and missing data."
+  },
+  {
+    "objectID": "portfolio/dsp/autoloan/index.html#data-overview",
+    "href": "portfolio/dsp/autoloan/index.html#data-overview",
+    "title": "Auto Loan Decision Model",
+    "section": "Data Overview",
+    "text": "Data Overview\n\nDataset: Auto loan account data with 21,000 training records and 5,400 test records.\nFeatures: 43 columns, including borrower creditworthiness, loan application attributes, and demographics.\nTarget Variable: ‘Bad Flag’ (binary), indicating ‘Poor Credit Quality’ (95.5%) or ‘Good Credit Quality’ (4.5%).\nChallenges: Significant class imbalance and high proportion of missing values in several predictors."
+  },
+  {
+    "objectID": "portfolio/dsp/autoloan/index.html#methodology",
+    "href": "portfolio/dsp/autoloan/index.html#methodology",
+    "title": "Auto Loan Decision Model",
+    "section": "Methodology",
+    "text": "Methodology\n\nExploratory Data Analysis (EDA):\n\nInvestigated class distributions and correlations with the target variable.\nAddressed missing values using mode and median imputations based on feature types.\nAnalyzed key predictors such as FICO scores, loan-to-value ratios, and credit utilization rates.\n\nModel Development:\n\nBuilt models using Logistic Regression, Decision Tree, and Random Forest classifiers.\nConducted hyperparameter tuning via GridSearchCV for optimal model settings.\nAddressed class imbalance with resampling techniques like SMOTE.\n\nEvaluation Metrics:\n\nPrioritized ROC-AUC, F1-Score, and classification reports over accuracy to account for imbalanced data."
+  },
+  {
+    "objectID": "portfolio/dsp/autoloan/index.html#results",
+    "href": "portfolio/dsp/autoloan/index.html#results",
+    "title": "Auto Loan Decision Model",
+    "section": "Results",
+    "text": "Results\n\nBest Model: Random Forest Classifier with an ROC-AUC score of 0.8078.\nPerformance:\n\nTest data accuracy: 94.08%\nPrecision (Class 0): 96.16%\nRecall (Class 0): 97.70%\n\nFairness Analysis:\n\nGender-neutral approval rates.\nNo significant racial bias in decisions."
+  },
+  {
+    "objectID": "portfolio/dsp/autoloan/index.html#key-insights",
+    "href": "portfolio/dsp/autoloan/index.html#key-insights",
+    "title": "Auto Loan Decision Model",
+    "section": "Key Insights",
+    "text": "Key Insights\n\nFICO scores, loan-to-value ratios, and credit utilization rates were strong predictors of credit quality.\nHigher class imbalance and overfitting issues were observed with resampling techniques."
+  },
+  {
+    "objectID": "portfolio/dsp/autoloan/index.html#innovations",
+    "href": "portfolio/dsp/autoloan/index.html#innovations",
+    "title": "Auto Loan Decision Model",
+    "section": "Innovations",
+    "text": "Innovations\n\nImplemented Local Interpretable Model-agnostic Explanations (LIME) for model transparency, allowing stakeholders to understand prediction outcomes."
+  },
+  {
+    "objectID": "portfolio/dsp/autoloan/index.html#conclusion",
+    "href": "portfolio/dsp/autoloan/index.html#conclusion",
+    "title": "Auto Loan Decision Model",
+    "section": "Conclusion",
+    "text": "Conclusion\nThe Random Forest Classifier demonstrated strong predictive performance and fairness, providing a reliable foundation for auto loan decisioning. Opportunities for further improvements include advanced resampling methods, enhanced feature engineering, and exploring models like XGBoost or LightGBM for better results.\nKeywords: Auto Loan, Predictive Modeling, Random Forest, Class Imbalance, Machine Learning, LIME."
+  },
+  {
+    "objectID": "portfolio/dsp/ecommerce/index.html",
+    "href": "portfolio/dsp/ecommerce/index.html",
+    "title": "Feature Selection: A linear regression approach to find the impact of the features of e-commerce sales data",
     "section": "",
-    "text": "Time series analysis of daily stock data and building predictive models are complicated. This project presents a comparative study for stock price prediction using three different methods, namely autoregressive integrated moving average, artificial neural network, and stochastic process-geometric Brownian motion. Each of the methods is used to build predictive models using historical stock data collected from Yahoo Finance. Finally, output from each of the models is compared to the actual stock price. Empirical results show that the conventional statistical model and the stochastic model provide better approximation for next-day stock price prediction compared to the neural network model.\n\n PDF Journal page (MDPI) DOI\n\n\n\n\n Back to topCitationBibTeX citation:@article{rafiqul_islam2020,\n  author = {Rafiqul Islam, Mohammad and Nguyen, Nguyet},\n  publisher = {MDPI},\n  title = {Comparison of Financial Models for Stock Price Prediction},\n  journal = {Journal of Risk and Financial Management},\n  date = {2020-08-14},\n  url = {https://www.mdpi.com/1911-8074/13/8/181},\n  doi = {10.3390/jrfm13080181},\n  langid = {en}\n}\nFor attribution, please cite this work as:\nRafiqul Islam, Mohammad, and Nguyet Nguyen. 2020. “Comparison of\nFinancial Models for Stock Price Prediction.” Journal of Risk\nand Financial Management, August. https://doi.org/10.3390/jrfm13080181."
+    "text": "Notebook"
+  },
+  {
+    "objectID": "portfolio/dsp/ecommerce/index.html#project-overview",
+    "href": "portfolio/dsp/ecommerce/index.html#project-overview",
+    "title": "Feature Selection: A linear regression approach to find the impact of the features of e-commerce sales data",
+    "section": "Project Overview",
+    "text": "Project Overview\n\nThis is a preliminary level linear regression based machine learning project to investigate the feature importance for an e-commerce based company or simply building a predictive model to generate insights on different features."
+  },
+  {
+    "objectID": "portfolio/dsp/ecommerce/index.html#dataset",
+    "href": "portfolio/dsp/ecommerce/index.html#dataset",
+    "title": "Feature Selection: A linear regression approach to find the impact of the features of e-commerce sales data",
+    "section": "Dataset",
+    "text": "Dataset\nThe data is collected from kaggle.com. It contains 500 observations with the following columns\n\nEmail: Email address of the customers\nAddress: Physical mailing address of the customers\n\nAvatar: The fancy avater of the customers\n\nAvg. Session Length: Average session lenght spent either on app or web\n\nLength of Membership: Length of the membership of the customers with the e-commerce company\n\nTime on App: Time spent on the mobile app\n\nTime on Website: Time spent on web based browser\n\nYearly Amount Spent: This is the dependent variable."
+  },
+  {
+    "objectID": "portfolio/dsp/ecommerce/index.html#stakeholders",
+    "href": "portfolio/dsp/ecommerce/index.html#stakeholders",
+    "title": "Feature Selection: A linear regression approach to find the impact of the features of e-commerce sales data",
+    "section": "Stakeholders",
+    "text": "Stakeholders\nIf the company wants to decide whether to focus their efforts on the mobile app or the website."
+  },
+  {
+    "objectID": "portfolio/dsp/ecommerce/index.html#key-performance-indicators-kpis",
+    "href": "portfolio/dsp/ecommerce/index.html#key-performance-indicators-kpis",
+    "title": "Feature Selection: A linear regression approach to find the impact of the features of e-commerce sales data",
+    "section": "Key Performance Indicators (KPIs)",
+    "text": "Key Performance Indicators (KPIs)\n\nAll the quantitative features were considered to find their importance on the Yearly Amount Spent variable. However, it was found that Length of Membership, Time on App, Avg. Session Length have the highest impact on the dependent variable in decreasing order."
+  },
+  {
+    "objectID": "portfolio/dsp/ecommerce/index.html#modeling",
+    "href": "portfolio/dsp/ecommerce/index.html#modeling",
+    "title": "Feature Selection: A linear regression approach to find the impact of the features of e-commerce sales data",
+    "section": "Modeling",
+    "text": "Modeling\n\\[\\begin{align*}\n\\text{Yearly Amount Spent}&=-1054.215476+25.362665\\times (\\text{Avg. Session Length})\\\\\n& +38.823679\\times (\\text{Time on App})+0.803568\\times (\\text{Time on Website})\\\\\n& + 61.549053\\times (\\text{Length of Membership})\n\\end{align*}\\]"
+  },
+  {
+    "objectID": "portfolio/dsp/ecommerce/index.html#results-and-outcome",
+    "href": "portfolio/dsp/ecommerce/index.html#results-and-outcome",
+    "title": "Feature Selection: A linear regression approach to find the impact of the features of e-commerce sales data",
+    "section": "Results and Outcome",
+    "text": "Results and Outcome\n\nModel Explanation\nBased on the model above, we can sumerize as follows\n\nIf everything else remain unchanged, a 1 unit increase in Avg. Session Length is associated with an increase of \\(25.36\\) in total Yearly Amount Spent\n\nIf everything else remain unchanged, a 1 unit increase in Time on App is associated with an increase of \\(38.82\\) in total Yearly Amount Spent\n\nIf everything else remain unchanged, a 1 unit increase in Time on Website is associated with an increase of \\(0.80\\) in total Yearly Amount Spent\n\nIf everything else remain unchanged, a 1 unit increase in Length of Membership is associated with an increase of \\(61.55\\) in total Yearly Amount Spent\n\nNow the key question, should the company focus more on Time on App more?\n\nThe answer to the question above is a little bit tricky. Based on the modeling approach, appearantly it may seems that time on app has more impact than the time on web. However, the most significant factor seems the Length of Memberhsip. So we need further analysis of this two features to properly answer if the company should focus more on app.\n\n\n\nModel Accuracy\nThe model above returns a MAE of 7.99, MSE of 102.72, RMSE of 10.14, and \\(R^2=98.46\\%\\)"
+  },
+  {
+    "objectID": "publication/pub2/index.html",
+    "href": "publication/pub2/index.html",
+    "title": "GJR-GARCH Volatility Modeling under NIG and ANN for Predicting Top Cryptocurrencies",
+    "section": "",
+    "text": "Cryptocurrencies are currently traded worldwide, with hundreds of different currencies in existence and even more on the way. This study implements some statistical and machine learning approaches for cryptocurrency investments. First, we implement GJR-GARCH over the GARCH model to estimate the volatility of ten popular cryptocurrencies based on market capitalization: Bitcoin, Bitcoin Cash, Bitcoin SV, Chainlink, EOS, Ethereum, Litecoin, TETHER, Tezos, and XRP. Then, we use Monte Carlo simulations to generate the conditional variance of the cryptocurrencies using the GJR-GARCH model, and calculate the value at risk (VaR) of the simulations. We also estimate the tail-risk using VaR backtesting. Finally, we use an artificial neural network (ANN) for predicting the prices of the ten cryptocurrencies. The graphical analysis and mean square errors (MSEs) from the ANN models confirmed that the predicted prices are close to the market prices. For some cryptocurrencies, the ANN models perform better than traditional ARIMA models.\n\n PDF Journal page (MDPI) DOI\n\n\n\n\n Back to topCitationBibTeX citation:@article{mostafa2021,\n  author = {Mostafa, Fahad and Saha, Pritam and Rafiqul Islam, Mohammad\n    and Nguyen, Nguyet},\n  title = {GJR-GARCH {Volatility} {Modeling} Under {NIG} and {ANN} for\n    {Predicting} {Top} {Cryptocurrencies}},\n  journal = {Journal of Risk and Financial Management},\n  date = {2021-09-03},\n  url = {https://rispace.github.io/publication/pub2/},\n  doi = {10.3390/jrfm14090421},\n  langid = {en}\n}\nFor attribution, please cite this work as:\nMostafa, Fahad, Pritam Saha, Mohammad Rafiqul Islam, and Nguyet Nguyen.\n2021. “GJR-GARCH Volatility Modeling Under NIG and ANN for\nPredicting Top Cryptocurrencies.” Journal of Risk and\nFinancial Management, September. https://doi.org/10.3390/jrfm14090421."
   },
   {
     "objectID": "codepages/lendingclub/index.html#data",
@@ -866,75 +943,5 @@
     "title": "Feature Selection: A linear regression approach to find the impact of the features of e-commerce sales data",
     "section": "Conclusion",
     "text": "Conclusion\n\ncoeff = pd.DataFrame({\n    'Feature': ['Intercept'] + list(X.columns), \n    'Coefficient': [linreg.intercept_] + list(linreg.coef_) \n})\n\ncoeff\n\n\n\n\n\n\n\n\nFeature\nCoefficient\n\n\n\n\n0\nIntercept\n-1054.215476\n\n\n1\nAvg. Session Length\n25.362665\n\n\n2\nTime on App\n38.823679\n\n\n3\nTime on Website\n0.803568\n\n\n4\nLength of Membership\n61.549053"
-  },
-  {
-    "objectID": "portfolio/spd/finance/index.html",
-    "href": "portfolio/spd/finance/index.html",
-    "title": "Personal Finance WebApp: Finance",
-    "section": "",
-    "text": "Your money, at a glance. Private by design.\nA free, open-source personal finance app with no server. Your data stays on your device and, if you choose, in a private folder in your own Google Drive.\n\n\n\nOpen the app\n\n\n       \nAbout · Privacy policy · Terms · Report a problem\n\n\n\n      \nScreenshots use made-up demo data."
-  },
-  {
-    "objectID": "portfolio/spd/finance/index.html#about",
-    "href": "portfolio/spd/finance/index.html#about",
-    "title": "Personal Finance WebApp: Finance",
-    "section": "",
-    "text": "Welcome to MiCharge Predictor! This web app is a part of my data science project Insurance Cost Forecast by using Linear Regression, aimed at predicting the medical cost based on various personal and lifestyle factors. By leveraging advanced machine learning techniques, MiCharge Predictor provides an approximate estimates to help users understand potential medical expances.\n\n\n\n\nUser-Friendly Interface: Easily input your personal details and receive instant predictions.\n\nCopmprehensive Data Analysis: Utilizes sophisticated algorithms to analyze factors such as age, BMI, smoking habits, and more.\n\nAccessibility: Available both on web and mobile platforms.\n\n\n\n\n\nInput Your Data: Enter details such as age, gender, BMI, number of children, smoking status, and region.\n\nage: Minimum 18, maximum 100\ngender: Male or Female\nBMI: Minimum 15.0, maximum 60\nnumber of children: Takes values from 0 to 5\nsmoking: Yes or No\nregion: Takes four string input: Northeast, Northwest, Southeast, Southwest\n\nAnalyze: The algorithm process the given input\nGet Prediction: Based on the input, you get the output."
-  },
-  {
-    "objectID": "portfolio/spd/finance/index.html#usage",
-    "href": "portfolio/spd/finance/index.html#usage",
-    "title": "Personal Finance WebApp: Finance",
-    "section": "Usage",
-    "text": "Usage\nYou can use the app directly from streamlit web using this link or just here.."
-  },
-  {
-    "objectID": "portfolio/spd/finance/index.html#features",
-    "href": "portfolio/spd/finance/index.html#features",
-    "title": "Personal Finance WebApp: Finance",
-    "section": "✨ Features",
-    "text": "✨ Features\n\n\n\n\n\n\n\n🧾 Spending\nCategories and subcategories, a monthly donut chart (tap for subcategories and 12-month history), a 12-month trend, search, filters, four sort orders, CSV import/export\n\n\n💵 Earnings\nPaychecks, side income, interest and refunds; monthly totals, savings rate, year-to-date, a 12-month earned-vs-spent chart, filters, sorting and CSV\n\n\n🎯 Budgets\nAn overall monthly limit plus lines you name yourself (“Groceries”, “Netflix, YouTube”), matched automatically to your spending; pace marker; copy last month\n\n\n💳 Credit cards\nBalances, limits, utilization, charges, payments and refunds, limit-change history, monthly summary, CSV\n\n\n🚗 Loans\nCar, mortgage, student and personal loans; each payment is split into interest (estimated from balance × APR × days) and principal\n\n\n🏠 Assets & net worth\nCar, home and savings with value history and equity against linked loans; stocks and ETFs with live prices; uninvested cash\n\n\n🔄 Sync\nOptional: keeps your phone, tablet and computer in sync through your Google Drive\n\n\n📴 Offline\nOpens instantly and works with no connection; changes sync when you’re back online\n\n\n🌗 Light & dark\nFollows your device’s appearance"
-  },
-  {
-    "objectID": "portfolio/spd/finance/index.html#install",
-    "href": "portfolio/spd/finance/index.html#install",
-    "title": "Personal Finance WebApp: Finance",
-    "section": "📲 Install",
-    "text": "📲 Install\nFinance is a web app you add to your home screen. It then opens full-screen like any other app. There’s no app store and nothing to download.\n👉 Step-by-step guide with pictures: iPhone (including iOS 26’s new Safari), Android and computers.\n\n\n\n📱 iPhone / iPad\n\n\n🤖 Android\n\n\n\n\n\nOpen rispace.github.io/my-finance in Safari\nTap ⋯ next to the address bar, then Share (older iOS: tap Share  directly)\nTap Add to Home Screen, keep Open as Web App on, tap Add\nOpen Finance from your home screen\n\n\n\n\nOpen rispace.github.io/my-finance in Chrome\nTap Install app (or ⋮ → Add to Home screen)\nOpen Finance from your home screen\n\n\n\n\n\n💻 Mac\n\n\n🖥️ Windows / Linux\n\n\n\n\n\nSafari: open the app, then File → Add to Dock\nChrome / Edge: click the install icon at the right of the address bar\n\n\n\n\nChrome / Edge: click the install icon in the address bar, or menu → Install Finance\n\n\n\n\nThen, in the app:\n\nTap Start with starter categories. You can rename or delete them any time.\n(Optional) Settings → Sign in with Google on each device to sync them.\n(Optional) Paste a free Finnhub key in Settings → Stock prices to get live stock prices.\n\n\nTip: use the installed app rather than a browser tab. Browsers may clear data from websites you haven’t visited in a while, but not from installed apps. Signing in to Google adds a second copy, and Settings → Full backup gives you a file you control."
-  },
-  {
-    "objectID": "portfolio/spd/finance/index.html#privacy-data",
-    "href": "portfolio/spd/finance/index.html#privacy-data",
-    "title": "Personal Finance WebApp: Finance",
-    "section": "🔒 Privacy & data",
-    "text": "🔒 Privacy & data\n\nThere is no Finance server. The app is static files on GitHub Pages, and nothing you enter is ever sent to the developer.\nOn your device: all data is stored in the browser’s private storage (IndexedDB).\nIn your Google Drive (optional): signing in grants one permission, drive.appdata. It lets the app keep its own file in a hidden app folder in your Drive. It can’t see any of your other files, and nobody else can read that folder.\nNo ads, analytics, trackers or cookies.\nDelete anytime: Settings → Erase this device. In Google Drive, go to Settings → Manage apps → Finance → Delete hidden app data. To revoke access, use myaccount.google.com/permissions.\n\nFull details are in the privacy policy. Finance’s use of information received from Google APIs adheres to the Google API Services User Data Policy, including the Limited Use requirements."
-  },
-  {
-    "objectID": "portfolio/spd/finance/index.html#how-it-works",
-    "href": "portfolio/spd/finance/index.html#how-it-works",
-    "title": "Personal Finance WebApp: Finance",
-    "section": "⚙️ How it works",
-    "text": "⚙️ How it works\n Your phone / laptop                                  Your Google Drive\n┌──────────────────────────────────┐   1-hour pass    ┌────────────────────────┐\n│  App ─▶ IndexedDB (all your data)│ ◀─────────────▶ │ hidden app folder/     │\n│          ▲ instant, works offline│ merge by record │   finance-data.json    │\n└──────────────────────────────────┘                 └────────────────────────┘\n\nEvery record has an id, a last-changed time and a deleted flag. A sync merges your device’s copy with the Drive copy record by record, and the newest edit wins.\nSyncs run when the app opens, about 2 seconds after each change, when you return to the app, and when the connection comes back.\nGoogle sign-in renews silently while you’re signed in to Google. You see Tap to sync only when it can’t."
-  },
-  {
-    "objectID": "portfolio/spd/finance/index.html#for-developers",
-    "href": "portfolio/spd/finance/index.html#for-developers",
-    "title": "Personal Finance WebApp: Finance",
-    "section": "🧑‍💻 For developers",
-    "text": "🧑‍💻 For developers\nNo build step and no dependencies: the files in this repo are the app.\ngit clone https://github.com/rispace/my-finance.git && cd my-finance\npython3 -m http.server 8080          # then open http://localhost:8080\nnode tests/merge.test.mjs && node tests/calc.test.mjs && node tests/earnings.test.mjs\n\n\nProject structure\n\n\n\n\n\n\n\n\nPath\nWhat it does\n\n\n\n\nindex.html, styles.css\nApp shell and design system (light and dark)\n\n\nabout.html, privacy.html, terms.html\nPublic homepage, privacy policy, terms\n\n\nconfig.js\nGoogle OAuth client ID (public; there’s no secret)\n\n\njs/app.js\nStart-up, hash routes, sync scheduling, status chip\n\n\njs/calc.js\nAll money math: dashboard, budgets, cards, loans, portfolio, earnings\n\n\njs/store.js, js/db.js\nIn-memory data and on-device storage (IndexedDB)\n\n\njs/sync.js, js/merge.js, js/drive.js, js/auth.js\nGoogle Drive sync and sign-in\n\n\njs/importer.js, js/csv.js, js/quotes.js\nBackup and CSV import/export, Finnhub prices\n\n\njs/views/*.js\nScreens: overview, activity, earnings, budget, debt, assets, settings\n\n\nsw.js, manifest.webmanifest\nOffline support and installability\n\n\ntests/\nUnit tests with a synthetic backup (no real data)\n\n\n\n\n\n\nReleasing a change\n\n\nMake the change and test locally.\nBump CACHE in sw.js (for example finance-drive-v4). Installed apps only pick up new files when it changes.\nRun git add -A && git commit -m \"…\" && git push. GitHub Pages redeploys in about a minute, and open apps switch to the new version automatically.\n\n\n\n\nRun your own copy\n\nFork the repo and enable GitHub Pages (Settings → Pages → Deploy from branch → main / root). Then create your own Google OAuth client:\n\nIn Google Cloud Console, create a project and enable the Google Drive API.\nGo to Google Auth Platform → Get started. Choose External and fill in the app name and emails.\nUnder Data Access, add the scope https://www.googleapis.com/auth/drive.appdata.\nUnder Clients → Create client → Web application, set the JavaScript origin to https://&lt;you&gt;.github.io and the redirect URI to https://&lt;you&gt;.github.io/&lt;repo&gt;/.\nPut the client ID in config.js.\n\ndocs/GOOGLE_SETUP.md covers publishing and brand verification.\n\n\n\nComing from the older Django “Personal Finance” app?\n\nIn the old app, go to Settings → Full backup → Download. In Finance, go to Settings → Import backup (JSON). Transactions, categories, payment methods, cards, card activity, limit history, loans, payments, stocks and cash all come across. Importing twice doesn’t create duplicates. Budgets and assets weren’t part of the old backup, so set those up once."
-  },
-  {
-    "objectID": "portfolio/spd/finance/index.html#license",
-    "href": "portfolio/spd/finance/index.html#license",
-    "title": "Personal Finance WebApp: Finance",
-    "section": "📄 License",
-    "text": "📄 License\nMIT © 2026 Mohammad Rafiqul Islam\nFigures in the app come from what you enter and from third-party price data. They aren’t financial advice."
-  },
-  {
-    "objectID": "portfolio/spd/finance/index.html#finance",
-    "href": "portfolio/spd/finance/index.html#finance",
-    "title": "Personal Finance WebApp: Finance",
-    "section": "",
-    "text": "Your money, at a glance. Private by design.\nA free, open-source personal finance app with no server. Your data stays on your device and, if you choose, in a private folder in your own Google Drive.\n\n\n\nOpen the app\n\n\n       \nAbout · Privacy policy · Terms · Report a problem\n\n\n\n      \nScreenshots use made-up demo data."
   }
 ]

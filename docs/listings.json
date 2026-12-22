@@ -1,5 +1,9 @@
 [
   {
+    "listing": "/index.html",
+    "items": []
+  },
+  {
     "listing": "/posts/lu/index.html",
     "items": [
       "/posts/eigen/index.html",
@@ -129,5 +133,9 @@
       "/posts/someproofs/index.html",
       "/posts/bengalitrial/index.html"
     ]
+  },
+  {
+    "listing": "/news.html",
+    "items": []
   }
 ]

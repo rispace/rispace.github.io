@@ -9,6 +9,7 @@ project:
     - _assets/images/favicon.svg
     - _assets/images/apple-touch-icon.png
     - _assets/documents/*
+    - _assets/images/news/*
 
 website:
   title: "Mohammad Rafiqul Islam"
