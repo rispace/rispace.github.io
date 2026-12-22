@@ -748,3 +748,8 @@ dialog.news-dialog::backdrop { background: rgba(10, 14, 22, .62); }
 /* home portrait: background removed, sits on the page colour */
 .hero-photo img { aspect-ratio: auto; object-fit: contain; border-radius: 0 !important; box-shadow: none !important;
   -webkit-mask-image: none; mask-image: none; }
+
+/* CV: last-updated note beside the download button */
+.cv-tools { align-items: center; gap: 1rem; flex-wrap: wrap; }
+.cv-updated { margin-right: auto; color: var(--muted); font-size: .95rem; font-style: italic; }
+.cv-updated i { font-style: normal; margin-right: .3rem; color: var(--ribbon); }

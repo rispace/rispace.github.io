@@ -5,7 +5,8 @@ page-layout: custom
 ---
 
 ::: {.wrap .cv-page}
-<div class="cv-tools"><a class="btn-r solid" href="_assets/documents/CV.pdf"><i class="bi bi-download"></i> Download PDF</a></div>
+<!-- Update this date whenever you replace _assets/documents/CV.pdf -->
+<div class="cv-tools"><span class="cv-updated"><i class="bi bi-clock-history"></i> Last updated: December 22, 2026</span><a class="btn-r solid" href="_assets/documents/CV.pdf"><i class="bi bi-download"></i> Download PDF</a></div>
 
 ::: {.sheet}
 
@@ -106,7 +107,8 @@ page-layout: custom
 <div class="ent"><span class="t">Actuarial Trainee Executive</span><span class="d">Sep 2016 – Aug 2017</span><span class="s"><i>Sandhani Life Insurance Company Ltd.</i>, Dhaka, Bangladesh</span></div>
 </section>
 
-<section class="cvs"><h2>Conferences, Workshops, and Seminars</h2>
+<section class="cvs"><h2>Conferences, Workshops, Seminars, and Webinars</h2>
+<div class="ent"><span class="t">Joint SIAM-BFS Mathematical Finance Online Seminar</span><span class="d">Webinar</span><span class="s"><i>On model parameter choice, consequential criteria and knowledge transfer</i>, Thaleia Zariphopoulou, University of Texas at Austin</span></div>
 <div class="ent"><span class="t">AMS 2026 Fall Western Sectional Meeting</span><span class="d">Nov 2026</span><span class="s">Arizona State University, Arizona</span></div>
 <div class="ent"><span class="t">AMS 2026 Spring Eastern Sectional Meeting</span><span class="d">Mar 2026</span><span class="s">Boston College, Massachusetts</span></div>
 <div class="ent"><span class="t">Bayesian Inverse Problems and Uncertainty Quantification</span><span class="d">Mar 2026</span><span class="s">ICERM, Brown University, Providence, Rhode Island</span></div>
