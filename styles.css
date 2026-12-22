@@ -789,11 +789,17 @@ dialog.news-dialog::backdrop { background: rgba(10, 14, 22, .62); }
 /* research: jump links */
 .jump { margin: -.4rem 0 0; font-size: .97rem; color: var(--muted); text-align: left !important; }
 .jump a { white-space: nowrap; }
-.jump a:not(:last-child)::after { content: "·"; color: var(--faint); margin: 0 .5rem; }
-.jump a:first-child { margin-left: .35rem; }
 
 /* research: explainer spans the full width under the summary + stats */
 .how-wide { padding-bottom: 3.5rem; }
 .how-wide h2.how-title { font-size: 1.7rem; margin: 0 0 .3rem; padding-top: 2rem; border-top: 1px solid var(--line); }
 .how-wide .how-sub { color: var(--muted); margin-bottom: 1.1rem; }
 .how-wide .step3 p { text-align: left !important; }
+
+/* research head: jump links + profile buttons; compact stats box */
+.jump .sep { color: var(--faint); margin: 0 .35rem; }
+.jump .jl { margin-right: .2rem; }
+.prof-row { display: flex; flex-wrap: wrap; gap: .5rem; margin-top: 1.1rem; }
+.prof-row .btn-r { padding: .5rem .9rem; font-size: .93rem; }
+.r-head { padding-bottom: 2.2rem; }
+.r-head .glance .nums { border-bottom: 0; margin-bottom: 0; padding-bottom: .2rem; }

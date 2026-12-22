@@ -9,19 +9,15 @@ page-layout: custom
 ::: {.how-col}
 <h1>Research</h1>
 <p class="lede">I study Langevin algorithms: Markov chain Monte Carlo methods that draw samples from a probability distribution by simulating a random walk guided by its shape. My work proves how fast these samplers converge and designs versions that run across networks of agents without pooling their data, stay inside constrained domains, and use higher-order dynamics to converge faster.</p>
-<p class="jump">Jump to: <a href="#current-project">Current project</a><a href="#publications">Publications</a><a href="#software">Software</a><a href="#talks">Talks</a><a href="#mentoring">Undergraduate research</a></p>
+<p class="jump"><span class="jl">Jump to:</span> <a href="#current-project">Current project</a> <span class="sep" aria-hidden="true">·</span> <a href="#publications">Publications</a> <span class="sep" aria-hidden="true">·</span> <a href="#software">Software</a> <span class="sep" aria-hidden="true">·</span> <a href="#talks">Talks</a> <span class="sep" aria-hidden="true">·</span> <a href="#mentoring">Undergraduate research</a></p>
+<div class="prof-row"><a class="btn-r" href="https://scholar.google.com/citations?user=gTz5r68AAAAJ&hl=en"><i class="bi bi-mortarboard-fill"></i> Google Scholar</a><a class="btn-r" href="https://orcid.org/0000-0002-4376-8971"><i class="bi bi-person-vcard"></i> ORCID</a><a class="btn-r" href="https://www.researchgate.net/profile/Mohammad-Rafiqul-Islam-5"><i class="bi bi-journal-richtext"></i> ResearchGate</a><a class="btn-r" href="https://github.com/rispace"><i class="bi bi-github"></i> GitHub</a></div>
 
 :::
 
 <div class="glance">
 <h2>At a glance</h2>
 <div class="nums four"><div><b>2</b><span>journal articles</span></div><div><b>4</b><span>preprints</span></div><div><b>9</b><span>talks</span></div><div><b>4</b><span>mentees</span></div></div>
-<ul class="profiles-list">
-<li><a href="https://scholar.google.com/citations?user=gTz5r68AAAAJ&hl=en"><i class="bi bi-mortarboard-fill"></i><span>Google Scholar<span class="sub">citations &amp; papers</span></span><span class="go">→</span></a></li>
-<li><a href="https://orcid.org/0000-0002-4376-8971"><i class="bi bi-person-vcard"></i><span>ORCID<span class="sub">0000-0002-4376-8971</span></span><span class="go">→</span></a></li>
-<li><a href="https://www.researchgate.net/profile/Mohammad-Rafiqul-Islam-5"><i class="bi bi-journal-richtext"></i><span>ResearchGate<span class="sub">publications &amp; discussions</span></span><span class="go">→</span></a></li>
-<li><a href="https://github.com/rispace"><i class="bi bi-github"></i><span>GitHub<span class="sub">github.com/rispace</span></span><span class="go">→</span></a></li>
-</ul>
+
 </div>
 :::
 :::
